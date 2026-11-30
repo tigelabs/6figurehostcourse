@@ -840,3 +840,7 @@ for L,a,b in [('nl','Geef me 5 titelopties','Geef me 10 titelopties'),('es','Dam
     assert a in d[L]['u']['1102']; d[L]['u']['1102']=d[L]['u']['1102'].replace(a,b)
 s=s[:k0]+json.dumps(d,ensure_ascii=False).replace('</','<\\/')+s[k0+end:]
 open(P,'w').write(s); print('ai-links removed',n)
+# --- folded prompt boxes: the hint line under the bar reads in light beige ---
+s=open(P).read()
+s=s[:s.rfind('</style>')]+'\n.copy.tog:not(.open) .hint,.copy.tog:not(.open) .hint *{color:#E2DDD8!important}.copy.tog:not(.open) .hint{border-color:rgba(226,221,216,.18)!important}\n'+s[s.rfind('</style>'):]
+open(P,'w').write(s); print('hint ok')
