@@ -844,3 +844,149 @@ open(P,'w').write(s); print('ai-links removed',n)
 s=open(P).read()
 s=s[:s.rfind('</style>')]+'\n.copy.tog:not(.open) .hint,.copy.tog:not(.open) .hint *{color:#E2DDD8!important}.copy.tog:not(.open) .hint{border-color:rgba(226,221,216,.18)!important}\n'+s[s.rfind('</style>'):]
 open(P,'w').write(s); print('hint ok')
+
+# --- Tool: AI listing builder (#ai-listing), fed by Lesson 8 fields, builds a browser prompt for Claude ---
+import aitool as _ai; importlib.reload(_ai)
+A=dict(_ai.T); nid=3700
+OPT={}
+for grp in (_ai.AMEN,_ai.SAFE,_ai.LANGS):
+    for o in grp:
+        A[str(nid)]=o[1:] if len(o)==5 else o; OPT[o[0]]=str(nid); nid+=1
+at=lambda i,tag='span',cls='':'<%s%s data-t="%s">%s</%s>'%(tag,(' class="%s"'%cls) if cls else '',i,A[i][0],tag)
+def fld(lbl,inner): return '<div class="field">'+at(lbl,'label')+inner+'</div>'
+def chips(name,grp):
+    return '<div class="ai-chips">'+''.join('<label class="ai-chip"><input type="checkbox" data-ai="%s" data-en="%s"/>%s</label>'%(name+':'+o[0],o[1],at(OPT[o[0]])) for o in grp)+'</div>'
+def radios(name,items):
+    return '<div class="ai-chips">'+''.join('<label class="ai-chip"><input type="radio" name="ai-%s" data-ai="%s" value="%s" data-en="%s"%s/>%s</label>'%(name,name,v,en,' checked' if j==0 else '',at(i)) for j,(i,v,en) in enumerate(items))+'</div>'
+def num(key,lbl,ph=''): return fld(lbl,'<input type="number" min="0" inputmode="numeric" data-ai="%s" placeholder="%s"/>'%(key,ph))
+def txt(key,lbl,ph=''): return fld(lbl,'<input type="text" data-ai="%s" placeholder="%s"/>'%(key,ph))
+sec=lambda h,inner:'<div class="card ai-sec">'+at(h,'h4')+inner+'</div>'
+ai=('<article class="lesson" id="ai-listing">\n'
+ '<header class="lhead"><div class="lh-main">'+at('3601','span','eyebrow')+'<h1 data-t="3602">'+A['3602'][0]+'</h1>'+at('3603','p','sub')+'</div>'
+ '<div class="lh-side"><span aria-hidden="true" class="mbadge sym"><small data-t="157">Tool</small><b>AI</b></span><button class="backlink" hidden="" type="button"><span aria-hidden="true">←</span> <span class="bl-t" data-t="119">Back</span></button></div>\n</header>\n'
+ +'<div class="card ai-how">'+at('3604','h4')+'<ol>'+''.join(at(i,'li') for i in ['3605','3606','3607','3608'])+'</ol></div>\n'
+ +sec('3609','<div class="fields ai-grid">'
+      +fld('3610','<input autocomplete="off" data-field="ptype" placeholder="e.g. villa, apartment, loft"/>')
+      +fld('3611','<input autocomplete="off" data-field="area" placeholder="city, neighborhood, what it’s near"/>')
+      +fld('3612','<input autocomplete="off" data-field="features" placeholder="e.g. pool, rooftop, fast Wi-Fi, view"/>')
+      +fld('3613','<input autocomplete="off" data-field="audience" placeholder="e.g. couples, digital nomads, families"/>')
+      +fld('3614','<input autocomplete="off" data-field="vibe" placeholder="e.g. minimal, tropical, peaceful"/>')
+      +fld('3615','<input autocomplete="off" data-field="title" maxlength="80" placeholder="e.g. Boho Loft with Rooftop Views in Central Barcelona"/>')
+      +'</div>'+fld('3616','<textarea data-field="ai_desc" rows="6"></textarea><small data-t="3617">%s</small>'%A['3617'][0]))
+ +sec('3618',at('3619','p','ai-q')+radios('space',[('3620','entire','An entire place'),('3621','private','A private room'),('3622','shared','A shared room')])
+      +'<div class="fields ai-grid4">'+num('guests','3623','2')+num('bedrooms','3624','1')+num('beds','3625','1')+num('baths','3626','1')+'</div>'
+      +'<label class="ai-chip ai-solo"><input type="checkbox" data-ai="privbath" data-en="private"/>'+at('3627')+'</label>')
+ +sec('3628',chips('amen',_ai.AMEN))
+ +sec('3629',chips('safe',_ai.SAFE))
+ +sec('3630',radios('book',[('3631','instant','Instant Book on'),('3632','request','Instant Book off: I approve every request')])
+      +'<div class="fields ai-grid4">'+num('price','3633','80')+txt('ccy','3634','EUR')+num('clean','3635','30')+num('weekly','3636','10')+num('monthly','3637','20')+'</div>'
+      +'<label class="ai-chip ai-solo"><input type="checkbox" data-ai="promo" data-en="yes"/>'+at('3638')+'</label>')
+ +sec('3639','<div class="fields ai-grid4">'+txt('cin','3640','15:00')+txt('cout','3641','11:00')+'</div>'+at('3642','p','ai-q')
+      +radios('self',[('3643','smart','Smart lock'),('3644','lockbox','Lockbox'),('3645','keypad','Keypad'),('3646','host','I meet the guests in person')]))
+ +sec('3647','<div class="ai-chips">'+''.join('<label class="ai-chip"><input type="checkbox" data-ai="%s" data-en="%s"/>%s</label>'%(k,en,at(i)) for k,en,i in [('pets','Pets allowed','3648'),('events','Events allowed','3649'),('smoke','Smoking allowed','3650')])+'</div>'
+      +'<div class="fields ai-grid4">'+txt('quiet','3651','22:00–08:00')+'</div>'
+      +'<label class="ai-chip ai-solo"><input type="checkbox" data-ai="rules8" data-en="yes" checked/>'+at('3652')+'</label>')
+ +sec('3653',radios('cancel',[('3654','flexible','Flexible'),('3655','moderate','Moderate'),('3656','firm','Firm'),('3657','strict','Strict')]))
+ +sec('3658','<select data-ai="lang">'+''.join('<option value="%s" data-t="%s">%s</option>'%(o[1],OPT[o[0]],A[OPT[o[0]]][0]) for o in _ai.LANGS)+'</select>')
+ +'<div class="ai-out"><header>'+at('3659','span')+'<span class="ai-count"></span></header>'+at('3660','p','ai-note')
+ +'<textarea id="ai-prompt" readonly rows="18"></textarea>'
+ +'<div class="ai-btns"><button class="btn" id="ai-copy" type="button" data-t="3661">'+A['3661'][0]+'</button><button class="btn ghost" id="ai-clear" type="button" data-t="3662">'+A['3662'][0]+'</button><span class="ai-ok" data-t="3664" hidden>'+A['3664'][0]+'</span></div>'
+ +'<div class="vk-tip">'+at('3663')+'</div></div>\n'
+ +'<div class="pn"><a data-t="3666" href="#manual">'+A['3666'][0]+'</a><a class="next" data-t="3667" href="#calculator">'+A['3667'][0]+'</a></div>\n')
+s=open(P).read()
+FOOT3=s[s.find('<div class="foot">',s.find('<article class="lesson" id="manual"')):]
+FOOT3=FOOT3[:FOOT3.find('</div>\n</article>')+6] if '</div>\n</article>' in FOOT3[:6000] else ''
+ai+=FOOT3+'\n</article>\n'
+a=s.find('<article class="lesson" id="calculator"'); s=s[:a]+ai+s[a:]
+# chain manual -> ai-listing -> calculator
+s=re.sub(r'<a class="next" data-t="2217" href="#calculator">.*?</a>','<a class="next" data-t="3668" href="#ai-listing">'+A['3668'][0]+'</a>',s,count=1,flags=re.S)
+s=re.sub(r'<a data-t="2335" href="#manual">.*?</a>','<a data-t="3669" href="#ai-listing">'+A['3669'][0]+'</a>',s,count=1,flags=re.S)
+# sidebar
+o='<a href="#manual"><span class="n">✓</span><span class="t" data-t="28">Property manual</span></a>'; assert o in s
+s=s.replace(o,o+'<a href="#ai-listing"><span class="n">AI</span><span class="t" data-t="3600">'+A['3600'][0]+'</span></a>',1)
+# Lesson 8: link in section 2 and a CTA at the end
+i=s.find('<p class="affnote" data-t="1066">'); j=s.find('</p>',i)+4
+s=s[:j]+'<p class="xref" data-t="3665">'+A['3665'][0]+'</p>'+s[j:]
+a0=s.find('<article class="lesson" id="ch8"'); a1=s.find('<article class="lesson"',a0+10)
+dbx=s.rfind('<div class="donebox',a0,a1); ins=dbx if dbx>0 else s.rfind('<div class="pn">',a0,a1)
+cta='<div class="ai-cta"><div>'+at('3671','h3')+at('3672','p')+'</div><a class="btn" data-t="3673" href="#ai-listing">'+A['3673'][0]+'</a></div>\n'
+s=s[:ins]+cta+s[ins:]
+# translations
+k0=s.find('var I18N=')+len('var I18N='); d,end=json.JSONDecoder().raw_decode(s[k0:])
+for i,v in A.items():
+    for L,x in zip(('nl','es','pt'),v[1:]): d[L]['u'][i]=x
+for ph,tr in [('e.g. Boho Loft with Rooftop Views in Central Barcelona',None)]: pass
+s=s[:k0]+json.dumps(d,ensure_ascii=False).replace('</','<\\/')+s[k0+end:]
+js=r"""<script>
+(function(){var root=document.getElementById('ai-listing');if(!root)return;var KEY='sixfig-course-v1',AK='sixfig-ai-listing',st={};
+try{st=JSON.parse(localStorage.getItem(AK)||'{}')||{}}catch(e){}
+var els=[].slice.call(root.querySelectorAll('[data-ai]')),out=document.getElementById('ai-prompt');
+function load(){els.forEach(function(e){var k=e.getAttribute('data-ai');if(e.type==='radio'){if(st[k]!==undefined)e.checked=(st[k]===e.value)}else if(e.type==='checkbox'){if(st[k]!==undefined)e.checked=!!st[k]}else if(st[k]!==undefined)e.value=st[k]})}
+function saveSt(){try{localStorage.setItem(AK,JSON.stringify(st))}catch(e){}}
+function S(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){return {}}}
+function v(k){var e=root.querySelector('[data-ai="'+k+'"]');return e?String(e.value||'').trim():''}
+function on(k){var e=root.querySelector('[data-ai="'+k+'"]');return !!(e&&e.checked)}
+function rad(n){var e=root.querySelector('input[name="ai-'+n+'"]:checked');return e?e.getAttribute('data-en'):''}
+function list(p){return [].slice.call(root.querySelectorAll('input[data-ai^="'+p+':"]:checked')).map(function(e){return e.getAttribute('data-en')})}
+function rules8(space){var ta=document.querySelector('textarea[data-edit="'+(space==='entire'?'house-rules':'house-rules-shared')+'"]');return ta?ta.value.trim():''}
+function build(){var f=(S().fields)||{},L=[],add=function(l,x){if(x)L.push(l+': '+x)};var sp=(root.querySelector('input[name="ai-space"]:checked')||{}).value||'entire';
+ L.push('Please use my browser to create a new Airbnb listing for me, as a draft. I am already logged in to Airbnb.','',
+ 'How to work:','- Go to https://www.airbnb.com/become-a-host and start a new listing (or continue my unfinished draft).','- Fill in every step with the details below. If something is missing or unclear, ask me before you guess.',
+ '- Do not publish the listing, do not enter payment or ID details, and do not accept any terms for me. Stop at the final review step.','- Skip the photos: I will upload them myself.','- Write the title, description and all texts in '+(v('lang')||'English')+'.','',
+ 'LISTING DETAILS');
+ add('Type of place',f.ptype);add('What guests book',rad('space'));add('Location',(f.area?f.area+' (ask me for the exact address when Airbnb needs it)':''));
+ var n=[];if(v('guests'))n.push(v('guests')+' guests');if(v('bedrooms'))n.push(v('bedrooms')+' bedrooms');if(v('beds'))n.push(v('beds')+' beds');if(v('baths'))n.push(v('baths')+' bathrooms'+(on('privbath')?' (private)':''));else if(on('privbath'))n.push('private bathroom');add('Size',n.join(', '));
+ add('Standout features',f.features);add('Ideal for',f.audience);add('Vibe and style',f.vibe);
+ add('Amenities',list('amen').join(', '));add('Safety',list('safe').join(', '));
+ L.push('');add('Title',f.title?f.title+' (keep it exactly like this, max. 50 characters)':'write a catchy title of max. 50 characters from the details above');
+ var d=(f.ai_desc||'').trim();L.push('Description: '+(d?'use exactly this text, spread over Airbnb\'s description fields where it fits:\n'+d:'write an engaging description from the details above (the space, the experience, the location, the essentials).'));
+ L.push('','BOOKING, PRICE AND RULES');add('Booking',rad('book'));
+ var c=v('ccy')||'EUR';add('Nightly price',v('price')?v('price')+' '+c:'');add('Cleaning fee',v('clean')?v('clean')+' '+c:'');add('Weekly discount',v('weekly')?v('weekly')+'%':'');add('Monthly discount',v('monthly')?v('monthly')+'%':'');if(on('promo'))L.push('New listing promotion: yes');
+ add('Check-in from',v('cin'));add('Checkout before',v('cout'));add('Check-in method',rad('self'));
+ var r=[on('pets')?'Pets allowed':'No pets',on('events')?'Events allowed':'No parties or events',on('smoke')?'Smoking allowed':'No smoking'];if(v('quiet'))r.push('Quiet hours '+v('quiet'));add('House rules',r.join(', '));
+ if(on('rules8')){var hr=rules8(sp);if(hr)L.push('Additional rules (add them to the house rules; fill in anything in [brackets] from the details above, or ask me):\n'+hr)}
+ add('Cancellation policy',rad('cancel'));
+ L.push('','When you are done, give me a short summary of what you filled in, and a list of what I still need to do myself (photos, exact address, verification, publishing).');
+ out.value=L.join('\n');
+ var cnt=['ptype','area','title','ai_desc'].filter(function(k){return (f[k]||'').trim()}).length+['guests','bedrooms','price','cin','cout'].filter(function(k){return v(k)}).length;
+ var ce=root.querySelector('.ai-count');if(ce)ce.textContent=cnt+' / 9 '+((root.querySelector('[data-t="3670"]')||{}).textContent||'');}
+els.forEach(function(e){e.addEventListener(e.type==='checkbox'||e.type==='radio'||e.tagName==='SELECT'?'change':'input',function(){var k=e.getAttribute('data-ai');st[k]=e.type==='checkbox'?e.checked:e.value;saveSt();build()})});
+root.addEventListener('input',function(){setTimeout(build,0)});
+document.getElementById('ai-copy').addEventListener('click',function(){build();var t=out.value,ok=root.querySelector('.ai-ok');function done(){if(ok){ok.hidden=false;setTimeout(function(){ok.hidden=true},1800)}}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,function(){out.select();document.execCommand('copy');done()});else{out.select();document.execCommand('copy');done()}});
+document.getElementById('ai-clear').addEventListener('click',function(){st={};saveSt();els.forEach(function(e){if(e.type==='checkbox')e.checked=e.getAttribute('data-ai')==='rules8';else if(e.type==='radio')e.checked=!!e.defaultChecked;else e.value=''});build()});
+load();build();window.addEventListener('hashchange',function(){if(location.hash==='#ai-listing')setTimeout(build,50)});
+var cs=document.createElement('span');cs.hidden=true;cs.setAttribute('data-t','3670');cs.textContent='filled in';root.appendChild(cs);
+})();
+</script>
+"""
+i=s.rfind('</body>'); s=s[:i]+js+s[i:]
+css="""
+/* AI listing builder */
+.ai-how ol{margin:8px 0 0}
+.ai-sec{margin:16px 0}.ai-sec h4{margin:0 0 12px}
+.ai-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ai-grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+.ai-sec textarea,.ai-sec select{width:100%}.ai-sec select{border:1.5px solid var(--ink);border-radius:8px;padding:10px 12px;min-height:46px;background:#fff;font:inherit;font-size:15px}
+.ai-sec small{display:block;color:var(--ink-soft,#4A4541);font-size:13px;margin-top:4px}
+.ai-q{margin:0 0 8px;font-weight:700;font-size:14px}
+.ai-chips{display:flex;flex-wrap:wrap;gap:8px}
+.ai-chip{display:inline-flex;align-items:center;gap:8px;border:1.5px solid #CFCAC2;border-radius:99px;padding:7px 14px;font-size:14px;cursor:pointer;background:#fff;user-select:none}
+.ai-chip input{accent-color:#A05F50;margin:0}
+.ai-chip:has(input:checked){border-color:#A05F50;background:rgba(160,95,80,.1);color:#834B3F;font-weight:700}
+.ai-solo{margin-top:12px}
+.ai-out{background:#313A33;background-image:var(--grad-g);color:#F4F2EF;border-radius:18px;padding:22px 24px;margin:22px 0}
+.ai-out header{display:flex;justify-content:space-between;align-items:center;gap:10px;font:400 20px var(--disp,Anton);text-transform:uppercase;letter-spacing:.02em}
+.ai-out .ai-count{font:700 12px var(--body,Arial);letter-spacing:.08em;text-transform:uppercase;color:#E6C9C1}
+.ai-out .ai-note{font-size:14px;opacity:.85;margin:6px 0 12px}
+.ai-out textarea{width:100%;border:0;border-radius:12px;padding:14px;font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace;background:#F4F2EF;color:#383330;resize:vertical}
+.ai-btns{display:flex;gap:10px;align-items:center;margin:14px 0 4px;flex-wrap:wrap}
+.ai-btns .btn.ghost{background:transparent!important;background-image:none!important;border:1.5px solid #E2DDD8;color:#F4F2EF}
+.ai-ok{color:#cfe0c9;font-weight:700;font-size:14px}
+.ai-out .vk-tip{background:rgba(244,242,239,.1);color:#F4F2EF;margin-bottom:0}
+.ai-cta{display:flex;gap:20px;align-items:center;justify-content:space-between;background:#313A33;background-image:var(--grad-g);color:#F4F2EF;border-radius:18px;padding:22px 26px;margin:28px 0}
+.ai-cta h3{margin:0 0 6px;color:#F4F2EF}.ai-cta p{margin:0;opacity:.9;max-width:52ch}.ai-cta .btn{flex:none}
+@media (max-width:760px){.ai-grid{grid-template-columns:1fr}.ai-grid4{grid-template-columns:1fr 1fr}.ai-cta{flex-direction:column;align-items:flex-start}}
+"""
+s=s[:s.rfind('</style>')]+css+s[s.rfind('</style>'):]
+open(P,'w').write(s); print('ai listing tool ok')
