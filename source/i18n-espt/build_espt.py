@@ -830,3 +830,13 @@ css="""
 """
 s=s[:s.rfind('</style>')]+css+s[s.rfind('</style>'):]
 open(P,'w').write(s); print('guests rework ok')
+# --- prompts: no "Copy and open in" row; title prompt asks for 10 options ---
+s=open(P).read()
+n=len(re.findall(r'<div class="ai-links">.*?</div>',s,flags=re.S))
+s=re.sub(r'<div class="ai-links">.*?</div>','',s,flags=re.S)
+s=s.replace('Give me 5 title options that','Give me 10 title options that',1)
+k0=s.find('var I18N=')+len('var I18N='); d,end=json.JSONDecoder().raw_decode(s[k0:])
+for L,a,b in [('nl','Geef me 5 titelopties','Geef me 10 titelopties'),('es','Dame 5 opciones de título','Dame 10 opciones de título'),('pt','Me dê 5 opções de título','Me dê 10 opções de título')]:
+    assert a in d[L]['u']['1102']; d[L]['u']['1102']=d[L]['u']['1102'].replace(a,b)
+s=s[:k0]+json.dumps(d,ensure_ascii=False).replace('</','<\\/')+s[k0+end:]
+open(P,'w').write(s); print('ai-links removed',n)
