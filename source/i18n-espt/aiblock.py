@@ -37,7 +37,7 @@ ai=('<article class="lesson" id="ai-listing">\n'
  +sec('3674',radios('count',[('3675','entire','entire'),('3676','rooms','rooms'),('3677','both','both')])+at('3678','small','ai-help'))
  +sec('3609',q('3610')+oradios('type',_ai.TYPES,'house')+q('3615')+chips('sub',_ai.SUB,True)
       +'<div class="ai-spaceq">'+q('3619')+radios('space',[('3620','entire','An entire place'),('3621','room','A room'),('3622','shared','A shared room in a hostel')])+'</div>'
-      +fld('3611','<input type="text" autocomplete="off" data-ai="addr" placeholder="Street and number, area, city, country"/><small data-t="3616">%s</small>'%A['3616'][0])+solo('precise','3924')
+      +fld('3611','<input type="text" autocomplete="off" data-ai="addr" placeholder="Street and number, area, city, country"/><small data-t="3616">%s</small>'%A['3616'][0])+fld('3940','<input type="text" autocomplete="off" spellcheck="false" data-ai="handle" placeholder="@yourvilla"/>')+solo('precise','3924')
       +q('3612')+chips('feat',_ai.FEAT)+q('3613')+chips('ideal',_ai.IDEAL)+q('3614')+chips('vibe',_ai.VIBE)+at('3617','small','ai-help'))
  +sec('3618','<div class="ai-stps">'+stp('guests','3623',1,10,4)+stp('bedrooms','3624',0,10,1)+stp('beds','3625',1,5,1)+stp('baths','3626',1,5,1)+'</div>'+q('3917')+oradios('bed',_ai.BEDS,'queen')+solo('privbath','3627'))
  +sec('3918','<div class="ai-stps">'+stp('rguests','3919',1,4,2)+'</div>'+'<div class="ai-chips ai-solo">'+''.join('<label class="ai-chip"><input type="checkbox" data-ai="%s" data-en="yes" checked/>%s</label>'%(k,at(i)) for k,i in [('rbath','3920'),('rlock','3921')])+'</div>'+at('3922','small','ai-help'),'ai-roomsec')
@@ -108,7 +108,7 @@ function rv(n){var e=root.querySelector('input[name="ai-'+n+'"]:checked');return
 function rl(n){var e=root.querySelector('input[name="ai-'+n+'"]:checked');return e?e.getAttribute('data-en'):''}
 function list(p){return [].slice.call(root.querySelectorAll('input[data-ai^="'+p+':"]:checked')).map(function(e){return e.getAttribute('data-en')})}
 function rules8(shared){var ta=document.querySelector('textarea[data-edit="'+(shared?'house-rules-shared':'house-rules')+'"]');return ta?ta.value.trim():''}
-function build(){var L=[],add=function(l,x){if(x)L.push('- '+l+': '+x)},NA='not chosen: make the most reasonable choice and list it as an assumption',cnt=rv('count')||'entire',many=cnt!=='entire',lang=rl('lang')||'English',pk=st.pick,pl=function(n,w){return n+' '+w+(n==='1'?'':'s')};
+function build(){var L=[],add=function(l,x){if(x)L.push('- '+l+': '+x)},NA='not chosen: make the most reasonable choice and list it as an assumption',TPL=__TPL__,cnt=rv('count')||'entire',many=cnt!=='entire',lang=rl('lang')||'English',pk=st.pick,pl=function(n,w){return n+' '+w+(n==='1'?'':'s')};
  L.push('Please use my browser to create my Airbnb listing'+(many?'s':'')+'. I am already logged in to Airbnb.','',
  'AUTONOMY (most important)',
  '- Do not stop to ask me questions. If something is missing or unclear, make the most reasonable choice, write it down, and list every assumption in the final summary.',
@@ -154,15 +154,15 @@ function build(){var L=[],add=function(l,x){if(x)L.push('- '+l+': '+x)},NA='not 
  var inter=rl('inter')||'Not available in person; guests message us through the Airbnb app';
  L.push('','WHAT YOU WRITE FOR ME',
  '- First research the location: look up the address on a map and find what is nearby and worth mentioning (beach, city centre, restaurants, cafés, supermarket, coworking spaces, transport, landmarks), with walking or driving times. Only use places you actually found.',
- '- Title: write 10 options that use the strongest features, pick the best one within Airbnb\'s character limit, and show me the other 9 in your summary.'+(many?' Each listing gets its own title.':''),
+ '- Title: write 10 simple options and pick the best one within Airbnb\'s character limit. Simple means plain words a guest understands at a glance: the type of place + 1 or 2 standout features + the area, for example "Villa with Pool near Seseh Beach" or "Private Room in Villa with Pool, Seseh". No poetic or made-up words, no brand-style names, no emojis, no symbols like | or ✦, no all caps, and at most one adjective. Show me the other 9 in your summary.'+(many?' Each listing gets its own simple title (for room listings, say it is a private room, for example "Private Room with Bathroom in Pool Villa, Seseh").':''),
  '- Highlights: choose the 2 that fit best.',
- '- Listing description (max. 500 characters): what makes the place special, the space, the location and the essentials, in short paragraphs.',
- '- After publishing, fill in the Description sections:',
- '  Your property: the location with the nearby places you found, the standout features and what it feels like to stay there.',
- '  Guest access: which parts of the property guests can use.',
- '  Interaction with guests: '+inter+'.',
- '  Other details to note: anything guests should know before booking, only if it applies.',
+ '- Descriptions: follow MY DESCRIPTION TEMPLATE below exactly (same sections, same order, same sentences), and replace every [bracket] with the real details. Fill the Airbnb fields like this: DESCRIPTION goes in the Listing description (keep it within 500 characters: shorten sentences rather than drop them), THE SPACE goes in Your property, GUEST ACCESS in Guest access, DURING YOUR STAY in Interaction with guests ('+inter+'), and OTHER THINGS TO NOTE in Other details to note.',
+ '- '+(v('handle')?'Use "'+v('handle')+'" after the @ in the first line.':'I have no Instagram handle: leave out the "@ [...]" part of the first line.'),
+ '- For the entire-property listing, adapt the template: the whole property is private, so leave out the sentences about sharing with other guests and describe all rooms, bathrooms and shared spaces as theirs.',
+ '- For the nearby places in "Located in…" and "It sits between…", use the places you found in your location research.',
+ '- Leave out a sentence only when it does not apply at all (for example no pool), and never invent amenities, brands or services I did not give you (daily cleaning, mattress brand, water filter): if you have no detail for an optional sentence, drop it.',
  '- Keep it honest: only describe what is in my details or what you can see in the photos.',
+ '','MY DESCRIPTION TEMPLATE (write it in '+lang+')',TPL,
  '','PRICE (fixed rules, no guessing)',
  '- Nightly price: search Airbnb for similar listings near the address (same type of place, number of guests and bedrooms) for a few dates in the coming weeks, and set the base price slightly below the average of the well-reviewed ones. Use the currency of my Airbnb account. In the summary, show the listings you compared.');
  var c1=v('clean1'),c2=v('clean2');
@@ -215,6 +215,7 @@ document.addEventListener('click',function(e){if(e.target.closest&&e.target.clos
 })();
 </script>
 """
+js=js.replace('__TPL__',json.dumps(open('/home/claude/nl/desc_template.txt').read().strip(),ensure_ascii=False).replace('</','<\\/'))
 i=s.rfind('</body>'); s=s[:i]+js+s[i:]
 css="""
 /* AI listing builder v2 */
