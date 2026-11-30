@@ -137,3 +137,12 @@ PH = {
  'Street and number, area, city, country': ('Straat en nummer, wijk, stad, land','Calle y número, barrio, ciudad, país','Rua e número, bairro, cidade, país'),
  'e.g. /Users/you/Pictures/Villa Seseh': ('bijv. /Users/jij/Pictures/Villa Seseh','p. ej. /Users/tu/Pictures/Villa Seseh','ex.: /Users/voce/Pictures/Villa Seseh'),
 }
+T.update({
+'3908': ('Choose the folder','Kies de map','Elegir la carpeta','Escolher a pasta'),
+'3909': ('Your browser only reads the folder’s name and what’s inside, never the full path, and nothing is uploaded (your browser may still ask to confirm). Paste the path below too if you can, so Claude finds the folder right away.','Je browser leest alleen de naam van de map en wat erin zit, nooit het volledige pad, en er wordt niets geüpload (je browser kan wel om bevestiging vragen). Plak hieronder ook het pad als dat lukt, dan vindt Claude de map meteen.','Tu navegador solo lee el nombre de la carpeta y lo que contiene, nunca la ruta completa, y no se sube nada (aun así puede pedirte que confirmes). Si puedes, pega también la ruta abajo, para que Claude encuentre la carpeta enseguida.','Seu navegador só lê o nome da pasta e o que tem dentro, nunca o caminho completo, e nada é enviado (mesmo assim ele pode pedir para confirmar). Se puder, cole também o caminho abaixo, para o Claude achar a pasta na hora.'),
+'3910': ('photos','foto’s','fotos','fotos'),
+'3911': ('subfolders','submappen','subcarpetas','subpastas'),
+'3912': ('Rule 1','Regel 1','Norma 1','Regra 1'),
+'3913': ('Rule 2','Regel 2','Norma 2','Regra 2'),
+'3914': ('Rule 3','Regel 3','Norma 3','Regra 3'),
+})

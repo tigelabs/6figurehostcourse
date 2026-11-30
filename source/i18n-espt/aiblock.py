@@ -23,8 +23,8 @@ def radios(name,items,default=0):
     return '<div class="ai-chips">'+''.join('<label class="ai-chip"><input type="radio" name="ai-%s" data-ai="%s" value="%s" data-en="%s"%s/>%s</label>'%(name,name,v,en,' checked' if j==default else '',at(i)) for j,(i,v,en) in enumerate(items))+'</div>'
 def tradios(name,times,default):
     return '<div class="ai-chips ai-times">'+''.join('<label class="ai-chip"><input type="radio" name="ai-%s" data-ai="%s" value="%s" data-en="%s"%s/><span>%s</span></label>'%(name,name,t,t,' checked' if t==default else '',t) for t in times)+'</div>'
-def stp(key,lbl,mn,mx,df): return ('<div class="ai-stp">'+at(lbl)+'<div class="ai-stp-c"><button type="button" class="ai-m" aria-label="−">−</button><output>%d</output><button type="button" class="ai-p" aria-label="+">+</button>'
-    '<input type="hidden" data-ai="%s" value="%d" data-min="%d" data-max="%d" data-def="%d"/></div></div>')%(df,key,df,mn,mx,df)
+def stp(key,lbl,mn,mx,df,hr=False): return ('<div class="ai-stp%s">'%(' ai-hr' if hr else '')+at(lbl)+'<div class="ai-stp-c"><button type="button" class="ai-m" aria-label="−">−</button><output>%s</output><button type="button" class="ai-p" aria-label="+">+</button>'
+    '<input type="hidden" data-ai="%s" value="%d" data-min="%d" data-max="%d" data-def="%d"/></div></div>')%(('%02d:00'%df if hr else str(df)),key,df,mn,mx,df)
 def solo(key,lbl,checked=False): return '<label class="ai-chip ai-solo"><input type="checkbox" data-ai="%s" data-en="yes"%s/>%s</label>'%(key,' checked' if checked else '',at(lbl))
 q=lambda i:at(i,'p','ai-q')
 sec=lambda h,inner,cls='':'<div class="card ai-sec%s">'%(' '+cls if cls else '')+at(h,'h4')+inner+'</div>'
@@ -45,17 +45,17 @@ ai=('<article class="lesson" id="ai-listing">\n'
       +'<div class="vk-tip ai-price">'+at('3633')+'</div>'+q('3687')+'<div class="ai-chips">'
       +''.join('<label class="ai-chip"><input type="checkbox" data-ai="%s" data-en="yes"%s/>%s</label>'%(k,' checked' if c else '',at(i)) for k,i,c in [('clean','3635',True),('weekly','3636',True),('monthly','3637',True),('promo','3638',True)])
       +'</div>'+at('3688','small','ai-help'))
- +sec('3639',q('3640')+tradios('cin',_ai.CIN,'15:00')+q('3641')+tradios('cout',_ai.COUT,'11:00')+q('3642')
+ +sec('3639','<div class="ai-stps ai-stps-t">'+stp('cin','3640',11,18,15,True)+stp('cout','3641',9,13,11,True)+'</div>'+q('3642')
       +radios('self',[('3643','smart','Smart lock'),('3644','lockbox','Lockbox'),('3645','keypad','Keypad'),('3646','host','We meet the guests in person')]))
  +sec('3647','<div class="ai-chips">'+''.join('<label class="ai-chip"><input type="checkbox" data-ai="%s" data-en="yes"%s/>%s</label>'%(k,' checked' if c else '',at(i)) for k,i,c in [('pets','3648',False),('events','3649',False),('smoke','3650',False),('photo','3904',False),('quiet','3651',True)])+'</div>'
       +'<div class="ai-quiet">'+q('3902')+tradios('qfrom',_ai.QFROM,'22:00')+q('3903')+tradios('qto',_ai.QTO,'08:00')+'</div>'
       +q('3689')+chips('rule',_ai.RULES)
-      +fld('3690','<textarea data-ai="own" rows="3" placeholder="%s"></textarea>'%A['3905'][0])
+      +fld('3690','<div class="ai-own">'+''.join('<input type="text" autocomplete="off" data-ai="own%d" placeholder="%s"/>'%(n,A[i][0]) for n,i in [(1,'3912'),(2,'3913'),(3,'3914')])+'</div>')
       +solo('rules8','3652',True))
  +sec('3653',radios('cancel',[('3654','flexible','Flexible'),('3655','moderate','Moderate'),('3656','firm','Firm'),('3657','strict','Strict')],1))
  +sec('3658',oradios('lang',_ai.LANGS,'English'))
  +sec('3691',at('3692','p')+'<div class="ai-tree" data-t="3907">'+A['3907'][0]+'</div>'+at('3693','p')
-      +'<div class="ai-path">'+fld('3694','<input type="text" autocomplete="off" spellcheck="false" data-ai="path" placeholder="e.g. /Users/you/Pictures/Villa Seseh"/><small data-t="3695">%s</small>'%A['3695'][0])+'</div>'
+      +at('3910','span','ai-l-ph')+at('3911','span','ai-l-sub')+'<div class="ai-path"><div class="ai-pick"><label class="btn ai-pickb"><input type="file" id="ai-dir" webkitdirectory directory multiple hidden/>'+at('3908')+'</label><span class="ai-picked"></span></div>'+at('3909','small','ai-help')+fld('3694','<input type="text" autocomplete="off" spellcheck="false" data-ai="path" placeholder="e.g. /Users/you/Pictures/Villa Seseh"/><small data-t="3695">%s</small>'%A['3695'][0])+'</div>'
       +solo('selfph','3696'))
  +sec('3697',at('3698','p')+'<div class="ai-ex">'
       +'<figure><img alt="Airbnb listing description of our villa in Seseh, Bali" decoding="async" loading="lazy" src="img/ai-ex-desc.webp" width="1188" height="824"/>'+at('3699','figcaption')+'</figure>'
@@ -84,7 +84,8 @@ s=s[:ins]+cta+s[ins:]
 k0=s.find('var I18N=')+len('var I18N='); d,end=json.JSONDecoder().raw_decode(s[k0:])
 for i,v in A.items():
     for L,x in zip(('nl','es','pt'),v[1:]): d[L]['u'][i]=x
-PH=dict(_ai.PH); PH[A['3905'][0]]=A['3905'][1:]
+PH=dict(_ai.PH)
+for i in ('3912','3913','3914'): PH[A[i][0]]=A[i][1:]
 for en,tr in PH.items():
     for L,x in zip(('nl','es','pt'),tr): d[L]['a'][en]=x
 s=s[:k0]+json.dumps(d,ensure_ascii=False).replace('</','<\\/')+s[k0+end:]
@@ -92,7 +93,8 @@ js=r"""<script>
 (function(){var root=document.getElementById('ai-listing');if(!root)return;var AK='sixfig-ai-listing-v2',st={};
 try{st=JSON.parse(localStorage.getItem(AK)||'{}')||{}}catch(e){}
 var els=[].slice.call(root.querySelectorAll('[data-ai]')),out=document.getElementById('ai-prompt');
-function syncStp(e){var o=e.parentNode.querySelector('output');if(o)o.textContent=e.value}
+function hh(x){x=String(x);return (x.length<2?'0':'')+x+':00'}
+function syncStp(e){var o=e.parentNode.querySelector('output');if(o)o.textContent=e.closest('.ai-hr')?hh(e.value):e.value}
 function load(){els.forEach(function(e){var k=e.getAttribute('data-ai');if(st[k]===undefined)return;if(e.type==='radio')e.checked=(st[k]===e.value);else if(e.type==='checkbox')e.checked=!!st[k];else{e.value=st[k];if(e.type==='hidden')syncStp(e)}})}
 function saveSt(){try{localStorage.setItem(AK,JSON.stringify(st))}catch(e){}}
 function v(k){var e=root.querySelector('[data-ai="'+k+'"]');return e?String(e.value||'').trim():''}
@@ -125,7 +127,9 @@ function build(){var L=[],add=function(l,x){if(x)L.push('- '+l+': '+x)},cnt=rv('
  add('Does the place have any of these',list('has').join(', ')||'no exterior security camera, no noise monitor, no weapons');
  L.push('','PHOTOS');
  if(on('selfph'))L.push('- I will upload the photos myself. When Airbnb asks for photos, stop and tell me it is my turn, and continue when I say so.');
- else{L.push('- My photos are in this folder on my computer: '+(v('path')||'[ask me for the folder]'),
+ else{var pk=st.pick;L.push('- My photos are in '+(v('path')?'this folder on my computer: '+v('path'):(pk?'a folder called "'+pk.name+'" on my computer (if you can\'t find it, ask me where it is)':'a folder on my computer: [ask me for the folder]')));
+  if(pk&&pk.subs.length)L.push('- Its subfolders: '+pk.subs.map(function(x){return x[0]+' ('+x[1]+' photo'+(x[1]===1?'':'s')+')'}).join(', ')+'.');
+  L.push(
   '- Each subfolder is one space (bedroom, bathroom, kitchen, living room, outside). Inside each folder the best photo comes first.',
   '- Upload the photos from there. Start with the strongest photo as the cover (usually the view, the pool or the living area), then follow a natural walk through the place, and use the folder names to put each photo in the right room of Airbnb\'s photo tour.');
   if(many)L.push('- For each room listing, use that room\'s folder first, then the shared spaces.');
@@ -148,11 +152,11 @@ function build(){var L=[],add=function(l,x){if(x)L.push('- '+l+': '+x)},cnt=rv('
  var dc=[];if(on('weekly'))dc.push('weekly');if(on('monthly'))dc.push('monthly');if(dc.length)L.push('- Turn on a '+dc.join(' and a ')+' discount with a percentage that is normal for the area.');
  if(on('promo'))L.push('- Turn on the new listing promotion if Airbnb offers it.');
  L.push('- In your summary, show me the listings you compared and why you chose this price.','','BOOKING AND CHECK-IN');
- add('Booking',rl('book'));add('Check-in from',rv('cin'));add('Checkout before',rv('cout'));add('Check-in method',rl('self'));
+ add('Booking',rl('book'));add('Check-in from',hh(v('cin')));add('Checkout before',hh(v('cout')));add('Check-in method',rl('self'));
  L.push('','HOUSE RULES');
  add('Pets',on('pets')?'allowed':'not allowed');add('Events',on('events')?'allowed':'not allowed');add('Smoking, vaping and e-cigarettes',on('smoke')?'allowed':'not allowed');
  add('Quiet hours',on('quiet')?rv('qfrom')+' to '+rv('qto'):'none');add('Commercial photography and filming',on('photo')?'allowed':'not allowed');
- var ex=list('rule');v('own').split('\n').forEach(function(x){x=x.trim();if(x)ex.push(x)});
+ var ex=list('rule');['own1','own2','own3'].forEach(function(k){var x=v(k);if(x)ex.push(x)});
  if(on('rules8')){var hr=rules8(cnt==='rooms');if(hr)ex.push(hr)}
  var exl=[];ex.forEach(function(x){x.split('\n').forEach(function(y){y=y.replace(/^\s*[-•*]\s*/,'').trim();if(y)exl.push('  '+y)})});
  if(exl.length)L.push('- Additional rules (write them in the house rules, short and friendly; fill in anything in [brackets] from the details above, or ask me; leave out anything that repeats or contradicts the rules above, the choices above win):\n'+exl.join('\n'));
@@ -160,7 +164,7 @@ function build(){var L=[],add=function(l,x){if(x)L.push('- '+l+': '+x)},cnt=rv('
  '- Give me a short summary: the listing'+(many?'s':'')+' you created with links, the 10 title options, the price and the listings you compared, and a checklist of what I still need to check or do myself (photos, map pin, verification, payout).',
  '- Remind me to check every detail, especially the price, before I switch the listing'+(many?'s':'')+' from Unlisted to Listed.');
  out.value=L.join('\n');
- var n=[v('addr'),list('feat').length,list('ideal').length,list('vibe').length,list('amen').length,on('selfph')||v('path')].filter(function(x){return !!x}).length;
+ var n=[v('addr'),list('feat').length,list('ideal').length,list('vibe').length,list('amen').length,on('selfph')||v('path')||st.pick].filter(function(x){return !!x}).length;
  var ce=root.querySelector('.ai-count');if(ce)ce.textContent=n+' / 6 '+((root.querySelector('[data-t="3670"]')||{}).textContent||'');}
 function store(e){var k=e.getAttribute('data-ai');st[k]=e.type==='checkbox'?e.checked:e.value;saveSt()}
 els.forEach(function(e){if(e.type==='hidden')return;e.addEventListener(e.type==='checkbox'||e.type==='radio'?'change':'input',function(){
@@ -172,10 +176,18 @@ els.forEach(function(e){if(e.type==='hidden')return;e.addEventListener(e.type===
 document.getElementById('ai-copy').addEventListener('click',function(){build();var t=out.value,ok=root.querySelector('.ai-ok');function done(){if(ok){ok.hidden=false;setTimeout(function(){ok.hidden=true},1800)}}
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,function(){out.select();document.execCommand('copy');done()});else{out.select();document.execCommand('copy');done()}});
 document.getElementById('ai-clear').addEventListener('click',function(){st={};saveSt();els.forEach(function(e){if(e.type==='checkbox'||e.type==='radio')e.checked=!!e.defaultChecked;else if(e.type==='hidden'){e.value=e.getAttribute('data-def');syncStp(e)}else e.value=''});
- [].slice.call(root.querySelectorAll('.ai-stp')).forEach(function(w){var h=w.querySelector('input[type=hidden]');w.querySelector('.ai-m').disabled=+h.value<=+h.getAttribute('data-min');w.querySelector('.ai-p').disabled=+h.value>=+h.getAttribute('data-max')});build()});
+ [].slice.call(root.querySelectorAll('.ai-stp')).forEach(function(w){var h=w.querySelector('input[type=hidden]');w.querySelector('.ai-m').disabled=+h.value<=+h.getAttribute('data-min');w.querySelector('.ai-p').disabled=+h.value>=+h.getAttribute('data-max')});showPick();build()});
 var cs=document.createElement('span');cs.hidden=true;cs.setAttribute('data-t','3670');cs.textContent='filled in';root.appendChild(cs);
+var dir=document.getElementById('ai-dir'),pkd=root.querySelector('.ai-picked');
+function showPick(){var pk=st.pick;if(!pkd)return;if(!pk){pkd.textContent='';return}var t=function(i,d){var e=document.querySelector('[data-t="'+i+'"]');return e?e.textContent:d};
+ pkd.textContent=pk.name+' · '+pk.n+' '+(root.querySelector('.ai-l-ph')||{}).textContent+(pk.subs.length?' · '+pk.subs.length+' '+(root.querySelector('.ai-l-sub')||{}).textContent:'')}
+if(dir)dir.addEventListener('change',function(){var fs=[].slice.call(dir.files||[]).filter(function(f){return /^image\//.test(f.type)||/\.(jpe?g|png|webp|heic|heif|tiff?)$/i.test(f.name)});if(!fs.length&&dir.files&&dir.files.length)fs=[].slice.call(dir.files);
+ if(!fs.length)return;var name=(fs[0].webkitRelativePath||'').split('/')[0]||'photos',m={},order=[];
+ fs.forEach(function(f){var parts=(f.webkitRelativePath||f.name).split('/'),sub=parts.length>2?parts[1]:'(main folder)';if(!(sub in m)){m[sub]=0;order.push(sub)}m[sub]++});
+ order.sort(function(a,b){return a.localeCompare(b,undefined,{numeric:true})});
+ st.pick={name:name,n:fs.length,subs:order.filter(function(x){return x!=='(main folder)'}).map(function(x){return [x,m[x]]})};saveSt();showPick();build();dir.value=''});
 load();[].slice.call(root.querySelectorAll('.ai-stp')).forEach(function(w){var h=w.querySelector('input[type=hidden]');w.querySelector('.ai-m').disabled=+h.value<=+h.getAttribute('data-min');w.querySelector('.ai-p').disabled=+h.value>=+h.getAttribute('data-max')});
-build();window.addEventListener('hashchange',function(){if(location.hash==='#ai-listing')setTimeout(build,50)});
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.lang button'))setTimeout(showPick,80)});showPick();build();window.addEventListener('hashchange',function(){if(location.hash==='#ai-listing')setTimeout(build,50)});
 })();
 </script>
 """
@@ -184,13 +196,19 @@ css="""
 /* AI listing builder v2 */
 .ai-how ol{margin:8px 0 0}
 .ai-sec{margin:16px 0}.ai-sec h4{margin:0 0 14px}
-.ai-sec textarea,.ai-sec input[type=text]{width:100%}
+.ai-sec textarea,.ai-sec input[type=text]{width:100%;border:1.5px solid var(--ink);border-radius:8px;padding:9px 11px;background:#fff;font:inherit;font-size:15px}
+.ai-own{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ai-l-ph,.ai-l-sub{display:none}
+.ai-pick{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px}.ai-pickb{cursor:pointer;margin:0}.ai-picked{font-weight:700;color:#A05F50;font-size:14px}
+.ai-stps-t{margin-bottom:6px;max-width:460px}
+@media (max-width:760px){.ai-own{grid-template-columns:1fr}}
 .ai-sec small,.ai-help{display:block;color:var(--ink-soft,#4A4541);font-size:13px;margin-top:8px;line-height:1.5}
 .ai-q{margin:18px 0 8px;font-weight:700;font-size:14px}.ai-sec h4+.ai-q{margin-top:0}
 .ai-chips{display:flex;flex-wrap:wrap;gap:8px}
 .ai-chip{display:inline-flex;align-items:center;gap:8px;border:1.5px solid #CFCAC2;border-radius:99px;padding:7px 14px;font-size:14px;cursor:pointer;background:#fff;user-select:none;line-height:1.3}
 .ai-chip input{accent-color:#A05F50;margin:0}
-.ai-chip:has(input:checked){border-color:#A05F50;background:rgba(160,95,80,.1);color:#834B3F;font-weight:700}
+.ai-chip:has(input:checked){border-color:#A05F50;background:rgba(160,95,80,.1);color:#834B3F}
+.ai-chip,.ai-chip *{font-weight:500!important}
 .ai-chip:has(input:focus-visible){outline:2px solid #A05F50;outline-offset:2px}
 .ai-times .ai-chip{min-width:74px;justify-content:center}
 .ai-solo{margin-top:14px;display:flex;width:fit-content;max-width:100%}
