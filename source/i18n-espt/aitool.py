@@ -135,7 +135,7 @@ QFROM = ['21:00','22:00','23:00']
 QTO = ['07:00','08:00','09:00']
 PH = {
  'Street and number, area, city, country': ('Straat en nummer, wijk, stad, land','Calle y número, barrio, ciudad, país','Rua e número, bairro, cidade, país'),
- 'e.g. /Users/you/Pictures/Villa Seseh': ('bijv. /Users/jij/Pictures/Villa Seseh','p. ej. /Users/tu/Pictures/Villa Seseh','ex.: /Users/voce/Pictures/Villa Seseh'),
+ 'e.g. /Users/you/Pictures/Property': ('bijv. /Users/jij/Pictures/Woning','p. ej. /Users/tu/Pictures/Alojamiento','ex.: /Users/voce/Pictures/Imovel'),
 }
 T.update({
 '3908': ('Choose the folder','Kies de map','Elegir la carpeta','Escolher a pasta'),
@@ -151,4 +151,8 @@ T.update({
 '3606': ('Click your options below, the same ones Airbnb asks for. No typing, except the address and your photos folder.','Klik hieronder je opties aan, dezelfde die Airbnb vraagt. Niets typen, behalve het adres en je fotomap.','Elige abajo tus opciones, las mismas que pide Airbnb. No tienes que escribir nada, salvo la dirección y tu carpeta de fotos.','Clique nas opções abaixo, as mesmas que o Airbnb pede. Nada para digitar, só o endereço e a pasta das fotos.'),
 '3607': ('The prompt at the bottom builds itself while you click. Copy it.','De prompt onderaan bouwt zichzelf terwijl je klikt. Kopieer hem.','El prompt de abajo se va creando mientras haces clic. Cópialo.','O prompt lá embaixo vai se montando enquanto você clica. Copie.'),
 '3608': ('Open Claude with access to your browser and your photos folder (for example the Claude desktop app with the Claude in Chrome extension) and paste the prompt. Claude researches the area and the price, writes the texts, uploads the photos and creates the listing. It asks you before publishing and sets the listing to Unlisted right after, so nobody can book until you have checked everything.','Open Claude met toegang tot je browser en je fotomap (bijvoorbeeld de Claude-desktopapp met de extensie Claude in Chrome) en plak de prompt. Claude onderzoekt de buurt en de prijs, schrijft de teksten, uploadt de foto’s en maakt de advertentie aan. Het vraagt het je vóór het publiceren en zet de advertentie meteen daarna op Niet zichtbaar, zodat niemand kan boeken tot jij alles hebt gecontroleerd.','Abre Claude con acceso a tu navegador y a tu carpeta de fotos (por ejemplo, la app de escritorio de Claude con la extensión Claude in Chrome) y pega el prompt. Claude investiga la zona y el precio, escribe los textos, sube las fotos y crea el anuncio. Te pregunta antes de publicar y justo después pone el anuncio como No publicado, para que nadie reserve hasta que lo hayas revisado todo.','Abra o Claude com acesso ao seu navegador e à pasta das fotos (por exemplo, o app do Claude para computador com a extensão Claude in Chrome) e cole o prompt. O Claude pesquisa a região e o preço, escreve os textos, sobe as fotos e cria o anúncio. Ele pergunta antes de publicar e, logo depois, deixa o anúncio como Não listado, para ninguém reservar até você revisar tudo.'),
+})
+T.update({
+'3915': ('Show the prompt','Prompt tonen','Ver el prompt','Ver o prompt'),
+'3916': ('Hide the prompt','Prompt verbergen','Ocultar el prompt','Ocultar o prompt'),
 })

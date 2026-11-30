@@ -2,10 +2,10 @@
 import aitool as _ai; importlib.reload(_ai)
 A=dict(_ai.T)
 A['3907']=tuple('<b>%s/</b><span>%s/</span><span>%s/</span><span>%s/</span><span>%s/</span><span>%s/</span><span>%s/</span>'%t for t in [
- ('Villa Seseh','Bedroom 1','Bedroom 2','Bathroom','Kitchen','Living room','Outside and pool'),
- ('Villa Seseh','Slaapkamer 1','Slaapkamer 2','Badkamer','Keuken','Woonkamer','Buiten en zwembad'),
- ('Villa Seseh','Dormitorio 1','Dormitorio 2','Baño','Cocina','Salón','Exterior y piscina'),
- ('Villa Seseh','Quarto 1','Quarto 2','Banheiro','Cozinha','Sala','Área externa e piscina')])
+ ('Property','Bedroom 1','Bedroom 2','Bathroom','Kitchen','Living room','Outside and pool'),
+ ('Woning','Slaapkamer 1','Slaapkamer 2','Badkamer','Keuken','Woonkamer','Buiten en zwembad'),
+ ('Alojamiento','Dormitorio 1','Dormitorio 2','Baño','Cocina','Salón','Exterior y piscina'),
+ ('Imóvel','Quarto 1','Quarto 2','Banheiro','Cozinha','Sala','Área externa e piscina')])
 nid=5000; OPT={}
 def reg(prefix,grp):
     global nid
@@ -48,21 +48,21 @@ ai=('<article class="lesson" id="ai-listing">\n'
  +sec('3639','<div class="ai-stps ai-stps-t">'+stp('cin','3640',11,18,15,True)+stp('cout','3641',9,13,11,True)+'</div>'+q('3642')
       +radios('self',[('3643','smart','Smart lock'),('3644','lockbox','Lockbox'),('3645','keypad','Keypad'),('3646','host','We meet the guests in person')]))
  +sec('3647','<div class="ai-chips">'+''.join('<label class="ai-chip"><input type="checkbox" data-ai="%s" data-en="yes"%s/>%s</label>'%(k,' checked' if c else '',at(i)) for k,i,c in [('pets','3648',False),('events','3649',False),('smoke','3650',False),('photo','3904',False),('quiet','3651',True)])+'</div>'
-      +'<div class="ai-quiet">'+q('3902')+tradios('qfrom',_ai.QFROM,'22:00')+q('3903')+tradios('qto',_ai.QTO,'08:00')+'</div>'
+      +'<div class="ai-quiet"><div class="ai-stps ai-stps-t">'+stp('qfrom','3902',19,23,22,True)+stp('qto','3903',5,10,8,True)+'</div></div>'
       +q('3689')+chips('rule',_ai.RULES)
       +fld('3690','<div class="ai-own">'+''.join('<input type="text" autocomplete="off" data-ai="own%d" placeholder="%s"/>'%(n,A[i][0]) for n,i in [(1,'3912'),(2,'3913'),(3,'3914')])+'</div>')
       +solo('rules8','3652',True))
  +sec('3653',radios('cancel',[('3654','flexible','Flexible'),('3655','moderate','Moderate'),('3656','firm','Firm'),('3657','strict','Strict')],1))
  +sec('3658',oradios('lang',_ai.LANGS,'English'))
  +sec('3691',at('3692','p')+'<div class="ai-tree" data-t="3907">'+A['3907'][0]+'</div>'+at('3693','p')
-      +at('3910','span','ai-l-ph')+at('3911','span','ai-l-sub')+'<div class="ai-path"><div class="ai-pick"><label class="btn ai-pickb"><input type="file" id="ai-dir" webkitdirectory directory multiple hidden/>'+at('3908')+'</label><span class="ai-picked"></span></div>'+at('3909','small','ai-help')+fld('3694','<input type="text" autocomplete="off" spellcheck="false" data-ai="path" placeholder="e.g. /Users/you/Pictures/Villa Seseh"/><small data-t="3695">%s</small>'%A['3695'][0])+'</div>'
+      +at('3910','span','ai-l-ph')+at('3911','span','ai-l-sub')+'<div class="ai-path"><div class="ai-pick"><label class="btn ai-pickb"><input type="file" id="ai-dir" webkitdirectory directory multiple hidden/>'+at('3908')+'</label><span class="ai-picked"></span></div>'+at('3909','small','ai-help')+fld('3694','<input type="text" autocomplete="off" spellcheck="false" data-ai="path" placeholder="e.g. /Users/you/Pictures/Property"/><small data-t="3695">%s</small>'%A['3695'][0])+'</div>'
       +solo('selfph','3696'))
  +sec('3697',at('3698','p')+'<div class="ai-ex">'
       +'<figure><img alt="Airbnb listing description of our villa in Seseh, Bali" decoding="async" loading="lazy" src="img/ai-ex-desc.webp" width="1188" height="824"/>'+at('3699','figcaption')+'</figure>'
       +'<figure><img alt="The Your property section of our villa in Seseh, Bali" decoding="async" loading="lazy" src="img/ai-ex-property.webp" width="1132" height="760"/>'+at('3900','figcaption')+'</figure></div>'
       +'<div class="vk-tip">'+at('3901')+'</div>')
  +'<div class="ai-out"><header>'+at('3659','span')+'<span class="ai-count"></span></header>'+at('3660','p','ai-note')
- +'<textarea id="ai-prompt" readonly rows="18"></textarea>'
+ +'<details class="ai-pv"><summary>'+at('3915','span','ai-sh')+at('3916','span','ai-hd')+'</summary><textarea id="ai-prompt" readonly rows="18"></textarea></details>'
  +'<div class="ai-btns"><button class="btn" id="ai-copy" type="button" data-t="3661">'+A['3661'][0]+'</button><button class="btn ghost" id="ai-clear" type="button" data-t="3662">'+A['3662'][0]+'</button><span class="ai-ok" data-t="3664" hidden>'+A['3664'][0]+'</span></div>'
  +'<div class="vk-tip">'+at('3663')+'</div></div>\n'
  +'<div class="pn"><a data-t="3666" href="#manual">'+A['3666'][0]+'</a><a class="next" data-t="3667" href="#calculator">'+A['3667'][0]+'</a></div>\n')
@@ -155,7 +155,7 @@ function build(){var L=[],add=function(l,x){if(x)L.push('- '+l+': '+x)},cnt=rv('
  add('Booking',rl('book')||'ask me');add('Check-in from',hh(v('cin')));add('Checkout before',hh(v('cout')));add('Check-in method',rl('self')||'ask me');
  L.push('','HOUSE RULES');
  add('Pets',on('pets')?'allowed':'not allowed');add('Events',on('events')?'allowed':'not allowed');add('Smoking, vaping and e-cigarettes',on('smoke')?'allowed':'not allowed');
- add('Quiet hours',on('quiet')?(rv('qfrom')||'22:00')+' to '+(rv('qto')||'08:00'):'none');add('Commercial photography and filming',on('photo')?'allowed':'not allowed');
+ add('Quiet hours',on('quiet')?hh(v('qfrom'))+' to '+hh(v('qto')):'none');add('Commercial photography and filming',on('photo')?'allowed':'not allowed');
  var ex=list('rule');['own1','own2','own3'].forEach(function(k){var x=v(k);if(x)ex.push(x)});
  if(on('rules8')){var hr=rules8(cnt==='rooms');if(hr)ex.push(hr)}
  var exl=[];ex.forEach(function(x){x.split('\n').forEach(function(y){y=y.replace(/^\s*[-•*]\s*/,'').trim();if(y)exl.push('  '+y)})});
@@ -174,7 +174,7 @@ els.forEach(function(e){if(e.type==='hidden')return;e.addEventListener(e.type===
  w.querySelector('.ai-m').disabled=n<=mn;w.querySelector('.ai-p').disabled=n>=mx;store(h);build()}
  w.querySelector('.ai-m').addEventListener('click',function(){set(+h.value-1)});w.querySelector('.ai-p').addEventListener('click',function(){set(+h.value+1)});w._set=set});
 document.getElementById('ai-copy').addEventListener('click',function(){build();var t=out.value,ok=root.querySelector('.ai-ok');function done(){if(ok){ok.hidden=false;setTimeout(function(){ok.hidden=true},1800)}}
- if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,function(){out.select();document.execCommand('copy');done()});else{out.select();document.execCommand('copy');done()}});
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,fb);else fb();function fb(){var dv=out.closest('details');if(dv)dv.open=true;out.select();document.execCommand('copy');done()}});
 document.getElementById('ai-clear').addEventListener('click',function(){st={};els.forEach(function(e){if(e.type==='checkbox'||e.type==='radio')e.checked=false;else if(e.type==='hidden'){e.value=e.getAttribute('data-def');syncStp(e)}else e.value=''});els.forEach(function(e){var k=e.getAttribute('data-ai');st[k]=e.type==='checkbox'?false:e.type==='radio'?'':e.value});saveSt();
  [].slice.call(root.querySelectorAll('.ai-stp')).forEach(function(w){var h=w.querySelector('input[type=hidden]');w.querySelector('.ai-m').disabled=+h.value<=+h.getAttribute('data-min');w.querySelector('.ai-p').disabled=+h.value>=+h.getAttribute('data-max')});showPick();build()});
 var cs=document.createElement('span');cs.hidden=true;cs.setAttribute('data-t','3670');cs.textContent='filled in';root.appendChild(cs);
@@ -204,7 +204,9 @@ css="""
 .ai-own{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .ai-l-ph,.ai-l-sub{display:none}
 .ai-pick{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px}.ai-pickb{cursor:pointer;margin:0}.ai-picked{font-weight:700;color:#A05F50;font-size:14px}
-.ai-stps-t{margin-bottom:6px}
+.ai-stps.ai-stps-t{display:flex;flex-wrap:wrap;gap:10px 44px;margin:4px 0 6px}
+.ai-stps-t .ai-stp,.ai-stps-t .ai-stp:nth-child(-n+2){border:0!important;padding:4px 0;justify-content:flex-start;gap:16px}
+.ai-quiet .ai-stps-t{margin-top:12px}
 @media (max-width:760px){.ai-own{grid-template-columns:1fr}}
 .ai-sec small,.ai-help{display:block;color:var(--ink-soft,#4A4541);font-size:13px;margin-top:8px;line-height:1.5}
 .ai-q{margin:18px 0 8px;font-weight:700;font-size:14px}.ai-sec h4+.ai-q{margin-top:0}
@@ -241,6 +243,12 @@ css="""
 .ai-out .ai-count{font:700 12px var(--body,Arial);letter-spacing:.08em;text-transform:uppercase;color:#E6C9C1}
 .ai-out .ai-note{font-size:14px;opacity:.85;margin:6px 0 12px}
 .ai-out textarea{width:100%;border:0;border-radius:12px;padding:14px;font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace;background:#F4F2EF;color:#383330;resize:vertical}
+.ai-pv summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14px;color:#F4F2EF;padding:4px 0}
+.ai-pv summary::-webkit-details-marker{display:none}
+.ai-pv summary::after{content:"+";width:24px;height:24px;border-radius:50%;background:#A05F50;color:#fff;display:grid;place-items:center}
+.ai-pv[open] summary::after{content:"–"}
+.ai-pv .ai-hd,.ai-pv[open] .ai-sh{display:none}.ai-pv[open] .ai-hd{display:inline}
+.ai-pv textarea{margin-top:10px}
 .ai-btns{display:flex;gap:10px;align-items:center;margin:14px 0 4px;flex-wrap:wrap}
 .ai-btns .btn.ghost{background:transparent!important;background-image:none!important;border:1.5px solid #E2DDD8;color:#F4F2EF}
 .ai-ok{color:#cfe0c9;font-weight:700;font-size:14px}
