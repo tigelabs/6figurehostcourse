@@ -24,7 +24,6 @@ export async function onRequestPost({ request, env }) {
   const common = {
       line_items,
       metadata: meta,
-      allow_promotion_codes: 'true',
       return_url: `${origin}/checkout/thanks?session_id={CHECKOUT_SESSION_ID}`,
   };
   const base = split
