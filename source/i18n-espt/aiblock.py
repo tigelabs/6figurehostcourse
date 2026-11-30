@@ -32,7 +32,7 @@ amen=''.join(q(g)+chips('amen',lst) for g,lst in _ai.AMEN.items())
 ai=('<article class="lesson" id="ai-listing">\n'
  '<header class="lhead"><div class="lh-main">'+at('3601','span','eyebrow')+'<h1 data-t="3602">'+A['3602'][0]+'</h1>'+at('3603','p','sub')+'</div>'
  '<div class="lh-side"><span aria-hidden="true" class="mbadge sym"><small data-t="157">Tool</small><b>AI</b></span><button class="backlink" hidden="" type="button"><span aria-hidden="true">←</span> <span class="bl-t" data-t="119">Back</span></button></div>\n</header>\n'
- +'<div class="card ai-how">'+at('3604','h4')+'<ol>'+''.join(at(i,'li') for i in ['3605','3606','3607','3608'])+'</ol></div>\n'
+ +'<details class="card ai-how"><summary>'+at('3604')+'</summary><ol>'+''.join(at(i,'li') for i in ['3605','3606','3607','3608'])+'</ol></details>\n'
  +sec('3674',radios('count',[('3675','entire','entire'),('3676','rooms','rooms'),('3677','both','both')])+at('3678','small','ai-help'))
  +sec('3609',q('3610')+oradios('type',_ai.TYPES,'house')+q('3615')+chips('sub',_ai.SUB,True)
       +'<div class="ai-spaceq">'+q('3619')+radios('space',[('3620','entire','An entire place'),('3621','room','A room'),('3622','shared','A shared room in a hostel')])+'</div>'
@@ -117,7 +117,7 @@ function build(){var L=[],add=function(l,x){if(x)L.push('- '+l+': '+x)},cnt=rv('
  else if(cnt==='rooms')L.push.apply(L,['- One listing per room.'].concat(roomL));
  else L.push.apply(L,['- One listing for the entire property, plus one listing per room.'].concat(roomL,['- At the end, remind me to connect the calendars (or use a channel manager), so a booking on one listing blocks the others.']));
  L.push('','THE PROPERTY');var sub=list('sub')[0];
- add('Which best describes the place',(rl('type')||'House')+(sub?' (more specific: '+sub+')':''));
+ add('Which best describes the place',(rl('type')||'ask me')+(sub?' (more specific: '+sub+')':''));
  if(!many)add('Type of place guests will have',rl('space'));
  add('Address',v('addr')?v('addr')+' (use it in the location step and check the map pin with me)':'ask me for the exact address');
  add('Basics'+(many?' of the entire property':''),v('guests')+' guests, '+v('bedrooms')+' bedroom'+(v('bedrooms')==='1'?'':'s')+', '+v('beds')+' bed'+(v('beds')==='1'?'':'s')+', '+v('baths')+' bathroom'+(v('baths')==='1'?'':'s')+(on('privbath')?' (private)':''));
@@ -152,15 +152,15 @@ function build(){var L=[],add=function(l,x){if(x)L.push('- '+l+': '+x)},cnt=rv('
  var dc=[];if(on('weekly'))dc.push('weekly');if(on('monthly'))dc.push('monthly');if(dc.length)L.push('- Turn on a '+dc.join(' and a ')+' discount with a percentage that is normal for the area.');
  if(on('promo'))L.push('- Turn on the new listing promotion if Airbnb offers it.');
  L.push('- In your summary, show me the listings you compared and why you chose this price.','','BOOKING AND CHECK-IN');
- add('Booking',rl('book'));add('Check-in from',hh(v('cin')));add('Checkout before',hh(v('cout')));add('Check-in method',rl('self'));
+ add('Booking',rl('book')||'ask me');add('Check-in from',hh(v('cin')));add('Checkout before',hh(v('cout')));add('Check-in method',rl('self')||'ask me');
  L.push('','HOUSE RULES');
  add('Pets',on('pets')?'allowed':'not allowed');add('Events',on('events')?'allowed':'not allowed');add('Smoking, vaping and e-cigarettes',on('smoke')?'allowed':'not allowed');
- add('Quiet hours',on('quiet')?rv('qfrom')+' to '+rv('qto'):'none');add('Commercial photography and filming',on('photo')?'allowed':'not allowed');
+ add('Quiet hours',on('quiet')?(rv('qfrom')||'22:00')+' to '+(rv('qto')||'08:00'):'none');add('Commercial photography and filming',on('photo')?'allowed':'not allowed');
  var ex=list('rule');['own1','own2','own3'].forEach(function(k){var x=v(k);if(x)ex.push(x)});
  if(on('rules8')){var hr=rules8(cnt==='rooms');if(hr)ex.push(hr)}
  var exl=[];ex.forEach(function(x){x.split('\n').forEach(function(y){y=y.replace(/^\s*[-•*]\s*/,'').trim();if(y)exl.push('  '+y)})});
  if(exl.length)L.push('- Additional rules (write them in the house rules, short and friendly; fill in anything in [brackets] from the details above, or ask me; leave out anything that repeats or contradicts the rules above, the choices above win):\n'+exl.join('\n'));
- L.push('','CANCELLATION POLICY','- '+rl('cancel'),'','WHEN YOU ARE DONE',
+ if(rl('cancel'))L.push('','CANCELLATION POLICY','- '+rl('cancel'));L.push('','WHEN YOU ARE DONE',
  '- Give me a short summary: the listing'+(many?'s':'')+' you created with links, the 10 title options, the price and the listings you compared, and a checklist of what I still need to check or do myself (photos, map pin, verification, payout).',
  '- Remind me to check every detail, especially the price, before I switch the listing'+(many?'s':'')+' from Unlisted to Listed.');
  out.value=L.join('\n');
@@ -175,7 +175,7 @@ els.forEach(function(e){if(e.type==='hidden')return;e.addEventListener(e.type===
  w.querySelector('.ai-m').addEventListener('click',function(){set(+h.value-1)});w.querySelector('.ai-p').addEventListener('click',function(){set(+h.value+1)});w._set=set});
 document.getElementById('ai-copy').addEventListener('click',function(){build();var t=out.value,ok=root.querySelector('.ai-ok');function done(){if(ok){ok.hidden=false;setTimeout(function(){ok.hidden=true},1800)}}
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,function(){out.select();document.execCommand('copy');done()});else{out.select();document.execCommand('copy');done()}});
-document.getElementById('ai-clear').addEventListener('click',function(){st={};saveSt();els.forEach(function(e){if(e.type==='checkbox'||e.type==='radio')e.checked=!!e.defaultChecked;else if(e.type==='hidden'){e.value=e.getAttribute('data-def');syncStp(e)}else e.value=''});
+document.getElementById('ai-clear').addEventListener('click',function(){st={};els.forEach(function(e){if(e.type==='checkbox'||e.type==='radio')e.checked=false;else if(e.type==='hidden'){e.value=e.getAttribute('data-def');syncStp(e)}else e.value=''});els.forEach(function(e){var k=e.getAttribute('data-ai');st[k]=e.type==='checkbox'?false:e.type==='radio'?'':e.value});saveSt();
  [].slice.call(root.querySelectorAll('.ai-stp')).forEach(function(w){var h=w.querySelector('input[type=hidden]');w.querySelector('.ai-m').disabled=+h.value<=+h.getAttribute('data-min');w.querySelector('.ai-p').disabled=+h.value>=+h.getAttribute('data-max')});showPick();build()});
 var cs=document.createElement('span');cs.hidden=true;cs.setAttribute('data-t','3670');cs.textContent='filled in';root.appendChild(cs);
 var dir=document.getElementById('ai-dir'),pkd=root.querySelector('.ai-picked');
@@ -194,7 +194,11 @@ document.addEventListener('click',function(e){if(e.target.closest&&e.target.clos
 i=s.rfind('</body>'); s=s[:i]+js+s[i:]
 css="""
 /* AI listing builder v2 */
-.ai-how ol{margin:8px 0 0}
+.ai-how ol{margin:14px 0 0}
+.ai-how summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;font-size:16px}
+.ai-how summary::-webkit-details-marker{display:none}
+.ai-how summary::after{content:"+";width:26px;height:26px;border-radius:50%;background:#A05F50;color:#fff;display:grid;place-items:center;flex:none;font-weight:700}
+.ai-how[open] summary::after{content:"–"}
 .ai-sec{margin:16px 0}.ai-sec h4{margin:0 0 14px}
 .ai-sec textarea,.ai-sec input[type=text]{width:100%;border:1.5px solid var(--ink);border-radius:8px;padding:9px 11px;background:#fff;font:inherit;font-size:15px}
 .ai-own{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
