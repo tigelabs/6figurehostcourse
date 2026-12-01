@@ -1,3 +1,4 @@
+import { isNewAccount, NEW_PRICES } from './offer.js';
 // Shared helpers for the 6-Figure Host course gate.
 // Storage (Cloudflare KV, binding "CODES"):
 //   code:HOST-XXXX-XXXX  -> {code, email, name, orderId, active, devices:[...], createdAt, source}
@@ -180,7 +181,7 @@ export async function stripe(env, method, path, params, idempotencyKey, version)
 }
 
 // Price for each product, set in Cloudflare (PRICE_COURSE, PRICE_BARCELONA, PRICE_BALI).
-export function priceFor(env, sku) { return env[`PRICE_${sku.toUpperCase()}`]; }
+export function priceFor(env, sku) { return isNewAccount(env) ? NEW_PRICES[sku] : env[`PRICE_${sku.toUpperCase()}`]; }
 
 // Give a buyer what they paid for. Safe to call many times for the same payment.
 // Finds the buyer's existing code by email, or makes a new one, and adds the products.

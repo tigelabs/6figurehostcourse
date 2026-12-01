@@ -3,7 +3,7 @@
 // Buyers see USD plus their local currency (Stripe Adaptive Pricing).
 // "extras" are the city guides ticked as add-ons on the checkout page.
 import { stripe, priceFor, json, SKUS } from '../../../src/lib.js';
-import { coursePrice, SPLIT_MONTHS, phase } from '../../../src/offer.js';
+import { coursePrice, SPLIT_MONTHS, phase, isNewAccount } from '../../../src/offer.js';
 
 export async function onRequestPost({ request, env }) {
   let b = {}; try { b = await request.json(); } catch {}
@@ -24,6 +24,8 @@ export async function onRequestPost({ request, env }) {
   const common = {
       line_items,
       metadata: meta,
+      // Stripe Tax on the new account (prices are tax-inclusive, so the buyer pays the price shown).
+      ...(isNewAccount(env) ? { automatic_tax: { enabled: 'true' } } : {}),
       return_url: `${origin}/checkout/thanks?session_id={CHECKOUT_SESSION_ID}`,
   };
   const base = split
