@@ -1,10 +1,10 @@
 /* Black Friday offer for the 6-Figure Host Course.
-   Phases (Barcelona time): pre = until 27 Nov 00:00, bf = 27 Nov 00:00 to 30 Nov 23:59, after = from 1 Dec.
+   Phases (Barcelona time): pre = until 27 Nov 00:00, bf = 27 Nov 00:00 to 5 Dec 23:59, after = from 6 Dec.
    Currency: EUR or USD (prices set in EUR, USD converted at a fixed rate), chosen with the toggle; remembered on this device and passed to the checkout as ?cur=eur.
    The server (functions/api/checkout/session.js, src/offer.js) uses the same dates to pick the Stripe price.
    Preview a phase with ?phase=pre | bf | after (display only; the checkout always charges the real price). */
 (function () {
-  var START = Date.parse('2026-11-26T23:00:00Z'), END = Date.parse('2026-11-30T23:00:00Z');
+  var START = Date.parse('2026-11-26T23:00:00Z'), END = Date.parse('2026-12-05T23:00:00Z');
   var q = (location.search.match(/[?&]phase=(pre|bf|after)/) || [])[1];
   var now = Date.now();
   var phase = q || (now < START ? 'pre' : now < END ? 'bf' : 'after');
@@ -71,7 +71,7 @@
       var nx = a.nextElementSibling, el = nx && nx.classList.contains('upnote') ? nx : null;
       if (!el) { el = document.createElement('small'); el.className = 'upnote'; a.parentNode.insertBefore(el, a.nextSibling); }
       var split = /plan=split/.test(a.getAttribute('href'));
-      el.textContent = split ? 'Goes up to ' + O.months + ' × ' + m(O.regSplit) + ' when Black Friday ends (30 Nov)' : 'Price goes up to ' + m(O.reg) + ' when Black Friday ends (30 Nov)';
+      el.textContent = split ? 'Goes up to ' + O.months + ' × ' + m(O.regSplit) + ' when Black Friday ends (5 Dec)' : 'Price goes up to ' + m(O.reg) + ' when Black Friday ends (5 Dec)';
       el.hidden = phase !== 'bf';
     });
     set('barbtn', phase === 'bf' ? 'Get the Black Friday price' : phase === 'pre' ? 'See the offer' : 'Get the course');

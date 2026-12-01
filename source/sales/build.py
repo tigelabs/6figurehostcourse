@@ -61,7 +61,7 @@ def page(path, title, desc, body, active='', foot=True):
 <meta name="twitter:image" content="https://6figurehost.com/assets/share.jpg">
 %s
 <link rel="stylesheet" href="/assets/sales.css?v=20261124z">
-<script src="/assets/offer.js?v=9" defer></script>
+<script src="/assets/offer.js?v=10" defer></script>
 </head>
 <body>
 <div class="pg">

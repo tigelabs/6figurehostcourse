@@ -198,7 +198,7 @@ window.claude={use:async n=>n==='db'?db:n==='user'?{can:async()=>true}:null};
       <p class="eyb">Black Friday relaunch · 6 Figure Host</p>
       <h1 id="cdTitle">Doors open <em>in</em></h1>
       <div class="cd" id="cd"></div>
-      <p class="offer"><b>€147 / $170</b> instead of €297 · or 3 × €49 · 27 Nov 00:00 until 30 Nov 23:59, Barcelona time</p>
+      <p class="offer"><b>€147 / $170</b> instead of €297 · or 3 × €49 · 27 Nov 00:00 until 5 Dec 23:59, Barcelona time</p>
     </div>
     <div class="rail" id="rail"></div>
   </div>
@@ -327,7 +327,7 @@ window.claude={use:async n=>n==='db'?db:n==='user'?{can:async()=>true}:null};
 
 <script>
 {
-const OPEN=Date.UTC(2026,10,26,23,0),CLOSE=Date.UTC(2026,10,30,23,0),CART=['2026-11-27','2026-11-28','2026-11-29','2026-11-30'];
+const OPEN=Date.UTC(2026,10,26,23,0),CLOSE=Date.UTC(2026,11,5,23,0),CART=['2026-11-27','2026-11-28','2026-11-29','2026-11-30'];
 const STAGES=[['Ops','Behind the scenes'],['Anticipation','"Something exciting is coming"'],['Old beliefs','"Maybe there\'s a better way"'],["What's possible",'"Maybe I could do this too"'],['Authority','"They know what they\'re talking about"'],['Desire','"I want that result"'],['Invite to buy','"This is what I\'ve been looking for"'],['Objections','"Maybe I can actually do this"'],['Urgency','"I don\'t want to miss this"'],['Post-launch','Welcome buyers, thank everyone']];
 const FW=[[1,'Build anticipation','Something exciting is coming. I want to know more.','Create curiosity. Sneak peeks, countdowns, "only 4 days until…". Keep it going in stories the whole launch.'],[2,'Break old beliefs','Maybe there\'s a better way than what I\'ve been doing.','Challenge what keeps them stuck: you need to own property, you need lots of money, Barcelona is impossible.'],[3,'Show what\'s possible','Maybe I could do this too.','Examples and real results: the Barcelona co-living case study, before & after, "if we can, you can".'],[4,'Build authority','They know what they\'re talking about.','"If we had to start from zero", "5 things we wish we knew", our framework. Teaching, not bragging.'],[5,'Create desire','I want that result for myself.','"Imagine waking up to a booking…", "this time next year". Connect them with the life, not just the numbers.'],[6,'Invite to buy','This is exactly what I\'ve been looking for.','What it is, who it\'s for and NOT for, what\'s inside, price and split pay. Don\'t assume they know.'],[7,'Overcome objections','Maybe I can actually do this.','No experience, full-time job, no property, budget, landlords, strict rules. Answer before they ask.'],[8,'Spark urgency','I don\'t want to miss this opportunity.','"Last day", "a few hours left", price back to €297 at midnight. Real deadline, several reminders.']];
 const STATUS=['idea','drafting','ready','scheduled','done'];
@@ -344,7 +344,7 @@ const stageOf=i=>{const c=CAT[catOf(i)];return c&&c[2]?c[2]:0};
 const pill=c=>{const k=CAT[c];return k?`<span class="cat" style="background:${k[3]};color:${k[4]}">${esc(k[1])}</span>`:''};
 const fmtB=t=>`<span class="fmt f-${esc(t)}">${esc(FMT[t]||t)}</span>`;
 const bord=i=>{const k=CAT[catOf(i)];return k?`border-left-color:${k[3]}`:''};
-const PHASES=['Before launch','Launch day · 27 Nov','Open cart','Cart close · 30 Nov','After launch'];
+const PHASES=['Before launch','Launch day · 27 Nov','Open cart','Cart close · 5 Dec','After launch'];
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let S={items:[],checks:[],days:{},goal:{}},db=null,canWrite=true,view='overview',calMode='week',bMode=inLaunch(new Date(Date.now()).toISOString().slice(0,10))?'launch':'normal',iFmt='post',sampleFn=null,dragId=null,mon=[2026,10],filt=new Set(Object.keys(TYPES)),editing=null;
 
@@ -375,7 +375,7 @@ function tick(){
 /* ---------- overview ---------- */
 function rOverview(){
   const t=today(),now=Date.now();
-  const ph=[['Pre-launch','Story · case study · authority',now<OPEN],['Cart open','27–30 Nov · €147',now>=OPEN&&now<CLOSE],['After launch','Welcome · thank you · debrief',now>=CLOSE]];
+  const ph=[['Pre-launch','Story · case study · authority',now<OPEN],['Cart open','27 Nov–5 Dec · €147',now>=OPEN&&now<CLOSE],['After launch','Welcome · thank you · debrief',now>=CLOSE]];
   const idx=ph.findIndex(p=>p[2]);
   $('#rail').innerHTML=ph.map((p,i)=>`<div class="ph ${i===idx?'now':i<idx?'past':''}"><i></i><div><b>${p[0]}</b><br><span>${p[1]}</span></div><span>${i===idx?'Now':''}</span></div>`).join('');
   $('#todayDate').textContent=dLabel(t,{weekday:'long',day:'numeric',month:'long'})+' in Barcelona';
@@ -511,7 +511,7 @@ function rHooks(){const hs=$('#fHooks').value.split('\n').map(s=>s.trim()).filte
 $('#fHooks').addEventListener('input',rHooks);
 $('#fHookList').addEventListener('click',e=>{const b=e.target.closest('[data-hk]');if(!b)return;const hs=$('#fHooks').value.split('\n').map(s=>s.trim()).filter(Boolean),k=+b.dataset.hk,cur=$('#fTitle').value.trim();const pick=hs[k];hs.splice(k,1,...(cur?[cur]:[]));$('#fTitle').value=pick;$('#fHooks').value=hs.join('\n');rHooks()});
 $('#fSuggest').addEventListener('click',async()=>{if(!sampleFn)return;const b=$('#fSuggest');b.disabled=true;$('#fSugMsg').textContent='Writing hooks…';
-  try{const c=CAT[$('#fCat').value];const v=await sampleFn.json(`Write 5 scroll-stopping hooks for a ${FMT[$('#fType').value]} (${$('#fChan').value||'Instagram'}) by Farah & Daniel of 6 Figure Host: 10 years of Airbnb rental arbitrage, apartments in Barcelona (mid-term stays of 31+ nights, no tourist licence, 4-6 bedroom co-living) and a villa in Bali, they own no property. Black Friday: course €147 instead of €297 until 30 Nov, no more discounts this year.\nContent category: ${c?c[1]+' ('+(CDESC[c[0]]||'')+')':'none'}\nCurrent hook: ${$('#fTitle').value}\nNotes: ${$('#fNotes').value.slice(0,800)}\nRules: warm, honest, natural, short (max 12 words), no invented numbers or results, no clickbait lies, no "comment" or "DM" calls to action (comments and DMs are off). Mix: a bold claim, a question, a "POV/you" line, a number, a contrarian take.\nReply with JSON only: {"hooks":["...","...","...","...","..."]}`,{modelTier:'quick'});
+  try{const c=CAT[$('#fCat').value];const v=await sampleFn.json(`Write 5 scroll-stopping hooks for a ${FMT[$('#fType').value]} (${$('#fChan').value||'Instagram'}) by Farah & Daniel of 6 Figure Host: 10 years of Airbnb rental arbitrage, apartments in Barcelona (mid-term stays of 31+ nights, no tourist licence, 4-6 bedroom co-living) and a villa in Bali, they own no property. Black Friday: course €147 instead of €297 until 5 Dec, no more discounts this year.\nContent category: ${c?c[1]+' ('+(CDESC[c[0]]||'')+')':'none'}\nCurrent hook: ${$('#fTitle').value}\nNotes: ${$('#fNotes').value.slice(0,800)}\nRules: warm, honest, natural, short (max 12 words), no invented numbers or results, no clickbait lies, no "comment" or "DM" calls to action (comments and DMs are off). Mix: a bold claim, a question, a "POV/you" line, a number, a contrarian take.\nReply with JSON only: {"hooks":["...","...","...","...","..."]}`,{modelTier:'quick'});
     const hs=(v&&v.hooks||[]).filter(x=>typeof x==='string').slice(0,5);if(hs.length){$('#fHooks').value=($('#fHooks').value.trim()?$('#fHooks').value.trim()+'\n':'')+hs.join('\n');rHooks();$('#fSugMsg').textContent='Added 5 hooks. Save to keep them.'}else $('#fSugMsg').textContent='No hooks came back. Try again.'}
   catch(e){$('#fSugMsg').textContent=e?.code==='rate_limited'?'Too many requests, try again in a minute.':'Could not write hooks right now.'}b.disabled=false});
 function closeEd(){$('#ov').classList.remove('on');editing=null}
