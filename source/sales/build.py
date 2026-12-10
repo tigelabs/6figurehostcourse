@@ -136,7 +136,6 @@ def course_base():
     s = BASE
     s = re.sub(r'<div class="bar">.*?</div>\n</div>\n', lambda m: OFFERBAR_HTML, s, count=1, flags=re.S)
     s = sub(s, '<span class="pill">Now an interactive guide + host starter kit</span>', '<span class="pill">Interactive course + host starter kit</span>')
-    s = sub(s, '<span class="dp">Host Guide</span>', '<span class="dp">Host Course</span>')
     s = sub(s, '<p class="lead">The step-by-step system to build a profitable, legal rental business, even without owning property.</p>', '<p class="lead">The step-by-step system to build a profitable, legal rental business (with or without owning property).</p>')
     s = s.replace('href="#offer"', 'href="/checkout"')
     s = s.replace('Get instant access for $149', '<span data-o="cta">Get instant access for $343</span>')
@@ -475,7 +474,7 @@ def home_page():
 MC_SECTION = """<section class="mcv2" aria-label="Free masterclass video">
 <div class="mcv2-in">
 <p class="mcv2-k">Free masterclass</p>
-<h1 class="mcv2-t"><span>How we went from struggling to pay rent</span> <span>to building a 6-figure Airbnb business</span> <span>and how you can do it too</span></h1>
+<h1 class="mcv2-t"><span>How we went from struggling to pay rent</span> <span>to building our Airbnb business</span> <span>and how you can do it too</span></h1>
 <div class="mcv2-frame" id="mcv2-frame"><button type="button" class="mcv2-play" id="mcv2-play" aria-label="Play the free masterclass video"><img src="/assets/sales/mc-thumb.webp" width="1280" height="720" alt="Daniel and Farah smiling at sunset in Bali"><span class="mcv2-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="mcv2-cap">Watch the free masterclass</span></button></div>
 <script>(function(){var b=document.getElementById('mcv2-play'),fr=document.getElementById('mcv2-frame');if(!b||!fr)return;var done=false;function go(muted){if(done)return;done=true;var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/0Bfym8N8JJA?rel=0&modestbranding=1&playsinline=1&autoplay=1&enablejsapi=1'+(muted?'&mute=1':'');f.title='Rental Insiders masterclass';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';f.allowFullscreen=true;b.replaceWith(f);if(muted){var u=document.createElement('button');u.type='button';u.className='mcv2-unmute';u.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Tap for sound';u.addEventListener('click',function(){function c(fn,a){f.contentWindow.postMessage(JSON.stringify({event:'command',func:fn,args:a||[]}),'*');}c('seekTo',[0,true]);c('unMute');c('setVolume',[100]);c('playVideo');u.remove();});fr.appendChild(u);}}b.addEventListener('click',function(){go(false);});setTimeout(function(){go(true);},2000);})();</script>
 <div class="mcv2-note"><p>*In the video we still mention our old guide and its price. We have now upgraded it to the full Rental Insiders Course, which has much more value. It is normally sold for <s><span data-h="p297"></span></s>, but with the masterclass discount it is <b><span data-h="p197"></span></b>. We will update this masterclass soon.</p></div>
@@ -574,7 +573,7 @@ def story_page():
     body = '''<header class="st-hero">
 <div class="in">
 <h1 class="h-h2"><span class="sc">Our story</span>From sleeping on the couch to having multiple homes around the world</h1>
-<p class="st-lead">How two broke housemates in Barcelona built a six-figure hosting business with properties in Spain and Bali, without owning a single one of them.</p>
+<p class="st-lead">How two broke housemates in Barcelona built a hosting business with properties in Spain and Bali, without owning a single one of them.</p>
 <p class="st-by">Daniel &amp; Farah</p>
 </div>
 </header>
@@ -589,7 +588,7 @@ def story_page():
 <div class="h-ctas"><a class="cta" href="/course/">Start here</a></div>
 </div>
 </section>'''
-    return page('our-story/', 'Our story · Rental Insiders', 'How Daniel & Farah went from sleeping on the couch in Barcelona to a six-figure hosting business with homes around the world, without owning property.', body, 'story')
+    return page('our-story/', 'Our story · Rental Insiders', 'How Daniel & Farah went from sleeping on the couch in Barcelona to a hosting business with homes around the world, without owning property.', body, 'story')
 
 
 def free_masterclass_page():
@@ -598,7 +597,7 @@ def free_masterclass_page():
 <div class="fm-side">
 <div class="fm-box">
 <h1 class="fm-h">Free masterclass</h1>
-<p class="fm-sub">How we went from struggling to pay rent to building a <span style="white-space:nowrap">6-figure</span> Airbnb business and how you can do it too</p>
+<p class="fm-sub">How we went from struggling to pay rent to building our Airbnb business and how you can do it too</p>
 <p class="fm-txt">Even if you don’t own property, have no real estate license or don't know where to start 💸🏡</p>
 <form class="fm-form" id="fm-form" novalidate>
 <label class="fm-l"><span class="fm-sr">Email address</span><input name="email" type="email" autocomplete="email" placeholder="Email address" required maxlength="200"></label>
