@@ -17,7 +17,7 @@ export async function onRequest(context) {
   // The site moved to rentalinsiders.site. Pages on the old domain (and www) redirect there;
   // /api/ stays reachable on the old domain so payment webhooks and old forms keep working.
   const host = url.hostname.toLowerCase();
-  if ((host === '6figurehost.com' || host === 'www.6figurehost.com' || host === 'www.rentalinsiders.site') && !url.pathname.startsWith('/api/')) {
+  if (env.MOVE_DOMAIN === '1' && (host === '6figurehost.com' || host === 'www.6figurehost.com' || host === 'www.rentalinsiders.site') && !url.pathname.startsWith('/api/')) {
     return Response.redirect('https://rentalinsiders.site' + url.pathname + url.search, 301);
   }
   // Encoded slashes or backslashes (/hostcourse%2Findex.html) would slip past the path checks below
