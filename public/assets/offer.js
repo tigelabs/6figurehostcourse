@@ -18,6 +18,17 @@
   var O = window.FH_OFFER = { phase: phase, start: START, end: END, months: 3, rate: RATE };
   // Coming from the free masterclass page (?offer=mc): after Black Friday the course keeps the discounted price.
   O.mcOffer = /[?&]offer=mc\b/.test(location.search);
+  // The masterclass discount lasts 3 days per visitor (server cookie, /api/mc). If this visitor's window is over,
+  // drop ?offer=mc and reload so the page shows the regular price (the server charges it anyway).
+  if (O.mcOffer && phase === 'after' && !q) {
+    try {
+      fetch('/api/mc', { credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (j) {
+        if (j && j.active) { O.mcEnd = j.end; return; }
+        var u = location.pathname + location.search.replace(/([?&])offer=mc\b&?/, '$1').replace(/[?&]$/, '') + location.hash;
+        location.replace(u);
+      }).catch(function () {});
+    } catch (e) {}
+  }
   var P = {};
   function setPrices() {
     var t = TABLE[O.cur] || TABLE.usd, bf = phase === 'bf' || (O.mcOffer && phase === 'after');

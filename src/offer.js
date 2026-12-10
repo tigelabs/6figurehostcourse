@@ -1,3 +1,4 @@
+import { signValue, readSigned } from './lib.js';
 // Black Friday for the course (same dates as public/assets/offer.js), Barcelona time:
 // 27 Nov 2026 00:00 until the end of 5 Dec 2026. Before and after: regular price.
 export const BF_START = Date.parse('2026-11-26T23:00:00Z');
@@ -34,3 +35,15 @@ export function coursePrice(env, plan, now = Date.now(), mc = false) {
   return bf ? COURSE_PRICES.oneBf : COURSE_PRICES.one;
 }
 export const SPLIT_MONTHS = 3;
+// Masterclass discount: each visitor gets MC_DAYS from the first time they open the masterclass page.
+// The start time lives in a signed cookie (set by /api/mc?start=1); the checkout only gives the discount inside that window.
+export const MC_DAYS = 3, MC_COOKIE = 'ri_mc';
+export async function mcWindow(env, request) {
+  const m = (request.headers.get('Cookie') || '').match(new RegExp(`(?:^|;\\s*)${MC_COOKIE}=([^;]+)`));
+  const v = m ? await readSigned(env, decodeURIComponent(m[1])) : null;
+  const start = v && /^\d{13}$/.test(v) ? Number(v) : 0;
+  return start ? { start, end: start + MC_DAYS * 864e5 } : null;
+}
+export async function mcCookie(env, start) {
+  return `${MC_COOKIE}=${encodeURIComponent(await signValue(env, String(start)))}; Path=/; Max-Age=${60 * 86400}; HttpOnly; Secure; SameSite=Lax`;
+}

@@ -3,11 +3,13 @@
 // Buyers see USD plus their local currency (Stripe Adaptive Pricing).
 // "extras" are the city guides ticked as add-ons on the checkout page.
 import { stripe, priceFor, json, SKUS } from '../../../src/lib.js';
-import { coursePrice, SPLIT_MONTHS, phase, isNewAccount } from '../../../src/offer.js';
+import { coursePrice, SPLIT_MONTHS, phase, isNewAccount, mcWindow } from '../../../src/offer.js';
 
 export async function onRequestPost({ request, env }) {
   let b = {}; try { b = await request.json(); } catch {}
   const main = SKUS.includes(b.item) ? b.item : 'course';
+  // Masterclass discount only inside the visitor's own 3-day window (see /api/mc).
+  if (b.offer === 'mc') { const w = await mcWindow(env, request); if (!w || Date.now() >= w.end) b.offer = ''; }
   // The new course launches on Black Friday (27 November): no course sales before that.
   if (main === 'course' && phase() === 'pre') return json({ error: 'The new Rental Insiders Course launches on Black Friday, 27 November.' }, 403);
   const split = main === 'course' && b.plan === 'split';

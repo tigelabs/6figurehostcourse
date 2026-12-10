@@ -770,7 +770,7 @@ s{text-decoration-color:#D9773A;text-decoration-thickness:2px}
 <span data-if="isBfUp" style="display:contents"><p><b>Black Friday:</b> the course for <span data-h="p197"></span> instead of <span data-h="p297"></span>. This price is gone when the timer hits zero.</p></span>
 <span data-if="isBfMc" style="display:contents"><p><b>Black Friday:</b> the course for <span data-h="p197"></span> instead of <span data-h="p297"></span>. Black Friday ends in</p></span>
 <span data-if="isAfter" style="display:contents"><p>The interactive Rental Insiders Course: one payment of <span data-h="p297"></span>, or 3 × <span data-h="p79"></span>.</p></span>
-<span data-if="isMc" style="display:contents"><p><b>Masterclass discount:</b> the course for <span data-h="p197"></span> instead of <span data-h="p297"></span>.</p></span>
+<span data-if="isMc" style="display:contents"><p><b>Masterclass discount:</b> the course for <span data-h="p197"></span> instead of <span data-h="p297"></span>. Ends in</p></span>
 <span data-if="showCd" style="display:contents"><span class="cd sm"><span data-for="cd" data-as="u" style="display:contents"><template><span class="cd-u"><b>{{u.v}}</b><i>{{u.l}}</i></span></template></span></span></span>
 <a data-a-href="co"><span data-h="barBtn"></span></a>
 </div>
@@ -1250,7 +1250,11 @@ var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInters
 class DCLogic { constructor(){ this.state = {}; this.props = {}; } setState(o){ Object.assign(this.state, o); render(); } forceUpdate(){ render(); } }
 
 class Component extends DCLogic {
-  componentDidMount() { this.t = setInterval(() => this.setState({ now: Date.now() }), 1000); }
+  componentDidMount() {
+    this.t = setInterval(() => this.setState({ now: Date.now() }), 1000);
+    // Masterclass page: each visitor gets 3 days of masterclass discount from their first visit (server keeps the start in a cookie).
+    if (window.FH_MC) fetch('/api/mc?start=1', { credentials: 'same-origin' }).then(r => r.json()).then(j => this.setState({ mcOk: true, mcEnd: j.end || 0 })).catch(() => {});
+  }
   componentWillUnmount() { clearInterval(this.t); }
   renderVals() {
     // Same prices as the checkout (assets/offer.js): the same number in EUR and USD.
@@ -1265,7 +1269,8 @@ class Component extends DCLogic {
     var phase = qp || (now < START ? 'pre' : now < END ? 'bf' : 'after');
     // On the free masterclass page (window.FH_MC) the discount stays after Black Friday, as the "masterclass discount".
     var MC = !!window.FH_MC;
-    if (MC && phase === 'after') phase = 'mc';
+    // After Black Friday: the masterclass discount runs until this visitor's own 3-day window ends.
+    if (MC && phase === 'after' && !(st.mcOk && !(now < st.mcEnd))) phase = 'mc';
     var bf = phase === 'bf' || phase === 'mc';
     var self = this;
     var RATE = 1.156;   // EUR -> USD, the same rate as the Stripe prices (23 Nov 2026)
@@ -1276,7 +1281,7 @@ class Component extends DCLogic {
     var T = cur === 'eur' ? { reg: 297, split: 99, bf: 147, bfSplit: 49 } : { reg: 343, split: 114, bf: 170, bfSplit: 57 };
     var REG = T.reg, REG_SPLIT = T.split, BF = T.bf, BF_SPLIT = T.bfSplit, MONTHS = 3;
     var one = bf ? BF : REG, split = bf ? BF_SPLIT : REG_SPLIT;
-    var left = Math.max(0, (phase === 'pre' ? START : END) - now);
+    var left = Math.max(0, (phase === 'pre' ? START : phase === 'mc' ? (st.mcEnd || now) : END) - now);
     function two(n) { return (n < 10 ? '0' : '') + n; }
     var cd = [[Math.floor(left / 864e5), 'Days'], [Math.floor(left / 36e5) % 24, 'Hours'], [Math.floor(left / 6e4) % 60, 'Min'], [Math.floor(left / 1e3) % 60, 'Sec']]
       .map(function (x) { return { v: two(x[0]), l: x[1] }; });
@@ -1290,7 +1295,7 @@ class Component extends DCLogic {
     }
     var vCourse = REG, vCalc = amt(97), vKit = amt(150), vScripts = amt(50);
     return {
-      isPre: phase === 'pre', isBf: phase === 'bf', isBfUp: phase === 'bf' && !MC, isBfMc: phase === 'bf' && MC, isDisc: bf, isMc: phase === 'mc', isAfter: phase === 'after', showCd: phase === 'pre' || phase === 'bf', cd: cd,
+      isPre: phase === 'pre', isBf: phase === 'bf', isBfUp: phase === 'bf' && !MC, isBfMc: phase === 'bf' && MC, isDisc: bf, isMc: phase === 'mc', isAfter: phase === 'after', showCd: phase === 'pre' || phase === 'bf' || (phase === 'mc' && !!st.mcEnd), cdLabel: phase === 'mc' ? 'Masterclass discount ends in' : 'Black Friday ends in', mcGone: MC && phase === 'after', cd: cd,
       barBtn: phase === 'pre' ? 'Coming soon: Black Friday, 27 November' : phase === 'bf' ? 'Get the Black Friday price' : phase === 'mc' ? 'Get the masterclass price' : 'Get the course',
       ctaTxt: phase === 'pre' ? 'Coming soon: Black Friday, 27 November' : 'Get instant access for ' + m(one),
       btnOne: phase === 'pre' ? 'Coming soon: 27 November' : 'One-time payment',
@@ -1305,8 +1310,8 @@ class Component extends DCLogic {
       gptUrl: 'https://chatgpt.com/?q=' + enc, claudeUrl: 'https://claude.ai/new?q=' + enc,
       eurOn: cur === 'eur' ? 'true' : 'false', usdOn: cur === 'usd' ? 'true' : 'false',
       setEur: function () { saveCur('eur'); }, setUsd: function () { saveCur('usd'); },
-      co: '/checkout?cur=' + cur + (MC ? '&offer=mc' : ''),
-      coSplit: '/checkout?plan=split&cur=' + cur + (MC ? '&offer=mc' : '')
+      co: '/checkout?cur=' + cur + (MC && bf ? '&offer=mc' : ''),
+      coSplit: '/checkout?plan=split&cur=' + cur + (MC && bf ? '&offer=mc' : '')
     };
   }
 }

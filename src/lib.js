@@ -70,6 +70,15 @@ async function hmac(secret, data) {
   return b64url(await crypto.subtle.sign('HMAC', key, enc.encode(data)));
 }
 
+// Small signed values for cookies (value.signature).
+export async function signValue(env, value) { return `${value}.${await hmac(env.SESSION_SECRET, 'v:' + value)}`; }
+export async function readSigned(env, signed) {
+  const i = String(signed || '').lastIndexOf('.');
+  if (i < 1 || !env.SESSION_SECRET) return null;
+  const v = signed.slice(0, i), sig = signed.slice(i + 1);
+  return safeEqual(await hmac(env.SESSION_SECRET, 'v:' + v), sig) ? v : null;
+}
+
 export async function makeSession(env, code, device) {
   const payload = b64urlText(JSON.stringify({ c: code, d: device, t: Date.now() }));
   return `${payload}.${await hmac(env.SESSION_SECRET, payload)}`;
