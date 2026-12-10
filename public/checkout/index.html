@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Arimo:wght@400;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 <script src="https://js.stripe.com/v3/"></script>
-<script src="/assets/offer.js?v=11"></script>
+<script src="/assets/offer.js?v=12"></script>
 <style>
 :root{--green:#313A33;--terra:#A05F50;--ink:#383330;--stone:#E2DDD8;--paper:#F4F2EF;--muted:#6B625D;--orange:#D9773A;--line:rgba(56,51,48,.14)}
 *{box-sizing:border-box}
@@ -173,7 +173,7 @@ s.was{color:var(--orange);font-weight:700;margin-right:8px;text-decoration-thick
   function money(n){return OF.money?OF.money(n):'$'+n}
   if(main==='course'){$('plans').hidden=false;function plans(){$('pl-one').innerHTML=(OF.was?'<s>'+money(OF.was)+'</s> ':'')+money(OF.one);$('pl-split').innerHTML=(OF.splitWas?'<s>'+N+' × '+money(OF.splitWas)+'</s> ':'')+N+' × '+money(OF.split);}plans();
     [].forEach.call(document.querySelectorAll('.plans button'),function(b){b.addEventListener('click',function(){if(plan===b.getAttribute('data-plan'))return;plan=b.getAttribute('data-plan');render();schedule();})});}
-  if(main==='course'&&OF.phase!=='after')$('bfbox').hidden=false;
+  function bfb(){$('bfbox').hidden=!(main==='course'&&OF.phase==='mc'&&OF.mcEnd);}bfb();
   function render(){
     [].forEach.call(document.querySelectorAll('.plans button'),function(b){b.setAttribute('aria-checked',b.getAttribute('data-plan')===plan?'true':'false')});
     if(main==='course'&&plan==='split'){
@@ -186,12 +186,12 @@ s.was{color:var(--orange);font-weight:700;margin-right:8px;text-decoration-thick
     $('total').textContent=money(tot);$('save').textContent=was>tot?'You save '+money(was-tot)+' today':'One payment, lifetime access';}
   function relabel(){[].forEach.call(document.querySelectorAll('.bump'),function(b){var p=P[b.getAttribute('data-sku')];if(p)b.querySelector('.pr').innerHTML=(p.was?'<s class="was">'+money(p.was)+'</s>':'')+money(p.now)})}
   relabel();
-  OF.onchange=function(){P.course.now=OF.one;P.course.was=OF.was||0;if(main==='course')plans();relabel();render();schedule();};
+  OF.onchange=function(){bfb();P.course.now=OF.one;P.course.was=OF.was||0;if(main==='course')plans();relabel();render();schedule();};
   render();
   var stripe=null,current=null,timer=null,seq=0;
   function fail(m){var e=$('err');e.style.display=m?'block':'none';e.textContent=m||''}
   function schedule(){clearTimeout(timer);timer=setTimeout(load,350)}
-  function load(){if(main==='course'&&OF.start&&Date.now()<OF.start){$('checkout').innerHTML='<div class="soonbox"><b>Coming soon: 27 November</b><p>The new Rental Insiders Course launches on Black Friday, 27 November, at '+money(OF.bfOne)+' instead of '+money(OF.reg)+'. Come back then!</p></div>';return}var my=++seq;fail('');$('checkout').classList.add('loading');
+  function load(){var my=++seq;fail('');$('checkout').classList.add('loading');
     fetch('/api/checkout/session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({item:main,extras:plan==='split'?[]:extras,plan:plan,currency:OF.cur||'usd',offer:OF.mcOffer?'mc':''})})
     .then(function(r){return r.json()}).then(function(d){
       if(my!==seq)return;

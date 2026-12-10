@@ -166,7 +166,6 @@ button.bar i::before{content:"";width:7px;height:7px;border-right:2px solid var(
 
 <nav class="btns" aria-label="Links">
 <a class="btn main" href="https://rentalinsiders.site/course/">Discover our step-by-step course</a>
-<div class="bf" id="bf" hidden><p class="bf-t" id="bf-t">Black Friday opens in</p><div class="cd" id="cd"><span><b id="cd-d">00</b><i>days</i></span><span><b id="cd-h">00</b><i>hours</i></span><span><b id="cd-m">00</b><i>min</i></span><span><b id="cd-s">00</b><i>sec</i></span></div></div>
 </nav>
 
 <section class="rules" aria-labelledby="rules-h">
@@ -228,16 +227,6 @@ At the end, add a short summary I can copy into my notes, in this format:
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb);}else fb();}
   cp.addEventListener('click',function(e){e.stopPropagation();copy();});
   upd();
-  // Black Friday countdown: opens 27 Nov 00:00 Barcelona time, ends 1 Dec 00:00
-  var START=Date.parse('2026-11-26T23:00:00Z'),END=Date.parse('2026-12-05T23:00:00Z'),bf=$('bf'),bft=$('bf-t');
-  function two(n){return (n<10?'0':'')+n}
-  function tick(){var now=Date.now(),to,label;
-    if(now<START){to=START;label='Black Friday opens in';}
-    else if(now<END){to=END;label='<b>Black Friday is live.</b> Ends in';}
-    else{bf.hidden=true;return;}
-    bf.hidden=false;bft.innerHTML=label;var d=Math.max(0,Math.floor((to-now)/1000));
-    $('cd-d').textContent=two(Math.floor(d/86400));$('cd-h').textContent=two(Math.floor(d%86400/3600));$('cd-m').textContent=two(Math.floor(d%3600/60));$('cd-s').textContent=two(d%60);}
-  tick();setInterval(tick,1000);
 })();
 </script>
 </body>

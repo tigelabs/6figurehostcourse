@@ -140,7 +140,8 @@ export async function sendWelcome(env, rec) {
   if (!env.BREVO_API_KEY) return { skipped: 'no BREVO_API_KEY' };
   if (rec.email) {
     const contact = { email: rec.email, attributes: { FIRSTNAME: rec.name || '', ACCESS_CODE: rec.code }, updateEnabled: true };
-    if (env.BREVO_LIST_ID) contact.listIds = [Number(env.BREVO_LIST_ID)];
+    // Every buyer also goes on the Brevo list "Course Buyers" (ID 9, or BUYERS_LIST_ID).
+    contact.listIds = [...new Set([...(env.BREVO_LIST_ID ? [Number(env.BREVO_LIST_ID)] : []), Number(env.BUYERS_LIST_ID || 9)])];
     out.contact = await brevo(env, '/contacts', contact);
     // First sale ever: the ACCESS_CODE field may not exist in Brevo yet. Create it and try again.
     if (!out.contact.ok && /attribute/i.test(out.contact.text)) {

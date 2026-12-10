@@ -634,8 +634,8 @@ I am a foreigner looking at a plot in [village, regency], Bali, to build a [numb
 <p class="fin-sign">Farah &amp; Daniel</p>
 </div>
 <div class="vk-two">
-<div class="vk-card"><div class="vk-tag tag-t">Want help with your Bali project?</div><h4>Book a 1-on-1 Bali strategy call</h4><p>If you want a second opinion on a property, help choosing your area or an introduction to our partners, you can book a call with one of us.</p><a class="btn" href="https://ig.me/m/6figurehost" target="_blank" rel="noopener" style="margin-top:6px">Ask us about a call</a></div>
-<div class="vk-card"><div class="vk-tag tag-t">Stay connected</div><h4>Share your Bali journey</h4><p>We’d love to follow your journey and cheer you on. Send us your wins and your questions.</p><a class="btn" href="https://ig.me/m/6figurehost" target="_blank" rel="noopener" style="margin-top:6px">Message us on Instagram</a></div>
+<div class="vk-card"><div class="vk-tag tag-t">Want help with your Bali project?</div><h4>Book a 1-on-1 Bali strategy call</h4><p>If you want a second opinion on a property, help choosing your area or an introduction to our partners, you can book a call with one of us.</p><a class="btn" href="https://ig.me/m/rentalinsiders" target="_blank" rel="noopener" style="margin-top:6px">Ask us about a call</a></div>
+<div class="vk-card"><div class="vk-tag tag-t">Stay connected</div><h4>Share your Bali journey</h4><p>We’d love to follow your journey and cheer you on. Send us your wins and your questions.</p><a class="btn" href="https://ig.me/m/rentalinsiders" target="_blank" rel="noopener" style="margin-top:6px">Message us on Instagram</a></div>
 </div>
 ::part Sources
 <p>Facts and figures in this guide come from the following public sources, checked in October 2026. Rules in Indonesia change often: always confirm with a licensed professional.</p>

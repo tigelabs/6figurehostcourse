@@ -35,7 +35,7 @@ NAV = '''<nav class="nav" aria-label="Main">
 FOOT = '''<footer class="foot">
 <div class="in">
 <span>© 2026 Daniel &amp; Farah · Passion to profit LLC. All rights reserved.</span>
-<span class="flinks"><a href="/course/">Course</a><a href="/barcelona/">Barcelona guide</a><a href="/bali/">Bali guide</a><a href="/calculator/">Profit Calculator</a><a href="/our-story/">Our story</a><a href="/contact/">Contact</a><a href="/privacy">Privacy policy</a><a href="mailto:contact@6figurehost.com">contact@6figurehost.com</a><a href="https://www.instagram.com/6figurehost/" target="_blank" rel="noopener">Instagram @6figurehost</a></span>
+<span class="flinks"><a href="/course/">Course</a><a href="/barcelona/">Barcelona guide</a><a href="/bali/">Bali guide</a><a href="/calculator/">Profit Calculator</a><a href="/our-story/">Our story</a><a href="/contact/">Contact</a><a href="/privacy">Privacy policy</a><a href="mailto:contact@6figurehost.com">contact@6figurehost.com</a><a href="https://www.instagram.com/rentalinsiders/" target="_blank" rel="noopener">Instagram @rentalinsiders</a></span>
 </div>
 </footer>'''
 
@@ -61,7 +61,7 @@ def page(path, title, desc, body, active='', foot=True):
 <meta name="twitter:image" content="https://rentalinsiders.site/assets/share.jpg">
 %s
 <link rel="stylesheet" href="/assets/sales.css?v=20261124z">
-<script src="/assets/offer.js?v=11" defer></script>
+<script src="/assets/offer.js?v=12" defer></script>
 </head>
 <body>
 <div class="pg">
@@ -86,9 +86,9 @@ def sub(s, old, new, count=1):
 # ---------------------------------------------------------------- course pages
 OFFERBAR_HTML = """<div class="bar obar">
 <div class="in">
-<p data-o="bar"><b>Black Friday</b> opens 27 November: the course for $170 instead of $343.</p>
+<p data-o="bar">The new interactive Rental Insiders Course: one payment of $343, or 3 × $114.</p>
 <span class="cd sm" data-o="countdown"></span>
-<a href="/checkout" data-o="barbtn">Get the Black Friday price</a>
+<a href="/checkout" data-o="barbtn">Get the course</a>
 </div>
 </div>
 """
@@ -105,7 +105,7 @@ VALUE_STACK = """<div class="buy vstack">
 <a class="cta" href="#pricing">Choose how you pay</a>
 </div>"""
 PRICING = """<div class="pricing" id="pricing">
-<p class="pr-head" data-o="headline">Black Friday opens 27 November</p>
+<p class="pr-head" data-o="headline" hidden></p>
 <div class="cd" data-o="countdown"></div>
 <div class="curt"><span>Choose your currency</span><div class="cur" data-o="cur" role="radiogroup" aria-label="Currency"><button type="button" role="radio" data-cur="eur">€ EUR</button><button type="button" role="radio" data-cur="usd">$ USD</button></div></div>
 <div class="pr-cards">
@@ -475,11 +475,39 @@ MC_SECTION = """<section class="mcv2" aria-label="Free masterclass video">
 <div class="mcv2-in">
 <p class="mcv2-k">Free masterclass</p>
 <h1 class="mcv2-t"><span>How we went from struggling to pay rent</span> <span>to building our Airbnb business</span> <span>and how you can do it too</span></h1>
+<div class="mcv2-bonus" id="mcv2-bonus" hidden><p><b>Bonus: 24 extra hours.</b> Your access had ended, so we opened the masterclass for you one more time. It closes in</p><div class="mcv2-bcd cd" id="mcv2-bcd" aria-live="off"></div></div>
 <div class="mcv2-frame" id="mcv2-frame"><button type="button" class="mcv2-play" id="mcv2-play" aria-label="Play the free masterclass video"><img src="/assets/sales/mc-thumb.webp" width="1280" height="720" alt="Daniel and Farah smiling at sunset in Bali"><span class="mcv2-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="mcv2-cap">Watch the free masterclass</span></button></div>
-<script>(function(){var b=document.getElementById('mcv2-play'),fr=document.getElementById('mcv2-frame');if(!b||!fr)return;var done=false;function go(muted){if(done)return;done=true;var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/0Bfym8N8JJA?rel=0&modestbranding=1&playsinline=1&autoplay=1&enablejsapi=1'+(muted?'&mute=1':'');f.title='Rental Insiders masterclass';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';f.allowFullscreen=true;b.replaceWith(f);if(muted){var u=document.createElement('button');u.type='button';u.className='mcv2-unmute';u.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Tap for sound';u.addEventListener('click',function(){function c(fn,a){f.contentWindow.postMessage(JSON.stringify({event:'command',func:fn,args:a||[]}),'*');}c('seekTo',[0,true]);c('unMute');c('setVolume',[100]);c('playVideo');u.remove();});fr.appendChild(u);}}b.addEventListener('click',function(){go(false);});setTimeout(function(){go(true);},2000);})();</script>
+<script>(function(){
+/* Masterclass access is checked on the server (/api/mc, src/mc.js): the video id only comes from there while the masterclass is open. */
+var b=document.getElementById('mcv2-play'),fr=document.getElementById('mcv2-frame');if(!b||!fr)return;
+var q=location.search.match(/[?&]c=([A-Za-z0-9-]{4,20})/),vid=null,ready=false,want=null,done=false;
+function emit(s){window.FH_MCS=s;try{document.dispatchEvent(new CustomEvent('fhmc',{detail:s}))}catch(e){}}
+function go(muted){if(done)return;if(!ready){want=muted;return}if(!vid)return;done=true;var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+vid+'?rel=0&modestbranding=1&playsinline=1&autoplay=1&enablejsapi=1'+(muted?'&mute=1':'');f.title='Rental Insiders masterclass';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';f.allowFullscreen=true;b.replaceWith(f);if(muted){var u=document.createElement('button');u.type='button';u.className='mcv2-unmute';u.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Tap for sound';u.addEventListener('click',function(){function c(fn,a){f.contentWindow.postMessage(JSON.stringify({event:'command',func:fn,args:a||[]}),'*');}c('seekTo',[0,true]);c('unMute');c('setVolume',[100]);c('playVideo');u.remove();});fr.appendChild(u);}}
+function two(n){return(n<10?'0':'')+n}
+function bonus(end){var box=document.getElementById('mcv2-bonus'),el=document.getElementById('mcv2-bcd');if(!box||!el)return;box.hidden=false;var skew=Date.now()-(window.FH_MCS&&window.FH_MCS.now||Date.now());function t(){var l=Math.max(0,end-(Date.now()-skew));if(l<=0){location.reload();return}var h=Math.floor(l/36e5),m=Math.floor(l/6e4)%60,s=Math.floor(l/1e3)%60;el.innerHTML='<span class="cd-u"><b>'+two(h)+'</b><i>Hours</i></span><span class="cd-u"><b>'+two(m)+'</b><i>Min</i></span><span class="cd-u"><b>'+two(s)+'</b><i>Sec</i></span>';}t();setInterval(t,1000);}
+function closed(){var c=document.getElementById('mc-closed');if(!c)return;document.body.insertBefore(c,document.body.firstChild);c.hidden=false;document.documentElement.classList.add('mc-closed');window.scrollTo(0,0);document.title='This masterclass is closed · Rental Insiders';}
+b.addEventListener('click',function(){go(false);});
+setTimeout(function(){go(true);},2000);
+fetch('/api/mc?open=1'+(q?'&c='+q[1]:''),{credentials:'same-origin',cache:'no-store'}).then(function(r){return r.json()}).then(function(s){
+  emit(s);ready=true;
+  if(s.state==='closed'){closed();return}
+  vid=s.video||null;
+  if(s.state==='bonus'&&s.bonusEnd)bonus(s.bonusEnd);
+  if(want!==null)go(want);
+}).catch(function(){ready=true;emit({state:'error'});});
+})();</script>
 <span data-if="isDisc" style="display:contents"><div class="mcv2-note"><p>*In the video we still mention our old guide and its price. We have now upgraded it to the full Rental Insiders Course, which has much more value. It is normally sold for <s><span data-h="p297"></span></s>, but with the masterclass discount it is <b><span data-h="p197"></span></b>. We will update this masterclass soon.</p></div></span><span data-if="mcGone" style="display:contents"><div class="mcv2-note"><p>*In the video we still mention our old guide and its price. We have now upgraded it to the full Rental Insiders Course. Your masterclass discount has ended. The course is now <b><span data-h="p297"></span></b>.</p></div></span>
 <span data-if="showCd" style="display:contents"><div class="mcv2-cd"><p data-h="cdLabel"></p><div class="cd"><span data-for="cd" data-as="u" style="display:contents"><template><span class="cd-u"><b>{{u.v}}</b><i>{{u.l}}</i></span></template></span></div></div></span>
 <div class="ctawrap mcv2-cta"><a class="cta" data-a-href="co" target="_blank"><span><span data-h="ctaTxt"></span></span></a></div>
+</div>
+</section>
+<section class="pg mc-closed" id="mc-closed" hidden aria-labelledby="mc-closed-t">
+<div class="mc-closed-in">
+<a class="mc-closed-logo" href="/" aria-label="Rental Insiders home"><span class="sc">Rental</span><span class="dp">Insiders</span></a>
+<p class="mcv2-k">Free masterclass</p>
+<h1 class="mc-closed-t" id="mc-closed-t">This masterclass is closed</h1>
+<p class="mc-closed-p">The free masterclass was open for a limited time. Everything we teach in it, and much more, is in the Rental Insiders Course.</p>
+<div class="ctawrap"><a class="cta" href="/course/">See the course</a></div>
 </div>
 </section>
 """
@@ -491,6 +519,23 @@ MC_CSS = """<style>
 .mcv2-t{margin:6px 0 22px;font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(28px,3vw,44px);line-height:1.06;letter-spacing:.01em;color:#fff;max-width:none}
 .mcv2-t span{display:block;white-space:nowrap}
 .mcv2-cta{margin-top:22px;display:flex;justify-content:center}
+.mcv2-bonus{margin:0 0 16px;width:100%;max-width:760px;display:flex;flex-direction:column;align-items:center;gap:10px;background:rgba(200,115,79,.16);border:1px solid rgba(200,115,79,.55);border-radius:14px;padding:14px 18px}
+.mcv2-bonus[hidden]{display:none}
+.mcv2-bonus p{margin:0;font-size:15px;line-height:1.5;text-align:center}
+.mcv2-bonus b{color:#fff}
+.mcv2-bcd{display:flex;gap:8px}
+.mc-closed{min-height:100vh;display:flex;align-items:center;justify-content:center;background:#211814;color:#fff;padding:48px 22px;text-align:center}
+.mc-closed[hidden]{display:none}
+html.mc-closed body>*:not(#mc-closed){display:none!important}
+.mc-closed-in{max-width:620px;display:flex;flex-direction:column;align-items:center}
+.mc-closed .mc-closed-logo{color:#fff;text-decoration:none;margin-bottom:44px;display:inline-flex;align-items:baseline;gap:10px}
+.mc-closed-logo .sc{font-family:var(--script);font-size:26px}
+.mc-closed-logo .dp{font-family:var(--display);text-transform:uppercase;font-size:22px;letter-spacing:.02em}
+.mc-closed .mc-closed-t{margin:10px 0 18px;font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(30px,5vw,52px);line-height:1.04;color:#fff}
+.mc-closed .mc-closed-p{margin:0 0 30px;max-width:560px;font-family:var(--body);font-size:17px;line-height:1.6;opacity:.9}
+.mc-closed .cta{color:#fff;background:var(--terra);border-color:var(--terra)}
+.mc-closed .cta:hover{color:#fff;filter:brightness(1.08)}
+.mc-closed .mcv2-k{font-family:var(--script);font-size:30px;margin:0;color:#fff}
 .mcv2-cd{margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:10px}
 .mcv2-cd p{margin:0;font-weight:700;font-size:15px}
 @media (max-width:700px){.mcv2-t{font-size:5.4vw}.mcv2-btn{width:60px;height:60px}.mcv2-btn svg{width:26px;height:26px}.mcv2-cap{bottom:12px;font-size:18px}}
@@ -515,7 +560,7 @@ MC_CSS = """<style>
 
 def masterclass_page():
     """The free masterclass page: video on top, then the whole course sales page.
-    After Black Friday it keeps the discounted price, labelled as the masterclass discount (window.FH_MC)."""
+    The masterclass price runs 3 days per visitor (window.FH_MC, /api/mc)."""
     s = open(os.path.join(HERE, 'course_designed.html'), encoding='utf-8').read()
     s = s.replace('<title>The Rental Insiders Course · Daniel &amp; Farah</title>', '<title>Free masterclass · Rental Insiders</title>', 1)
     s = s.replace('<meta property="og:title" content="The Rental Insiders Course · Daniel &amp; Farah">', '<meta property="og:title" content="Free masterclass · Rental Insiders">', 1)
@@ -547,7 +592,7 @@ def contact_page():
 <button class="cta" type="submit">Send message</button>
 <p class="ct-status" role="status" aria-live="polite"></p>
 </form>
-<p class="ct-alt">Prefer email? Write to <a href="mailto:contact@6figurehost.com">contact@6figurehost.com</a>. You can also find us on <a href="https://www.instagram.com/6figurehost/" target="_blank" rel="noopener">Instagram @6figurehost</a>.</p>
+<p class="ct-alt">Prefer email? Write to <a href="mailto:contact@6figurehost.com">contact@6figurehost.com</a>. You can also find us on <a href="https://www.instagram.com/rentalinsiders/" target="_blank" rel="noopener">Instagram @rentalinsiders</a>.</p>
 </div>
 </div>
 </main>

@@ -1,4 +1,5 @@
 import { json } from '../../src/lib.js';
+import { codeForEmail } from '../../src/mc.js';
 
 // Free masterclass signup: puts the person in the Brevo list that starts the masterclass emails.
 // List ID comes from MC_LIST_ID (default 2, "signed up masterclass").
@@ -31,17 +32,27 @@ export async function onRequestPost({ request, env }) {
   // Someone already on the list (for example moved over from Flodesk) is taken off first,
   // so being added again starts the emails.
   await fetch(`https://api.brevo.com/v3/contacts/lists/${list}/contacts/remove`, { method: 'POST', headers: H, body: JSON.stringify({ emails: [email] }) }).catch(() => {});
-  const r = await fetch('https://api.brevo.com/v3/contacts', {
-    method: 'POST', headers: H,
-    body: JSON.stringify({ email, attributes: { FIRSTNAME: first }, listIds: [list], updateEnabled: true }),
-  });
-  if (!r.ok && r.status !== 204) return json({ error: 'That didn’t work. Please try again in a minute.' }, 502);
+  // Personal masterclass code: access runs 5 days from sign-up (src/mc.js). Saved on the contact as MC_CODE,
+  // so the emails can link to /masterclassvideo/?c={{ contact.MC_CODE }}.
+  let code = '';
+  try { code = (await codeForEmail(env, email)).rec.id; } catch {}
+  const site = new URL(request.url).origin;
+  const link = `${site}/masterclassvideo/${code ? '?c=' + code : ''}`;
+  const contact = { email, attributes: { FIRSTNAME: first, ...(code ? { MC_CODE: code } : {}) }, listIds: [list], updateEnabled: true };
+  const add = () => fetch('https://api.brevo.com/v3/contacts', { method: 'POST', headers: H, body: JSON.stringify(contact) }).catch(() => new Response('network error', { status: 599 }));
+  let r = await add();
+  // The MC_CODE field may not exist in Brevo yet: create it once and try again.
+  if (!r.ok && r.status !== 204 && code && /attribute/i.test(await r.clone().text())) {
+    await fetch('https://api.brevo.com/v3/contacts/attributes/normal/MC_CODE', { method: 'POST', headers: H, body: JSON.stringify({ type: 'text' }) }).catch(() => {});
+    r = await add();
+  }
+  if (!r.ok && r.status !== 204) return json({ error: 'That didn’t work. Please try again in a minute.', ...(env.MC_TEST === '1' ? { code } : {}) }, 502);
   // Email 1 (the access link) goes out right away as a transactional email, so it arrives even
   // while the automation is paused. The Brevo automation sends the two reminders after it.
   const tpl = Number(env.MC_TEMPLATE_ID || 7);
   await fetch('https://api.brevo.com/v3/smtp/email', {
     method: 'POST', headers: H,
-    body: JSON.stringify({ templateId: tpl, to: [{ email, name: first }] }),
+    body: JSON.stringify({ templateId: tpl, to: [{ email, name: first }], params: { MC_CODE: code, MC_LINK: link, FIRSTNAME: first } }),
   }).catch(() => {});
-  return json({ ok: true });
+  return json({ ok: true, ...(env.MC_TEST === '1' ? { code } : {}) });
 }

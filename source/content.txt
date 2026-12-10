@@ -1592,7 +1592,7 @@ Have an amazing day.
 <p class="fin-sign">Farah &amp; Daniel</p>
 </div>
 <div class="vk-two">
-<div class="vk-card"><div class="vk-tag tag-t">Stay connected</div><h4>Share your journey with us</h4><p>We’d love to follow your journey and cheer you on. Send us your first booking, your wins and your questions.</p><a class="btn" href="https://ig.me/m/6figurehost" target="_blank" rel="noopener" style="margin-top:6px">Message us on Instagram</a></div>
+<div class="vk-card"><div class="vk-tag tag-t">Stay connected</div><h4>Share your journey with us</h4><p>We’d love to follow your journey and cheer you on. Send us your first booking, your wins and your questions.</p><a class="btn" href="https://ig.me/m/rentalinsiders" target="_blank" rel="noopener" style="margin-top:6px">Message us on Instagram</a></div>
 <div class="vk-card"><div class="vk-tag tag-t">Join the community</div><h4>Keep growing with other hosts</h4><p>Post your experience, share your progress and ask questions to people who are building the same thing.</p><a class="btn" href="https://www.facebook.com/groups/6figurehost" target="_blank" rel="noopener" style="margin-top:6px">Join the community</a></div>
 </div>
 ::done You know whether you are ready for a second listing. || Your systems are standardized so the next property is a copy, not a new project.
