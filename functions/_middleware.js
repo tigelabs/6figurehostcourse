@@ -14,6 +14,12 @@ const COURSE_PUBLIC = new Set([
 export async function onRequest(context) {
   const { request, env, next } = context;
   const url = new URL(request.url);
+  // The site moved to rentalinsiders.site. Pages on the old domain (and www) redirect there;
+  // /api/ stays reachable on the old domain so payment webhooks and old forms keep working.
+  const host = url.hostname.toLowerCase();
+  if ((host === '6figurehost.com' || host === 'www.6figurehost.com' || host === 'www.rentalinsiders.site') && !url.pathname.startsWith('/api/')) {
+    return Response.redirect('https://rentalinsiders.site' + url.pathname + url.search, 301);
+  }
   // Encoded slashes or backslashes (/hostcourse%2Findex.html) would slip past the path checks below
   // while the file server still decodes them, so they are refused outright.
   if (/%2f|%5c|\\/i.test(url.pathname)) return new Response('Not found', { status: 404 });

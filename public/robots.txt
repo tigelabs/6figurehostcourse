@@ -3,4 +3,4 @@ Disallow: /hostcourse/
 Disallow: /launchroom/
 Disallow: /api/
 
-Sitemap: https://6figurehost.com/sitemap.xml
+Sitemap: https://rentalinsiders.site/sitemap.xml

@@ -14,7 +14,7 @@ FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="p
 
 NAV = '''<nav class="nav" aria-label="Main">
 <div class="in">
-<a class="logo" href="/" aria-label="6 Figure Host home"><span class="sc">6 Figure</span><span class="dp">Host</span></a>
+<a class="logo" href="/" aria-label="Rental Insiders home"><span class="sc">Rental</span><span class="dp">Insiders</span></a>
 <ul>
 <li><a href="/free-masterclass/">Free Masterclass</a></li>
 <li><a href="/our-story/"{s}>Our story</a></li>
@@ -54,11 +54,11 @@ def page(path, title, desc, body, active='', foot=True):
 <meta name="description" content="%s">
 <meta property="og:title" content="%s">
 <meta property="og:description" content="%s">
-<meta property="og:image" content="https://6figurehost.com/assets/share.jpg">
+<meta property="og:image" content="https://rentalinsiders.site/assets/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://6figurehost.com/assets/share.jpg">
+<meta name="twitter:image" content="https://rentalinsiders.site/assets/share.jpg">
 %s
 <link rel="stylesheet" href="/assets/sales.css?v=20261124z">
 <script src="/assets/offer.js?v=10" defer></script>
@@ -95,7 +95,7 @@ OFFERBAR_HTML = """<div class="bar obar">
 VALUE_STACK = """<div class="buy vstack">
 <p class="vs-h">What it’s worth</p>
 <ul class="vs">
-<li><span>6-Figure Host Course, 13 lessons</span><b data-o="vs" data-v="297">$343</b></li>
+<li><span>Rental Insiders Course, 13 lessons</span><b data-o="vs" data-v="297">$343</b></li>
 <li><span>Profit &amp; ROI Calculator</span><b data-o="vs" data-v="97">$97</b></li>
 <li><span>Host starter kit: contracts, checklists, templates</span><b data-o="vs" data-v="150">$150</b></li>
 <li><span>Landlord scripts, pitch brochure and AI prompts</span><b>included</b></li>
@@ -152,7 +152,7 @@ def course_base():
     s = sub(s, 'This guide is built from that kind of knowledge.', 'This course is built from that kind of knowledge.')
     s = sub(s, '<span class="sc b">Not an ebook</span><span class="dp">A guide you work inside</span>', '<span class="sc b">Not an ebook</span><span class="dp">A course you work inside</span>')
     s = s.replace('inside the guide', 'inside the course').replace('Inside the guide', 'Inside the course')
-    s = sub(s, '<h3 class="dp3">The interactive 6Figure Host Guide</h3>', '<h3 class="dp3">The interactive 6-Figure Host Course</h3>')
+    s = sub(s, '<h3 class="dp3">The interactive Rental Insiders Guide</h3>', '<h3 class="dp3">The interactive Rental Insiders Course</h3>')
     s = sub(s, '<li><span>Profit and ROI calculators for arbitrage, ownership and leasehold</span></li>\n</ul></div>',
             '<li><span>Profit and ROI calculators for arbitrage, ownership and leasehold</span></li>\n</ul></div>\n<div><h3 class="dp3">Coming soon</h3>\n<ul class="ticks">\n<li><span>Barcelona and Bali Host Guides, to add to your course</span></li>\n</ul></div>')
     s = re.sub(r'<details><summary>Can I get an invoice\?</summary>.*?</details>\n', '', s, count=1, flags=re.S)
@@ -194,15 +194,15 @@ def demo_videos(s):
     s = re.sub(r'<figure class="tab"><div class="ipad"><img src="/assets/sales/91704d75617ebd52941e0ad615df6340.webp"[^>]*></div>.*?</figure>',
                lambda m: vtab('/assets/sales/calculator-demo-v2.mp4', '/assets/sales/calculator-demo-v2.webp', 'A walk through the profit and ROI calculator: business expenses, the rental arbitrage numbers, the occupancy table, the 5-year profit and the break-even chart'), s, count=1, flags=re.S)
     s = re.sub(r'<img src="/assets/sales/eead1ca9095a1ffcb644315184a39f62.webp"[^>]*>', lambda m: STORY_MOSAIC, s, count=1)
-    s = s.replace('<div class="curt">', '<div class="prmock"><img src="/assets/course-mockup-wide.webp?v=1" width="1540" height="1050" alt="The 6-Figure Host Course on a laptop, tablet and phone" loading="lazy"></div>\n' + '<div class="curt">', 1)
+    s = s.replace('<div class="curt">', '<div class="prmock"><img src="/assets/course-mockup-wide.webp?v=1" width="1540" height="1050" alt="The Rental Insiders Course on a laptop, tablet and phone" loading="lazy"></div>\n' + '<div class="curt">', 1)
     s = s.replace('<span class="sc b">Before you sign</span><span class="dp">Run the numbers on a place</span>', '<span class="sc b">Our favorite tool</span><span class="dp">Run the numbers on a place</span>', 1)
     return s + '\n' + SCRUB_JS
 
 VARIANTS = {
     'course': dict(
-        title='6-Figure Host Course · Build a profitable rental business', desc='The step-by-step course by Daniel & Farah to build a profitable, legal rental business, even without owning property.'),
+        title='Rental Insiders Course · Build a profitable rental business', desc='The step-by-step course by Daniel & Farah to build a profitable, legal rental business, even without owning property.'),
     'course/start': dict(
-        title='Start a rental business without owning property · 6-Figure Host Course',
+        title='Start a rental business without owning property · Rental Insiders Course',
         desc='Rental arbitrage and co-hosting, step by step: start a profitable rental business without buying property, even on a small budget.',
         pill='For beginners · no property needed',
         lead='Start a profitable rental business <b>without buying property</b>, with rental arbitrage or co-hosting, even on a small budget.',
@@ -216,7 +216,7 @@ VARIANTS = {
         first_qa='“I don&#x27;t own any property.”',
         photo=('/assets/sales/hero-bedroom.webp', 'A bright bedroom in one of our rentals: a teak bed with white linen and a woven pendant lamp')),
     'course/owner': dict(
-        title='Turn your property into a 5-star rental · 6-Figure Host Course',
+        title='Turn your property into a 5-star rental · Rental Insiders Course',
         desc='Already own an apartment, a house or a spare room? Turn it into a profitable short- or mid-term rental that runs with systems, not with your evenings.',
         pill='For property owners',
         lead='Turn the property you already own into a <b>5-star rental that earns more</b>, and runs with systems instead of your evenings and weekends.',
@@ -231,7 +231,7 @@ VARIANTS = {
         photo=('/assets/sales/bcn-room.webp', 'A calm white bedroom with an arched ceiling in one of our Barcelona apartments'),
         good="<p>Here is the good part: <b>you already have the hardest piece, the property.</b> What you need is the right rental model for it, a listing that sells, and systems that keep working while you get on with your life.</p>"),
     'course/nomad': dict(
-        title='Rental income you can run from anywhere · 6-Figure Host Course',
+        title='Rental income you can run from anywhere · Rental Insiders Course',
         desc='Build a rental business that funds a life of travel: self check-in, automated messages and a local team, so you can manage it from anywhere.',
         pill='For digital nomads and expats',
         lead='Build a rental income that lets you <b>live, travel and work from anywhere</b>, run by systems and a local team.',
@@ -303,10 +303,10 @@ def crosssell():
 <div class="in two">
 <div class="copy">
 <h2 class="lock"><span class="sc">New to hosting?</span><span class="dp">Start with the course</span></h2>
-<p class="lead">The city guide shows you the local rules and numbers. The 6-Figure Host Course shows you how to launch, run and scale the business itself, with the host starter kit and the profit calculator included.</p>
+<p class="lead">The city guide shows you the local rules and numbers. The Rental Insiders Course shows you how to launch, run and scale the business itself, with the host starter kit and the profit calculator included.</p>
 <div class="ctawrap"><a class="cta" href="/course/">See the course</a><small>Already includes the Profit Calculator.</small></div>
 </div>
-<img src="/assets/course-mockup.webp?v=2" width="1400" height="957" alt="The 6-Figure Host Course on a laptop, tablet and phone" loading="lazy">
+<img src="/assets/course-mockup.webp?v=2" width="1400" height="957" alt="The Rental Insiders Course on a laptop, tablet and phone" loading="lazy">
 </div>
 </section>'''
 
@@ -337,7 +337,7 @@ GUIDES = {
         items=['12 interactive lessons in 3 parts', 'Rent cap checker, flat profit and company tax calculators', 'Neighbourhood scorecard', 'Checklists for contracts, guest documents, legal and tax, and new cities', 'Your Barcelona roadmap', 'The full guide as a PDF'],
         faq=[('When do I get access?', 'Right after checkout. You get your personal access code on the screen and by email, and you open the guide straight away.'),
              ('Is this legal advice?', 'No. The guide shares our experience and public information as of October 2026. Catalan and Spanish rules change fast, so always confirm your case with a lawyer and a tax advisor.'),
-             ('Do I need the course too?', 'No, the guide works on its own. If you are new to hosting, the 6-Figure Host Course covers how to launch, run and scale the business itself.'),
+             ('Do I need the course too?', 'No, the guide works on its own. If you are new to hosting, the Rental Insiders Course covers how to launch, run and scale the business itself.'),
              ('Does it only work in Barcelona?', 'The rules are specific to Barcelona and Catalonia, but lesson 11 shows you how to take the mid-term model to other European cities.'),
              ('Do you offer refunds?', 'As this is a digital product, no refunds can be given after purchase. If you bought it twice by accident, write to <a href="mailto:contact@6figurehost.com">contact@6figurehost.com</a>.')]),
     'bali': dict(
@@ -365,7 +365,7 @@ GUIDES = {
         items=['12 interactive lessons in 3 parts', 'Lease comparison, revenue check and zoning tools', 'Checklists for leasehold, land due diligence, villa inspection and KITAS documents', 'Licensing roadmap and your Bali investor roadmap', 'The full guide as a PDF'],
         faq=[('When do I get access?', 'Right after checkout. You get your personal access code on the screen and by email, and you open the guide straight away.'),
              ('Is this legal advice?', 'No. The guide shares our experience and public information as of October 2026. Indonesian rules change often and differ per regency, so always confirm your case with a licensed notary, lawyer or consultant.'),
-             ('Do I need the course too?', 'No, the guide works on its own. If you are new to hosting, the 6-Figure Host Course covers how to launch, run and scale the business itself.'),
+             ('Do I need the course too?', 'No, the guide works on its own. If you are new to hosting, the Rental Insiders Course covers how to launch, run and scale the business itself.'),
              ('Can a foreigner really do this?', 'Yes, through leasehold or a company, never through a nominee. The guide explains each legal route.'),
              ('Do you offer refunds?', 'As this is a digital product, no refunds can be given after purchase. If you bought it twice by accident, write to <a href="mailto:contact@6figurehost.com">contact@6figurehost.com</a>.')]),
 }
@@ -455,20 +455,20 @@ def calculator_page():
 </div></section>
 %(offer)s
 %(cross)s
-%(faq)s''' % dict(h=href, offer=offer('The Profit &amp; ROI Calculator', ['Calculators for rental arbitrage, ownership and leasehold', 'Business cost overview with an AI prompt for your city', 'Three occupancy scenarios, break-even chart and 5-year view', 'Multi-currency, saved on your device'], 97, 37, href, 'Secure payment by Stripe. Included in the 6-Figure Host Course.'),
-                      cross='''<section class="sec night"><div class="in two"><div class="copy"><h2 class="lock"><span class="sc">Want the full system?</span><span class="dp">The calculator is in the course</span></h2><p class="lead">The 6-Figure Host Course includes this calculator, the host starter kit and 13 lessons to launch, run and scale your rental business.</p><div class="ctawrap"><a class="cta" href="/course/">See the course</a></div></div><img src="/assets/course-mockup.webp?v=2" width="1400" height="957" alt="The 6-Figure Host Course on a laptop, tablet and phone" loading="lazy"></div></section>''',
+%(faq)s''' % dict(h=href, offer=offer('The Profit &amp; ROI Calculator', ['Calculators for rental arbitrage, ownership and leasehold', 'Business cost overview with an AI prompt for your city', 'Three occupancy scenarios, break-even chart and 5-year view', 'Multi-currency, saved on your device'], 97, 37, href, 'Secure payment by Stripe. Included in the Rental Insiders Course.'),
+                      cross='''<section class="sec night"><div class="in two"><div class="copy"><h2 class="lock"><span class="sc">Want the full system?</span><span class="dp">The calculator is in the course</span></h2><p class="lead">The Rental Insiders Course includes this calculator, the host starter kit and 13 lessons to launch, run and scale your rental business.</p><div class="ctawrap"><a class="cta" href="/course/">See the course</a></div></div><img src="/assets/course-mockup.webp?v=2" width="1400" height="957" alt="The Rental Insiders Course on a laptop, tablet and phone" loading="lazy"></div></section>''',
                       faq=faq([('Do I need Excel?', 'No. The calculator works in your browser, on your phone or laptop. Nothing to download.'),
                                ('I am bad at maths. Will I understand it?', 'Yes. You only type in the basics, like rent, rooms and nightly price. Every field has a short “What is this?” explanation.'),
                                ('What currencies does it support?', 'EUR, USD, CAD, BRL, IDR, THB, AUD, MXN, JPY, CHF and AED.'),
                                ('Is this a one-time payment?', 'Yes. You pay once and keep lifetime access.'),
-                               ('Is it included in the course?', 'Yes. If you buy the 6-Figure Host Course, the calculator is already inside.')]))
+                               ('Is it included in the course?', 'Yes. If you buy the Rental Insiders Course, the calculator is already inside.')]))
     return page('calculator/', 'Profit & ROI Calculator · Know if a property is profitable', 'See in seconds if a property is profitable before you rent or buy it: profit, ROI and break-even for arbitrage, leasehold and ownership.', body, 'calculator')
 
 
 # ---------------------------------------------------------------- home page
 def home_page():
     body = open(os.path.join(HERE, 'home_body.html'), encoding='utf-8').read()
-    return page('', '6-Figure Host · Daniel & Farah', 'Ten years of hosting in Barcelona and Bali, turned into a course, city guides and a calculator to build a profitable, legal rental business.', body)
+    return page('', 'Rental Insiders · Daniel & Farah', 'Ten years of hosting in Barcelona and Bali, turned into a course, city guides and a calculator to build a profitable, legal rental business.', body)
 
 
 # ---------------------------------------------------------------- masterclass video
@@ -477,8 +477,8 @@ MC_SECTION = """<section class="mcv2" aria-label="Free masterclass video">
 <p class="mcv2-k">Free masterclass</p>
 <h1 class="mcv2-t"><span>How we went from struggling to pay rent</span> <span>to building a 6-figure Airbnb business</span> <span>and how you can do it too</span></h1>
 <div class="mcv2-frame" id="mcv2-frame"><button type="button" class="mcv2-play" id="mcv2-play" aria-label="Play the free masterclass video"><img src="/assets/sales/mc-thumb.webp" width="1280" height="720" alt="Daniel and Farah smiling at sunset in Bali"><span class="mcv2-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="mcv2-cap">Watch the free masterclass</span></button></div>
-<script>(function(){var b=document.getElementById('mcv2-play'),fr=document.getElementById('mcv2-frame');if(!b||!fr)return;var done=false;function go(muted){if(done)return;done=true;var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/0Bfym8N8JJA?rel=0&modestbranding=1&playsinline=1&autoplay=1&enablejsapi=1'+(muted?'&mute=1':'');f.title='6-Figure Host masterclass';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';f.allowFullscreen=true;b.replaceWith(f);if(muted){var u=document.createElement('button');u.type='button';u.className='mcv2-unmute';u.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Tap for sound';u.addEventListener('click',function(){function c(fn,a){f.contentWindow.postMessage(JSON.stringify({event:'command',func:fn,args:a||[]}),'*');}c('seekTo',[0,true]);c('unMute');c('setVolume',[100]);c('playVideo');u.remove();});fr.appendChild(u);}}b.addEventListener('click',function(){go(false);});setTimeout(function(){go(true);},2000);})();</script>
-<div class="mcv2-note"><p>*In the video we still mention our old guide and its price. We have now upgraded it to the full 6-Figure Host Course, which has much more value. It is normally sold for <s><span data-h="p297"></span></s>, but with the masterclass discount it is <b><span data-h="p197"></span></b>. We will update this masterclass soon.</p></div>
+<script>(function(){var b=document.getElementById('mcv2-play'),fr=document.getElementById('mcv2-frame');if(!b||!fr)return;var done=false;function go(muted){if(done)return;done=true;var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/0Bfym8N8JJA?rel=0&modestbranding=1&playsinline=1&autoplay=1&enablejsapi=1'+(muted?'&mute=1':'');f.title='Rental Insiders masterclass';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';f.allowFullscreen=true;b.replaceWith(f);if(muted){var u=document.createElement('button');u.type='button';u.className='mcv2-unmute';u.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Tap for sound';u.addEventListener('click',function(){function c(fn,a){f.contentWindow.postMessage(JSON.stringify({event:'command',func:fn,args:a||[]}),'*');}c('seekTo',[0,true]);c('unMute');c('setVolume',[100]);c('playVideo');u.remove();});fr.appendChild(u);}}b.addEventListener('click',function(){go(false);});setTimeout(function(){go(true);},2000);})();</script>
+<div class="mcv2-note"><p>*In the video we still mention our old guide and its price. We have now upgraded it to the full Rental Insiders Course, which has much more value. It is normally sold for <s><span data-h="p297"></span></s>, but with the masterclass discount it is <b><span data-h="p197"></span></b>. We will update this masterclass soon.</p></div>
 <span data-if="showCd" style="display:contents"><div class="mcv2-cd"><p>Black Friday ends in</p><div class="cd"><span data-for="cd" data-as="u" style="display:contents"><template><span class="cd-u"><b>{{u.v}}</b><i>{{u.l}}</i></span></template></span></div></div></span>
 <div class="ctawrap mcv2-cta"><a class="cta" data-a-href="co" target="_blank"><span><span data-h="ctaTxt"></span></span></a></div>
 </div>
@@ -518,8 +518,8 @@ def masterclass_page():
     """The free masterclass page: video on top, then the whole course sales page.
     After Black Friday it keeps the discounted price, labelled as the masterclass discount (window.FH_MC)."""
     s = open(os.path.join(HERE, 'course_designed.html'), encoding='utf-8').read()
-    s = s.replace('<title>The 6-Figure Host Course · Daniel &amp; Farah</title>', '<title>Free masterclass · 6-Figure Host</title>', 1)
-    s = s.replace('<meta property="og:title" content="The 6-Figure Host Course · Daniel &amp; Farah">', '<meta property="og:title" content="Free masterclass · 6-Figure Host">', 1)
+    s = s.replace('<title>The Rental Insiders Course · Daniel &amp; Farah</title>', '<title>Free masterclass · Rental Insiders</title>', 1)
+    s = s.replace('<meta property="og:title" content="The Rental Insiders Course · Daniel &amp; Farah">', '<meta property="og:title" content="Free masterclass · Rental Insiders">', 1)
     d = 'Watch the free masterclass: how to build a profitable rental business, even without owning property.'
     s = s.replace('<meta name="description" content="The step-by-step system to build a profitable rental business (even without owning property).">', '<meta name="description" content="%s">' % d, 1)
     s = s.replace('<meta property="og:description" content="The step-by-step system to build a profitable rental business (even without owning property).">', '<meta property="og:description" content="%s">' % d, 1)
@@ -566,7 +566,7 @@ else{st.className='ct-status err';st.textContent=(x.j&&x.j.error)||'Your message
 }).catch(function(){st.className='ct-status err';st.textContent='Your message didn’t go through. Check your connection and try again.';btn.disabled=false;btn.textContent='Send message'});
 });})();
 </script>'''
-    return page('contact/', 'Contact · 6-Figure Host', 'Questions about the 6-Figure Host Course, the guides or the calculator? Send Daniel & Farah a message.', body, 'contact')
+    return page('contact/', 'Contact · Rental Insiders', 'Questions about the Rental Insiders Course, the guides or the calculator? Send Daniel & Farah a message.', body, 'contact')
 
 
 def story_page():
@@ -589,7 +589,7 @@ def story_page():
 <div class="h-ctas"><a class="cta" href="/course/">Start here</a></div>
 </div>
 </section>'''
-    return page('our-story/', 'Our story · 6-Figure Host', 'How Daniel & Farah went from sleeping on the couch in Barcelona to a six-figure hosting business with homes around the world, without owning property.', body, 'story')
+    return page('our-story/', 'Our story · Rental Insiders', 'How Daniel & Farah went from sleeping on the couch in Barcelona to a six-figure hosting business with homes around the world, without owning property.', body, 'story')
 
 
 def free_masterclass_page():
@@ -628,7 +628,7 @@ fetch('/api/masterclass',{method:'POST',headers:{'Content-Type':'application/jso
 if(!(x.ok&&x.j.ok))back((x.j&&x.j.error)||'Something went wrong. Please try again.');
 }).catch(function(){back('Something went wrong. Check your connection and try again.')})});})();
 </script>'''
-    return page('free-masterclass/', 'Free masterclass · 6-Figure Host', 'Free masterclass: how to launch a profitable Airbnb business and earn your first $10k profit, even if you don’t own property.', body, foot=False)
+    return page('free-masterclass/', 'Free masterclass · Rental Insiders', 'Free masterclass: how to launch a profitable Airbnb business and earn your first $10k profit, even if you don’t own property.', body, foot=False)
 
 
 if __name__ == '__main__':

@@ -2,7 +2,7 @@ import os
 import sys, re
 g, title, brand, key, cur = sys.argv[1:6]
 t = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'template.html'), encoding='utf-8').read()
-t = t.replace('<title>6-Figure Host Guide</title>', '<title>%s</title>' % title, 1)
+t = t.replace('<title>Rental Insiders Guide</title>', '<title>%s</title>' % title, 1)
 t = t.replace('<span class="d">Host Course</span>', '<span class="d">%s</span>' % brand, 1)
 t = t.replace("var KEY='sixfig-course-v1';", "var KEY='%s';" % key, 1)
 for a, b in [('Loving the course?', 'Loving the guide?'), ('Back to the course', 'Back to the guide')]:

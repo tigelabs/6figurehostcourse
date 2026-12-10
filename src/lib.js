@@ -1,5 +1,5 @@
 import { isNewAccount, NEW_PRICES } from './offer.js';
-// Shared helpers for the 6-Figure Host course gate.
+// Shared helpers for the Rental Insiders course gate.
 // Storage (Cloudflare KV, binding "CODES"):
 //   code:HOST-XXXX-XXXX  -> {code, email, name, orderId, active, devices:[...], createdAt, source}
 //   order:<orderId>      -> "HOST-XXXX-XXXX"   (so a repeated webhook never creates a second code)

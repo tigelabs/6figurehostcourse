@@ -218,5 +218,5 @@ def apply(page):
     else: missing.append('mistakes-add')
     page=page.replace('Your step-by-step guide to building a property rental business','Your step-by-step course for building a property rental business')
     page=_re.sub(r'\b(this|This|the|The|our|Our) guide\b',r'\1 course',page)
-    page=page.replace('Host Guide','Host Course').replace('6-Figure Host Guide','6-Figure Host Course')
+    page=page.replace('Host Guide','Host Course').replace('Rental Insiders Guide','Rental Insiders Course')
     return page, missing

@@ -12,7 +12,7 @@
 <section class="part" style="border-top:0;margin-top:26px;padding-top:0">
 <h2>Welcome to Barcelona</h2>
 <p>Barcelona is where it all started for us. A suitcase, a shared flat, a couch with a beach blanket hanging from the window. Today it is where we run most of our business, in <strong>one of the most regulated rental markets in the world.</strong></p>
-<p>This guide is the add-on to our 6-Figure Host Course. The course shows you how to launch, run and scale a hosting business anywhere. This one shows you how to do it in a city that is actively trying to stop short-term rentals, and <strong>still build something profitable, legal and calm.</strong></p>
+<p>This guide is the add-on to our Rental Insiders Course. The course shows you how to launch, run and scale a hosting business anywhere. This one shows you how to do it in a city that is actively trying to stop short-term rentals, and <strong>still build something profitable, legal and calm.</strong></p>
 </section>
 ::part What you will learn
 <div class="pboxes">

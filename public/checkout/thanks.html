@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Welcome · 6-Figure Host</title>
+<title>Welcome · Rental Insiders</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Arimo:wght@400;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
@@ -56,7 +56,7 @@
       $('wait').style.display='none';$('main').style.display='block';
       $('code').textContent=d.code;$('em').textContent=d.email||'your email';if(d.name)$('nm').textContent=', '+d.name;
       if(d.products.indexOf('course')<0)$('go').setAttribute('href','/hostcourse/guides/'),$('go').textContent='Open your library';
-      var N={course:'6-Figure Host Course',barcelona:'Barcelona Host Guide',bali:'Bali Host Guide',calculator:'Profit & ROI Calculator'};$('gotlist').innerHTML=d.products.map(function(x){return '<li>'+(N[x]||x)+'</li>'}).join('');$('got').hidden=false;
+      var N={course:'Rental Insiders Course',barcelona:'Barcelona Host Guide',bali:'Bali Host Guide',calculator:'Profit & ROI Calculator'};$('gotlist').innerHTML=d.products.map(function(x){return '<li>'+(N[x]||x)+'</li>'}).join('');$('got').hidden=false;
     }).catch(function(){if(tries++<10)setTimeout(load,2000)});
   }
   if(sid)load();else $('wait').innerHTML='<h1>Nothing to show <em>here</em></h1><p><a href="/checkout">Go to checkout</a></p>';

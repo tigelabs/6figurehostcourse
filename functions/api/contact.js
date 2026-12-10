@@ -29,7 +29,7 @@ export async function onRequestPost({ request, env }) {
   } catch {}
 
   const r = await brevo(env, '/smtp/email', {
-    sender: { name: '6-Figure Host website', email: 'contact@6figurehost.com' },
+    sender: { name: 'Rental Insiders website', email: 'contact@6figurehost.com' },
     to: [{ email: env.CONTACT_TO || TO, name: 'Daniel & Farah' }],
     replyTo: { email, name },
     subject: `Website message: ${topic} (from ${name})`,

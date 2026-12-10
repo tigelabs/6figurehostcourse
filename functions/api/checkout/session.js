@@ -9,7 +9,7 @@ export async function onRequestPost({ request, env }) {
   let b = {}; try { b = await request.json(); } catch {}
   const main = SKUS.includes(b.item) ? b.item : 'course';
   // The new course launches on Black Friday (27 November): no course sales before that.
-  if (main === 'course' && phase() === 'pre') return json({ error: 'The new 6-Figure Host Course launches on Black Friday, 27 November.' }, 403);
+  if (main === 'course' && phase() === 'pre') return json({ error: 'The new Rental Insiders Course launches on Black Friday, 27 November.' }, 403);
   const split = main === 'course' && b.plan === 'split';
   const skus = [main];
   // Add-ons: the calculator only with a guide (it is already in the course). City guides are "coming soon".
@@ -29,13 +29,13 @@ export async function onRequestPost({ request, env }) {
       return_url: `${origin}/checkout/thanks?session_id={CHECKOUT_SESSION_ID}`,
   };
   const base = split
-    ? { mode: 'subscription', subscription_data: { metadata: meta, description: `6-Figure Host Course, payment plan (${SPLIT_MONTHS} monthly payments)` }, ...common }
+    ? { mode: 'subscription', subscription_data: { metadata: meta, description: `Rental Insiders Course, payment plan (${SPLIT_MONTHS} monthly payments)` }, ...common }
     : { mode: 'payment', customer_creation: 'always', payment_intent_data: { metadata: meta }, ...common };
   // EUR chosen on the page: charge in euros (fixed EUR prices). Otherwise USD, with the buyer's local currency shown by Stripe.
   if (b.currency === 'eur') base.currency = 'eur';
   const local = b.currency === 'eur' ? { adaptive_pricing: { enabled: 'false' } } : { adaptive_pricing: { enabled: 'true' } };
   // Brand colours inside the Stripe form (needs API version 2025-09-30.clover or later).
-  const branding = { background_color: '#FFFFFF', button_color: '#A05F50', border_style: 'rounded', display_name: '6-Figure Host' };
+  const branding = { background_color: '#FFFFFF', button_color: '#A05F50', border_style: 'rounded', display_name: 'Rental Insiders' };
   // Link is hidden so the pay button uses our colour (Link always shows its own green button).
   const noLink = { link: { display: 'never' } };
   const attempts = [

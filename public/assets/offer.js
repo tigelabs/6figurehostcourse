@@ -1,4 +1,4 @@
-/* Black Friday offer for the 6-Figure Host Course.
+/* Black Friday offer for the Rental Insiders Course.
    Phases (Barcelona time): pre = until 27 Nov 00:00, bf = 27 Nov 00:00 to 5 Dec 23:59, after = from 6 Dec.
    Currency: EUR or USD (prices set in EUR, USD converted at a fixed rate), chosen with the toggle; remembered on this device and passed to the checkout as ?cur=eur.
    The server (functions/api/checkout/session.js, src/offer.js) uses the same dates to pick the Stripe price.
@@ -55,13 +55,13 @@
       set('bar', '<b>Black Friday:</b> the course for ' + m(O.bfOne) + ' instead of ' + m(O.reg) + '. This price is gone when the timer hits zero.');
       set('headline', 'Black Friday price: gone when the timer hits zero');
     } else {
-      set('bar', 'The new interactive 6-Figure Host Course: one payment of ' + m(O.reg) + ', or ' + n + ' × ' + m(P.split) + '.');
+      set('bar', 'The new interactive Rental Insiders Course: one payment of ' + m(O.reg) + ', or ' + n + ' × ' + m(P.split) + '.');
       set('headline', '');
     }
     set('mc-note', phase === 'pre'
-      ? '*In the video we mention our old guide and its price. We’re turning that guide into a bigger, better course, so the old guide is no longer available. The new 6-Figure Host Course launches on <b>Black Friday, 27 November</b>, at <b><s>' + m(O.reg) + '</s> ' + m(O.bfOne) + '</b>.'
-      : bf ? '*In the video we mention our old guide and its price. That guide is now the full 6-Figure Host Course: <b><s>' + m(O.reg) + '</s> ' + m(O.bfOne) + '</b>.'
-      : '*In the video we mention our old guide and its price. That guide is now the full 6-Figure Host Course: <b>' + m(O.reg) + '</b>.');
+      ? '*In the video we mention our old guide and its price. We’re turning that guide into a bigger, better course, so the old guide is no longer available. The new Rental Insiders Course launches on <b>Black Friday, 27 November</b>, at <b><s>' + m(O.reg) + '</s> ' + m(O.bfOne) + '</b>.'
+      : bf ? '*In the video we mention our old guide and its price. That guide is now the full Rental Insiders Course: <b><s>' + m(O.reg) + '</s> ' + m(O.bfOne) + '</b>.'
+      : '*In the video we mention our old guide and its price. That guide is now the full Rental Insiders Course: <b>' + m(O.reg) + '</b>.');
     // Before Black Friday the course is not on sale yet: buy buttons say "Coming soon".
     $$('a[data-buy]').forEach(function (a) { var pre = phase === 'pre'; a.textContent = pre ? 'Coming soon on Black Friday' : a.getAttribute('data-buy'); a.classList.toggle('is-soon', pre); if (pre) a.setAttribute('aria-disabled', 'true'); else a.removeAttribute('aria-disabled'); });
     $$('a[href*="/checkout"]').forEach(function (a) { var h = a.getAttribute('href'); var course = !/item=(calculator|barcelona|bali)/.test(h); if (course && phase === 'pre') { a.classList.add('is-soon'); a.setAttribute('aria-disabled', 'true'); } });

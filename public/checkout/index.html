@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Checkout · 6-Figure Host Course</title>
-<meta property="og:title" content="6-Figure Host Course · Checkout">
-<meta property="og:image" content="https://6figurehost.com/assets/share.jpg">
+<title>Checkout · Rental Insiders Course</title>
+<meta property="og:title" content="Rental Insiders Course · Checkout">
+<meta property="og:image" content="https://rentalinsiders.site/assets/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://6figurehost.com/assets/share.jpg">
+<meta name="twitter:image" content="https://rentalinsiders.site/assets/share.jpg">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Arimo:wght@400;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
@@ -100,8 +100,8 @@ s.was{color:var(--orange);font-weight:700;margin-right:8px;text-decoration-thick
 <div class="band">
 <div class="box">
   <section class="prod" id="prod">
-    <h1 id="ptitle">6-Figure Host Course</h1>
-    <img class="mock" id="pimg" src="/assets/course-mockup.webp?v=2" width="1400" height="957" alt="The 6-Figure Host Course on a laptop, tablet and phone, with the profit calculator and the host starter kit">
+    <h1 id="ptitle">Rental Insiders Course</h1>
+    <img class="mock" id="pimg" src="/assets/course-mockup.webp?v=2" width="1400" height="957" alt="The Rental Insiders Course on a laptop, tablet and phone, with the profit calculator and the host starter kit">
     <p class="promise" id="ppromise">Your <strong>step-by-step roadmap</strong> to build a profitable Airbnb business for passive income, even without owning property.</p>
     <ul class="ticks" id="pticks">
       <li>13 step-by-step lessons, from first idea to 6 figures</li>
@@ -134,7 +134,7 @@ s.was{color:var(--orange);font-weight:700;margin-right:8px;text-decoration-thick
     <div class="secure"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Secure payment by Stripe. Prices in USD or EUR.</div>
   </section>
 </div>
-<div class="fine"><span>© 2026 6-Figure Host · Passion to profit LLC</span><span><a href="/privacy">Privacy policy</a></span></div>
+<div class="fine"><span>© 2026 Rental Insiders · Passion to profit LLC</span><span><a href="/privacy">Privacy policy</a></span></div>
 </div>
 
 <div class="more">
@@ -156,7 +156,7 @@ s.was{color:var(--orange);font-weight:700;margin-right:8px;text-decoration-thick
 <script>
 (function(){
   var OF=window.FH_OFFER||{one:343,was:0,split:114,splitWas:0,reg:343,bfOne:170,phase:'after',months:3,cur:'usd',money:function(n){return '$'+n}};var N=OF.months||3;
-  var P={course:{name:'6-Figure Host Course',was:OF.was||0,now:OF.one},barcelona:{name:'Barcelona Host Guide',was:79,now:59},bali:{name:'Bali Host Guide',was:79,now:49},calculator:{name:'Profit & ROI Calculator',was:97,now:37}};
+  var P={course:{name:'Rental Insiders Course',was:OF.was||0,now:OF.one},barcelona:{name:'Barcelona Host Guide',was:79,now:59},bali:{name:'Bali Host Guide',was:79,now:49},calculator:{name:'Profit & ROI Calculator',was:97,now:37}};
   var GUIDE={
     barcelona:{title:'Barcelona Host Guide',img:'/assets/barcelona-cover.webp',promise:'How to run a <strong>legal, profitable</strong> rental business in Barcelona with mid-term stays, and copy the model to any city in Europe.',ticks:['12 interactive lessons','Rent cap checker, flat profit and tax calculators','Checklists for contracts, guest documents and taxes','Instant access with your personal code','PDF version included']},
     bali:{title:'Bali Host Guide',img:'/assets/bali-cover.webp',promise:'How to <strong>legally invest, build and run</strong> a profitable villa rental in Bali, even as a foreigner.',ticks:['12 interactive lessons','Lease comparison, revenue check and zoning tools','Checklists for leases, land, inspections and licences','Instant access with your personal code','PDF version included']},
@@ -177,7 +177,7 @@ s.was{color:var(--orange);font-weight:700;margin-right:8px;text-decoration-thick
   function render(){
     [].forEach.call(document.querySelectorAll('.plans button'),function(b){b.setAttribute('aria-checked',b.getAttribute('data-plan')===plan?'true':'false')});
     if(main==='course'&&plan==='split'){
-      $('lines').innerHTML='<div class="line"><span>6-Figure Host Course<br><small>'+N+' monthly payments</small></span><span class="pr">'+(OF.splitWas?'<s class="was">'+N+' × '+money(OF.splitWas)+'</s>':'')+N+' × '+money(OF.split)+'</span></div>';
+      $('lines').innerHTML='<div class="line"><span>Rental Insiders Course<br><small>'+N+' monthly payments</small></span><span class="pr">'+(OF.splitWas?'<s class="was">'+N+' × '+money(OF.splitWas)+'</s>':'')+N+' × '+money(OF.split)+'</span></div>';
       $('total').textContent=money(OF.split)+' today';$('save').textContent='Then '+money(OF.split)+' every month for '+(N-1)+' more months. '+money(OF.split*N)+' in total.';
       if($('bumps'))$('bumps').style.display='none';return;}
     if($('bumps'))$('bumps').style.display='';
@@ -191,7 +191,7 @@ s.was{color:var(--orange);font-weight:700;margin-right:8px;text-decoration-thick
   var stripe=null,current=null,timer=null,seq=0;
   function fail(m){var e=$('err');e.style.display=m?'block':'none';e.textContent=m||''}
   function schedule(){clearTimeout(timer);timer=setTimeout(load,350)}
-  function load(){if(main==='course'&&OF.start&&Date.now()<OF.start){$('checkout').innerHTML='<div class="soonbox"><b>Coming soon: 27 November</b><p>The new 6-Figure Host Course launches on Black Friday, 27 November, at '+money(OF.bfOne)+' instead of '+money(OF.reg)+'. Come back then!</p></div>';return}var my=++seq;fail('');$('checkout').classList.add('loading');
+  function load(){if(main==='course'&&OF.start&&Date.now()<OF.start){$('checkout').innerHTML='<div class="soonbox"><b>Coming soon: 27 November</b><p>The new Rental Insiders Course launches on Black Friday, 27 November, at '+money(OF.bfOne)+' instead of '+money(OF.reg)+'. Come back then!</p></div>';return}var my=++seq;fail('');$('checkout').classList.add('loading');
     fetch('/api/checkout/session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({item:main,extras:plan==='split'?[]:extras,plan:plan,currency:OF.cur||'usd',offer:OF.mcOffer?'mc':''})})
     .then(function(r){return r.json()}).then(function(d){
       if(my!==seq)return;

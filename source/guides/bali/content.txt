@@ -12,7 +12,7 @@
 <section class="part" style="border-top:0;margin-top:26px;padding-top:0">
 <h2>Welcome to Bali</h2>
 <p>Imagine waking up to the sound of the jungle, walking barefoot to your own pool and knowing that the villa around you pays for itself, and then some. Bali can give you that. <strong>But Bali also eats unprepared investors for breakfast.</strong></p>
-<p>This guide is the add-on to our 6-Figure Host Course. The course teaches you how to launch, run and scale a hosting business anywhere. This one goes deep on a single island: <strong>the rules, the land, the paperwork, the builders, the rain, the water and the trash.</strong> Everything we wish someone had told us before we signed our first lease in Bali.</p>
+<p>This guide is the add-on to our Rental Insiders Course. The course teaches you how to launch, run and scale a hosting business anywhere. This one goes deep on a single island: <strong>the rules, the land, the paperwork, the builders, the rain, the water and the trash.</strong> Everything we wish someone had told us before we signed our first lease in Bali.</p>
 </section>
 ::part What you will learn
 <div class="pboxes">

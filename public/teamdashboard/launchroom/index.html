@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>6 Figure Host Launch Room</title>
+<title>Rental Insiders Launch Room</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Arimo:wght@400;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -12,7 +12,7 @@
 /* VOICE: the founders' private war room for a 4-day Black Friday cart — warm, direct, built to be used every hour.
    IDEA: the course's own planner pages turned into a launch logbook: countdown, calendar, emails, posts, checklist, numbers.
    PICTURE: the dark-green hero card with the live countdown to the next door (open / close) and the phase rail.
-   COLOUR and TYPE: 6 Figure Host brand exactly — terracotta bar, ink, dark green, stone and paper; Anton, Instrument Serif italic, Arimo.
+   COLOUR and TYPE: Rental Insiders brand exactly — terracotta bar, ink, dark green, stone and paper; Anton, Instrument Serif italic, Arimo.
    LAYOUT: top bar + tab row; each tab one working surface; stacks to one column under 720px. */
 :root{color-scheme:light dark;
 --bg:light-dark(#E1DED9,#1D221F);--paper:light-dark(#F4F3F2,#262D28);--beige:light-dark(#EBE9E5,#2E3630);
@@ -159,7 +159,7 @@ select.sm,input.sm{border:1.5px solid var(--line);background:var(--paper);border
 @media(prefers-reduced-motion:no-preference){.ov.on .ed{animation:sl .22s ease-out}@keyframes sl{from{transform:translateX(40px);opacity:.4}}}
 </style>
 <script>
-/* Site version: the planner is saved on 6figurehost.com (Cloudflare KV) instead of Claude's artifact storage. */
+/* Site version: the planner is saved on rentalinsiders.site (Cloudflare KV) instead of Claude's artifact storage. */
 (()=>{const API='/api/team/';let D={items:{},checks:{},days:{},meta:{}};const subs=[];let ready;
 const fire=()=>subs.forEach(f=>{try{f()}catch(e){console.error(e)}});
 const toLogin=()=>{location.href='/teamdashboard/login?next=/teamdashboard/launchroom/'};
@@ -195,7 +195,7 @@ window.claude={use:async n=>n==='db'?db:n==='user'?{can:async()=>true}:null};
 <section data-v="overview">
   <div class="hero">
     <div>
-      <p class="eyb">Black Friday relaunch · 6 Figure Host</p>
+      <p class="eyb">Black Friday relaunch · Rental Insiders</p>
       <h1 id="cdTitle">Doors open <em>in</em></h1>
       <div class="cd" id="cd"></div>
       <p class="offer"><b>€147 / $170</b> instead of €297 · or 3 × €49 · 27 Nov 00:00 until 5 Dec 23:59, Barcelona time</p>
@@ -465,7 +465,7 @@ function heur(t,mode){t=t.toLowerCase();const R=[];
   return R.find(([,re])=>re.test(t))[0]}
 async function classify(text,fmt,mode){
   const list=mode==='launch'?LCATS:NCATS;
-  if(sampleFn){try{const v=await sampleFn.json(`You label social media content ideas for 6 Figure Host, an Airbnb rental arbitrage course by Farah & Daniel (10 years hosting in Barcelona and Bali). Pick the ONE best content category.\n\nCategories:\n${list.map(c=>`- ${c[0]}: ${c[1]} — ${CDESC[c[0]]}`).join('\n')}\n\nFormat: ${FMT[fmt]}\nIdea: ${text}\n\nReply with JSON only: {"category":"<one key from the list>"}`,{modelTier:'quick'});
+  if(sampleFn){try{const v=await sampleFn.json(`You label social media content ideas for Rental Insiders, an Airbnb rental arbitrage course by Farah & Daniel (10 years hosting in Barcelona and Bali). Pick the ONE best content category.\n\nCategories:\n${list.map(c=>`- ${c[0]}: ${c[1]} — ${CDESC[c[0]]}`).join('\n')}\n\nFormat: ${FMT[fmt]}\nIdea: ${text}\n\nReply with JSON only: {"category":"<one key from the list>"}`,{modelTier:'quick'});
     const k=v&&(v.category||v.cat);if(list.some(c=>c[0]===k))return[k,'Claude']}catch(e){if(['not_granted','capability_disabled','capability_removed'].includes(e?.code))sampleFn=null}}
   return[heur(text,mode),'keywords']}
 $('#ideaForm').addEventListener('submit',async e=>{e.preventDefault();
@@ -511,7 +511,7 @@ function rHooks(){const hs=$('#fHooks').value.split('\n').map(s=>s.trim()).filte
 $('#fHooks').addEventListener('input',rHooks);
 $('#fHookList').addEventListener('click',e=>{const b=e.target.closest('[data-hk]');if(!b)return;const hs=$('#fHooks').value.split('\n').map(s=>s.trim()).filter(Boolean),k=+b.dataset.hk,cur=$('#fTitle').value.trim();const pick=hs[k];hs.splice(k,1,...(cur?[cur]:[]));$('#fTitle').value=pick;$('#fHooks').value=hs.join('\n');rHooks()});
 $('#fSuggest').addEventListener('click',async()=>{if(!sampleFn)return;const b=$('#fSuggest');b.disabled=true;$('#fSugMsg').textContent='Writing hooks…';
-  try{const c=CAT[$('#fCat').value];const v=await sampleFn.json(`Write 5 scroll-stopping hooks for a ${FMT[$('#fType').value]} (${$('#fChan').value||'Instagram'}) by Farah & Daniel of 6 Figure Host: 10 years of Airbnb rental arbitrage, apartments in Barcelona (mid-term stays of 31+ nights, no tourist licence, 4-6 bedroom co-living) and a villa in Bali, they own no property. Black Friday: course €147 instead of €297 until 5 Dec, no more discounts this year.\nContent category: ${c?c[1]+' ('+(CDESC[c[0]]||'')+')':'none'}\nCurrent hook: ${$('#fTitle').value}\nNotes: ${$('#fNotes').value.slice(0,800)}\nRules: warm, honest, natural, short (max 12 words), no invented numbers or results, no clickbait lies, no "comment" or "DM" calls to action (comments and DMs are off). Mix: a bold claim, a question, a "POV/you" line, a number, a contrarian take.\nReply with JSON only: {"hooks":["...","...","...","...","..."]}`,{modelTier:'quick'});
+  try{const c=CAT[$('#fCat').value];const v=await sampleFn.json(`Write 5 scroll-stopping hooks for a ${FMT[$('#fType').value]} (${$('#fChan').value||'Instagram'}) by Farah & Daniel of Rental Insiders: 10 years of Airbnb rental arbitrage, apartments in Barcelona (mid-term stays of 31+ nights, no tourist licence, 4-6 bedroom co-living) and a villa in Bali, they own no property. Black Friday: course €147 instead of €297 until 5 Dec, no more discounts this year.\nContent category: ${c?c[1]+' ('+(CDESC[c[0]]||'')+')':'none'}\nCurrent hook: ${$('#fTitle').value}\nNotes: ${$('#fNotes').value.slice(0,800)}\nRules: warm, honest, natural, short (max 12 words), no invented numbers or results, no clickbait lies, no "comment" or "DM" calls to action (comments and DMs are off). Mix: a bold claim, a question, a "POV/you" line, a number, a contrarian take.\nReply with JSON only: {"hooks":["...","...","...","...","..."]}`,{modelTier:'quick'});
     const hs=(v&&v.hooks||[]).filter(x=>typeof x==='string').slice(0,5);if(hs.length){$('#fHooks').value=($('#fHooks').value.trim()?$('#fHooks').value.trim()+'\n':'')+hs.join('\n');rHooks();$('#fSugMsg').textContent='Added 5 hooks. Save to keep them.'}else $('#fSugMsg').textContent='No hooks came back. Try again.'}
   catch(e){$('#fSugMsg').textContent=e?.code==='rate_limited'?'Too many requests, try again in a minute.':'Could not write hooks right now.'}b.disabled=false});
 function closeEd(){$('#ov').classList.remove('on');editing=null}
