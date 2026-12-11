@@ -821,6 +821,8 @@ html.mc-closed body>*:not(#mc-closed){display:none!important}
 .mcband a:hover{filter:brightness(1.15)}
 .mcband a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media (max-width:700px){.mcband p{font-size:15px}}
+.mcband{position:sticky;top:0;z-index:30;box-shadow:0 8px 20px -14px rgba(56,51,48,.6)}
+.mcband a,.mcv2-cta .cta{border-radius:14px}
 </style>
 </head>
 <body>
@@ -829,14 +831,14 @@ html.mc-closed body>*:not(#mc-closed){display:none!important}
 
 
 
-<div class="bar obar">
+<span data-if="isAfter" style="display:contents"><div class="bar obar">
 <div class="in">
 <span data-if="isAfter" style="display:contents"><p>The interactive Rental Insiders Course: one payment of <span data-h="p297"></span>, or 3 × <span data-h="p79"></span>.</p></span>
 <span data-if="isMc" style="display:contents"><p><b>Masterclass price:</b> the course for <span data-h="p197"></span> instead of <span data-h="p297"></span>. Ends in</p></span>
 <span data-if="showCd" style="display:contents"><span class="cd sm"><span data-for="cd" data-as="u" style="display:contents"><template><span class="cd-u"><b>{{u.v}}</b><i>{{u.l}}</i></span></template></span></span></span>
 <a data-a-href="co"><span data-h="barBtn"></span></a>
 </div>
-</div>
+</div></span>
 
 <section class="mcv2" aria-label="Free masterclass video">
 <div class="mcv2-in">
@@ -865,7 +867,6 @@ fetch('/api/mc?open=1'+(q?'&c='+q[1]:''),{credentials:'same-origin',cache:'no-st
 }).catch(function(){ready=true;emit({state:'error'});});
 })();</script>
 <span data-if="isDisc" style="display:contents"><div class="mcv2-note"><p>*In the video we still mention our old guide and its price. We have now upgraded it to the full Rental Insiders Course, which has much more value. It is normally sold for <s><span data-h="p297"></span></s>, but with the masterclass discount it is <b><span data-h="p197"></span></b>. We will update this masterclass soon.</p></div></span><span data-if="mcGone" style="display:contents"><div class="mcv2-note"><p>*In the video we still mention our old guide and its price. We have now upgraded it to the full Rental Insiders Course. Your masterclass discount has ended. The course is now <b><span data-h="p297"></span></b>.</p></div></span>
-<span data-if="showCd" style="display:contents"><div class="mcv2-cd"><p data-h="cdLabel"></p><div class="cd"><span data-for="cd" data-as="u" style="display:contents"><template><span class="cd-u"><b>{{u.v}}</b><i>{{u.l}}</i></span></template></span></div></div></span>
 <div class="ctawrap mcv2-cta"><a class="cta" data-a-href="co" target="_blank"><span><span data-h="ctaTxt"></span></span></a></div>
 </div>
 </section>
