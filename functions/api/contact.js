@@ -1,7 +1,7 @@
 import { brevo, json } from '../../src/lib.js';
 
 // Contact form: sends the visitor's message to contact@rentalinsiders.site (or CONTACT_TO).
-// The sender stays contact@6figurehost.com: that is the address verified in Brevo.
+// Sender: contact@rentalinsiders.site (domain authenticated in Brevo on 11 Dec 2026).
 const TO = 'contact@rentalinsiders.site';
 const TOPICS = ['The online course', 'Add-ons (guides or calculator)', 'My access or a payment', 'Partnership or press', 'Something else'];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -30,7 +30,7 @@ export async function onRequestPost({ request, env }) {
   } catch {}
 
   const r = await brevo(env, '/smtp/email', {
-    sender: { name: 'Rental Insiders website', email: 'contact@6figurehost.com' },
+    sender: { name: 'Rental Insiders website', email: 'contact@rentalinsiders.site' },
     to: [{ email: env.CONTACT_TO || TO, name: 'Daniel & Farah' }],
     replyTo: { email, name },
     subject: `Website message: ${topic} (from ${name})`,
