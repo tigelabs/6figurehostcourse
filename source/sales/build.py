@@ -474,7 +474,7 @@ def home_page():
 MC_SECTION = """<section class="mcv2" aria-label="Free masterclass video">
 <div class="mcv2-in">
 <p class="mcv2-k">Free masterclass</p>
-<h1 class="mcv2-t"><span>How we built a 6-figure rental business</span> <span>without buying a single property</span></h1>
+<h1 class="mcv2-t"><span>How we built a 6-figure rental business</span> <span>without buying a single property 🏠🔑</span></h1>
 <p class="mcv2-sub">&amp; the exact roadmap to build yours, even if the rules are strict</p>
 <div class="mcv2-bonus" id="mcv2-bonus" hidden><p><b>Bonus: 24 extra hours.</b> Your access had ended, so we opened the masterclass for you one more time. It closes in</p><div class="mcv2-bcd cd" id="mcv2-bcd" aria-live="off"></div></div>
 <div class="mcv2-frame" id="mcv2-frame"><button type="button" class="mcv2-play" id="mcv2-play" aria-label="Play the free masterclass video"><img src="/assets/sales/mc-thumb.webp" width="1280" height="720" alt="Daniel and Farah smiling at sunset in Bali"><span class="mcv2-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="mcv2-cap">Watch the free masterclass</span></button></div>
@@ -643,7 +643,7 @@ def free_masterclass_page():
 <div class="fm-side">
 <div class="fm-box">
 <h1 class="fm-h">Free masterclass</h1>
-<p class="fm-sub">How we built a 6-figure rental business without buying a single property</p>
+<p class="fm-sub">How we built a 6-figure rental business without buying a single property 🏠🔑</p>
 <p class="fm-txt">&amp; the exact roadmap to build yours, even if the rules are strict</p>
 <form class="fm-form" id="fm-form" novalidate>
 <label class="fm-l"><span class="fm-sr">Email address</span><input name="email" type="email" autocomplete="email" placeholder="Email address" required maxlength="200"></label>
