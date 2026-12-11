@@ -728,6 +728,10 @@ s{text-decoration-color:#D9773A;text-decoration-thickness:2px}
 .pr-card .cta,.pr-card .cta.ghost{background:var(--terra);border-color:var(--terra);color:var(--cream)}
 .pr-badge{background:var(--ink);color:var(--cream)}
 .pr-save:not(.pr-save2){background:var(--ink);color:var(--cream)}
+/* 11 Dec 2026: top bar shows only the full price against the total value; buttons less rounded */
+.bar-val s{opacity:.75;margin:0 4px}
+.bar-now{display:inline-block;margin-left:4px;font-size:1.25em;font-weight:700;color:#fff}
+.cta,.bar a,.pr-card .cta,.mcv2-cta .cta{border-radius:12px}
 </style>
 
 <style>.nav{background:var(--cream);border-bottom:1.5px solid var(--ink);padding:0 24px;position:sticky;top:0;z-index:20}
@@ -811,7 +815,7 @@ html.mc-closed body>*:not(#mc-closed){display:none!important}
 
 <div class="bar obar">
 <div class="in">
-<span data-if="isAfter" style="display:contents"><p>The interactive Rental Insiders Course: one payment of <span data-h="p297"></span>, or 3 × <span data-h="p79"></span>.</p></span>
+<span data-if="isAfter" style="display:contents"><p class="bar-val">The full course + host starter kit: total value <s><span data-h="v544"></span></s> <b class="bar-now"><span data-h="p297"></span></b></p></span>
 <span data-if="isMc" style="display:contents"><p><b>Masterclass price:</b> the course for <span data-h="p197"></span> instead of <span data-h="p297"></span>. Ends in</p></span>
 <span data-if="showCd" style="display:contents"><span class="cd sm"><span data-for="cd" data-as="u" style="display:contents"><template><span class="cd-u"><b>{{u.v}}</b><i>{{u.l}}</i></span></template></span></span></span>
 <a data-a-href="co"><span data-h="barBtn"></span></a>
