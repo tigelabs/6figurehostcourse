@@ -62,7 +62,7 @@ def page(path, title, desc, body, active='', foot=True):
 <meta name="twitter:image" content="https://rentalinsiders.site/assets/share.jpg">
 %s
 <link rel="stylesheet" href="/assets/sales.css?v=20261211a">
-<script src="/assets/offer.js?v=12" defer></script>
+<script src="/assets/offer.js?v=13" defer></script>
 </head>
 <body>
 <div class="pg">
@@ -87,9 +87,10 @@ def sub(s, old, new, count=1):
 # ---------------------------------------------------------------- course pages
 OFFERBAR_HTML = """<div class="bar obar">
 <div class="in">
-<p data-o="bar">The new interactive Rental Insiders Course: one payment of $343, or 3 × $114.</p>
+<p data-o="bar" class="bar-val">The full course + host starter kit: total value <s>$686</s> <b class="bar-now">$343</b></p>
 <span class="cd sm" data-o="countdown"></span>
 <a href="/checkout" data-o="barbtn">Get the course</a>
+<div class="bar-cur" data-o="cur" role="radiogroup" aria-label="Currency"><button type="button" data-cur="eur" role="radio" aria-checked="false">€ EUR</button><button type="button" data-cur="usd" role="radio" aria-checked="false">$ USD</button></div>
 </div>
 </div>
 """

@@ -45,7 +45,9 @@
     set('tot2', m(P.split * n) + ' total, paid monthly');
     set('split-note', 'Start today, pay in ' + n + ' months');
     $$('[data-o="vs"]').forEach(function (el) { var v = Number(el.getAttribute('data-v')); el.textContent = m(O.cur === 'usd' ? Math.round(v * RATE) : v); });
-    set('bar', 'The new interactive Rental Insiders Course: one payment of ' + m(O.reg) + ', or ' + n + ' × ' + m(TABLE[O.cur].split) + '.');
+    // Total value of everything inside: course + Profit Calculator (97) + starter kit (150) + scripts (50), set in EUR.
+    var val = O.reg + [97, 150, 50].reduce(function (t, v) { return t + (O.cur === 'eur' ? v : Math.round(v * RATE)); }, 0);
+    set('bar', 'The full course + host starter kit: total value <s>' + m(val) + '</s> <b class="bar-now">' + m(P.one) + '</b>');
     set('headline', mc ? 'Your masterclass price ends in' : '');
     set('mc-note', '*In the video we mention our old guide and its price. That guide is now the full Rental Insiders Course: <b>' + (mc ? '<s>' + m(O.reg) + '</s> ' + m(O.bfOne) : m(O.reg)) + '</b>.');
     $$('a[data-buy]').forEach(function (a) { a.textContent = a.getAttribute('data-buy'); a.classList.remove('is-soon'); a.removeAttribute('aria-disabled'); });
