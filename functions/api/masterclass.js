@@ -47,10 +47,10 @@ export async function onRequestPost({ request, env }) {
     r = await add();
   }
   if (!r.ok && r.status !== 204) return json({ error: 'That didn’t work. Please try again in a minute.', ...(env.MC_TEST === '1' ? { code } : {}) }, 502);
-  // Email 1 (the access link) goes out right away as a transactional email, so it arrives even
-  // while the automation is paused. The Brevo automation sends the two reminders after it.
-  const tpl = Number(env.MC_TEMPLATE_ID || 7);
-  await fetch('https://api.brevo.com/v3/smtp/email', {
+  // Email 1 (the access link) is sent by the Brevo automation "Airbnb masterclass | access link".
+  // The old instant email (template 7) is switched off. To send an instant email again, set MC_TEMPLATE_ID.
+  const tpl = Number(env.MC_TEMPLATE_ID || 0);
+  if (tpl) await fetch('https://api.brevo.com/v3/smtp/email', {
     method: 'POST', headers: H,
     body: JSON.stringify({ templateId: tpl, to: [{ email, name: first }], params: { MC_CODE: code, MC_LINK: link, FIRSTNAME: first } }),
   }).catch(() => {});
