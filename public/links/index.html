@@ -154,6 +154,16 @@ button.bar i::before{content:"";width:7px;height:7px;border-right:2px solid var(
 .box.open .bar2 .unf i::before{transform:translateY(2px) rotate(-135deg)}
 .bar2 .cpin{grid-column:3;justify-self:end;font:inherit;font-weight:700;font-size:13px;border-radius:999px;padding:8px 16px;min-height:36px;cursor:pointer;background:var(--cream);color:var(--ink);border:0}
 .bar2 .cpin.done{background:var(--terra);color:var(--cream)}
+/* 11 Dec 2026: clean prompt preview */
+.pbox{position:relative;background:#fff;border:1px solid var(--rule);border-radius:14px;text-align:left}
+.pbox .txt{display:block;max-height:132px;overflow:hidden;padding:16px 18px 0;font-size:14px;line-height:1.6;color:var(--muted)}
+.pbox .txt mark{color:var(--ink)}
+.pbox:not(.open) .txt{-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}
+.pbox.open .txt{max-height:none;overflow:visible;padding-bottom:6px}
+.more{display:block;margin:0 auto;padding:10px 16px 14px;background:none;border:0;font:inherit;font-weight:700;font-size:14px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.more:hover{color:var(--terra)}
+.cpbig{font:inherit;font-weight:700;font-size:17px;min-height:56px;border:0;border-radius:999px;background:var(--terra);color:var(--cream);cursor:pointer}
+.cpbig.done{background:var(--ink)}
 @media (prefers-reduced-motion:reduce){.btn,.toast{transition:none}}
 </style>
 </head>
@@ -165,6 +175,7 @@ button.bar i::before{content:"";width:7px;height:7px;border-right:2px solid var(
 </header>
 
 <nav class="btns" aria-label="Links">
+<a class="btn main" href="https://rentalinsiders.site/freemasterclass/">Join Free Masterclass</a>
 <a class="btn main" href="https://rentalinsiders.site/course/">Discover our step-by-step course</a>
 </nav>
 
@@ -174,9 +185,8 @@ button.bar i::before{content:"";width:7px;height:7px;border-right:2px solid var(
 <p>A tool from lesson 2 of our course. Type your fav destination and the prompt fills in for you.</p>
 <label class="lbl" for="city">Your fav destination (city and country)</label>
 <input id="city" class="in" type="text" placeholder="Example: Antwerp, Belgium" autocomplete="off">
-<div class="box" id="box">
-<div class="bar2" id="bar"><span></span><button type="button" class="unf" id="tg" aria-expanded="false" aria-controls="txt"><span class="bt"><b>AI prompt</b><small id="tg-l">Tap to unfold</small></span><i aria-hidden="true"></i></button><button type="button" class="cpin" id="cp">Copy</button></div>
-<div class="txt" id="txt">Can you help me find the current rules for renting out a property in <mark id="cityShown">[City, Country]</mark>? I want to understand the rules for short-term rentals (under 1 month), mid-term rentals (1 to 6 months) and long-term rentals, and for subletting a property I rent (rental arbitrage).
+<div class="pbox" id="box">
+<div class="txt" id="txt" tabindex="0">Can you help me find the current rules for renting out a property in <mark id="cityShown">[City, Country]</mark>? I want to understand the rules for short-term rentals (under 1 month), mid-term rentals (1 to 6 months) and long-term rentals, and for subletting a property I rent (rental arbitrage).
 
 For each type of rental, I want to know:
 - If it is legal, and under which conditions
@@ -198,8 +208,10 @@ At the end, add a short summary I can copy into my notes, in this format:
 - Minimum stay: ...
 - Taxes: ...
 - Other important rules: ...</div>
+<button type="button" class="more" id="tg" aria-expanded="false" aria-controls="txt">Show full prompt</button>
 </div>
-<p class="tip">*Copy gives you the full prompt with your destination. Paste it into your favorite AI tool (e.g. ChatGPT or Claude).</p>
+<button type="button" class="cpbig" id="cp">Copy the prompt</button>
+<p class="tip">Fill in your destination, then copy and paste the prompt into your favorite AI tool, like ChatGPT or Claude.</p>
 <p class="note">AI can make mistakes. Always confirm the answer on the official government sites it links to.</p>
 </section>
 
@@ -213,16 +225,16 @@ At the end, add a short summary I can copy into my notes, in this format:
 (function(){
   var PRE='Can you help me find the current rules for renting out a property in ', POST='? I want to understand the rules for short-term rentals (under 1 month), mid-term rentals (1 to 6 months) and long-term rentals, and for subletting a property I rent (rental arbitrage).\n\nFor each type of rental, I want to know:\n- If it is legal, and under which conditions\n- Whether I need a license, permit or registration\n- Any minimum or maximum stay rules, or limits on the number of nights per year\n- Tax obligations (income tax, tourist or occupancy tax)\n- Zoning restrictions, primary residence rules or building/HOA rules\n- What a landlord needs to agree to if I want to sublet\n- Whether I can do this as a private individual, or need to register as self-employed or a company\n\nPlease include any helpful links or resources to official government sites if available.\n\nAt the end, add a short summary I can copy into my notes, in this format:\n- Short-term rentals (under 1 month): allowed / not allowed / with conditions\n- Mid-term rentals (1–6 months): allowed / not allowed / with conditions\n- Long-term rentals: allowed / not allowed / with conditions\n- Subletting (rental arbitrage): allowed / not allowed / with conditions\n- License or permit needed: yes / no (and which one)\n- Minimum stay: ...\n- Taxes: ...\n- Other important rules: ...';
   function $(i){return document.getElementById(i)}
-  var city=$('city'),shown=$('cityShown'),box=$('box'),tg=$('tg'),tgl=$('tg-l'),toast=$('toast'),cp=$('cp'),tt,ct;
+  var city=$('city'),shown=$('cityShown'),box=$('box'),tg=$('tg'),toast=$('toast'),cp=$('cp'),tt,ct;
   function prompt(){return PRE+((city.value||'').trim()||'[City, Country]')+POST;}
   function upd(){shown.textContent=(city.value||'').trim()||'[City, Country]';}
   function say(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},1800);}
-  function set(o){box.classList.toggle('open',o);tg.setAttribute('aria-expanded',o?'true':'false');tgl.textContent=o?'Tap to fold':'Tap to unfold';}
+  function set(o){box.classList.toggle('open',o);tg.setAttribute('aria-expanded',o?'true':'false');tg.textContent=o?'Show less':'Show full prompt';}
   city.addEventListener('input',upd);
-  $('bar').addEventListener('click',function(e){if(e.target===cp)return;set(!box.classList.contains('open'));});
+  tg.addEventListener('click',function(){set(!box.classList.contains('open'));});
   
   
-  function copy(){var t=prompt();function ok(){cp.textContent='Copied!';cp.classList.add('done');say('Prompt copied. Paste it into your AI tool');clearTimeout(ct);ct=setTimeout(function(){cp.textContent='Copy';cp.classList.remove('done')},2200);}
+  function copy(){var t=prompt();function ok(){cp.textContent='Copied!';cp.classList.add('done');say('Prompt copied. Paste it into your AI tool');clearTimeout(ct);ct=setTimeout(function(){cp.textContent='Copy the prompt';cp.classList.remove('done')},2200);}
     function fb(){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok();}catch(e){}document.body.removeChild(a);}
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb);}else fb();}
   cp.addEventListener('click',function(e){e.stopPropagation();copy();});
