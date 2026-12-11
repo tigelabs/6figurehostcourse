@@ -812,6 +812,37 @@ html.mc-closed body>*:not(#mc-closed){display:none!important}
 .mcv2-note{margin-top:14px;max-width:760px;background:rgba(253,250,243,.08);border:1px solid rgba(253,250,243,.18);border-radius:14px;padding:14px 18px}
 .mcv2-note p{margin:0;font-size:14.5px;line-height:1.55;text-align:center}
 .mcv2-note b{color:#fff}
+
+/* Restored 11 Dec 2026 (the owner approved this masterclass design): light block, only "Free masterclass" as title, own thumbnail, big countdown under the video, sticky terracotta band under the course hero */
+.mcv2-cd{margin-top:26px}.mcv2-cd p{font-size:17px}.mcv2-cd .cd-u{min-width:84px}
+.obar a{border-radius:12px !important}
+/* 2026-12-11: the thumbnail has its own title and play button, so the overlay button, caption and shade are hidden */
+.mcv2-play.own::after,.mcv2-play.own .mcv2-btn,.mcv2-play.own .mcv2-cap{display:none}
+.mcv2-frame:has(.mcv2-play.own){background:#e3e0db}
+.mcv2-note{margin-top:14px;max-width:760px;background:rgba(253,250,243,.08);border:1px solid rgba(253,250,243,.18);border-radius:14px;padding:14px 18px}
+.mcv2-note p{margin:0;font-size:14.5px;line-height:1.55;text-align:center}
+.mcv2-note b{color:#fff}
+
+/* 2026-12-11: masterclass block on dark beige (was near-black), and a terracotta masterclass-discount band under it */
+.mcv2{background:var(--taupe);color:var(--ink)}
+.mcv2 .mcv2-k,.mcv2 .mcv2-t{color:var(--ink)}
+h1.mcv2-k{font-weight:400;font-size:clamp(40px,4.4vw,60px);margin:0 0 20px}
+.mcv2-note{background:rgba(56,51,48,.06);border-color:rgba(56,51,48,.22)}
+.mcv2-note b,.mcv2-bonus b{color:var(--ink)}
+.mcv2-frame{box-shadow:0 30px 60px -30px rgba(56,51,48,.55)}
+.mcband{background:var(--terra);color:#fff;padding:16px 24px}
+.mcband .in{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 28px;text-align:center}
+.mcband p{margin:0;font-size:17px;line-height:1.4}
+.mcband b{color:#fff}
+.mcband .cd-u{background:rgba(56,51,48,.28);color:#fff}
+.mcband .cd-u i{color:#f3e4de}
+.mcband a{color:var(--cream);background:var(--ink);font-weight:700;font-size:15px;text-decoration:none;padding:12px 26px;border-radius:999px;min-height:48px;display:inline-flex;align-items:center;white-space:nowrap}
+.mcband a:hover{filter:brightness(1.15)}
+.mcband a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (max-width:700px){.mcband p{font-size:15px}}
+.pg{overflow-x:clip}
+.mcband{position:sticky;top:0;z-index:30;box-shadow:0 8px 20px -14px rgba(56,51,48,.6)}
+.mcband a,.mcv2-cta .cta{border-radius:14px}
 </style>
 </head>
 <body>
@@ -832,11 +863,9 @@ html.mc-closed body>*:not(#mc-closed){display:none!important}
 
 <section class="mcv2" aria-label="Free masterclass video">
 <div class="mcv2-in">
-<p class="mcv2-k">Free masterclass</p>
-<h1 class="mcv2-t"><span>How we built a 6-figure rental business</span> <span>without buying a single property 🏠🔑</span></h1>
-<p class="mcv2-sub">&amp; the exact roadmap to build yours, even if the rules are strict!</p>
+<h1 class="mcv2-k">Free masterclass</h1>
 <div class="mcv2-bonus" id="mcv2-bonus" hidden><p><b>Bonus: 24 extra hours.</b> Your access had ended, so we opened the masterclass for you one more time. It closes in</p><div class="mcv2-bcd cd" id="mcv2-bcd" aria-live="off"></div></div>
-<div class="mcv2-frame" id="mcv2-frame"><button type="button" class="mcv2-play" id="mcv2-play" aria-label="Play the free masterclass video"><img src="/assets/sales/mc-thumb.webp" width="1280" height="720" alt="Daniel and Farah smiling at sunset in Bali"><span class="mcv2-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="mcv2-cap">Watch the free masterclass</span></button></div>
+<div class="mcv2-frame" id="mcv2-frame"><button type="button" class="mcv2-play own" id="mcv2-play" aria-label="Play the free masterclass video"><img src="/assets/sales/mc-thumb-2.webp" width="1600" height="900" alt="Free masterclass: how we built a 6-figure rental business without buying a single property. Daniel and Farah in front of a mirror."><span class="mcv2-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="mcv2-cap">Watch the free masterclass</span></button></div>
 <script>(function(){
 /* Masterclass access is checked on the server (/api/mc, src/mc.js): the video id only comes from there while the masterclass is open. */
 var b=document.getElementById('mcv2-play'),fr=document.getElementById('mcv2-frame');if(!b||!fr)return;
@@ -898,6 +927,13 @@ fetch('/api/mc?open=1'+(q?'&c='+q[1]:''),{credentials:'same-origin',cache:'no-st
 </div>
 </div>
 </header>
+<span data-if="isMc" style="display:contents"><div class="mcband" aria-label="Masterclass discount">
+<div class="in">
+<p><b>Masterclass discount:</b> the course for <span data-h="p197"></span> instead of <span data-h="p297"></span>. Ends in</p>
+<span data-if="showCd" style="display:contents"><span class="cd sm"><span data-for="cd" data-as="u" style="display:contents"><template><span class="cd-u"><b>{{u.v}}</b><i>{{u.l}}</i></span></template></span></span></span>
+<a data-a-href="co" target="_blank">Get the masterclass price</a>
+</div>
+</div></span>
 
 <section class="sec sand">
 <div class="in two">
