@@ -16,7 +16,7 @@ NAV = '''<nav class="nav" aria-label="Main">
 <div class="in">
 <a class="logo" href="/" aria-label="Rental Insiders home"><span class="sc">Rental</span><span class="dp">Insiders</span></a>
 <ul>
-<li><a href="/free-masterclass/">Free Masterclass</a></li>
+<li><a href="/freemasterclass/">Free Masterclass</a></li>
 <li><a href="/our-story/"{s}>Our story</a></li>
 <li><a href="/course/"{c}>Online course</a></li>
 <li class="dd"><details><summary>Add-ons</summary>
@@ -672,7 +672,7 @@ fetch('/api/masterclass',{method:'POST',headers:{'Content-Type':'application/jso
 if(!(x.ok&&x.j.ok))back((x.j&&x.j.error)||'Something went wrong. Please try again.');
 }).catch(function(){back('Something went wrong. Check your connection and try again.')})});})();
 </script>'''
-    return page('free-masterclass/', 'Free masterclass · Rental Insiders', 'Free masterclass: how to launch a profitable Airbnb business and earn your first $10k profit, even if you don’t own property.', body, foot=False)
+    return page('freemasterclass/', 'Free masterclass · Rental Insiders', 'Free masterclass: how to launch a profitable Airbnb business and earn your first $10k profit, even if you don’t own property.', body, foot=False)
 
 
 if __name__ == '__main__':
@@ -690,4 +690,4 @@ if __name__ == '__main__':
     print('masterclass', masterclass_page())
     print('contact', contact_page())
     print('story', story_page())
-    print('free-masterclass', free_masterclass_page())
+    print('freemasterclass', free_masterclass_page())

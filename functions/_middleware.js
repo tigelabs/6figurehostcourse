@@ -17,6 +17,10 @@ export async function onRequest(context) {
   // The site moved to rentalinsiders.site. Pages on the old domain (and www) redirect there;
   // /api/ stays reachable on the old domain so payment webhooks and old forms keep working.
   const host = url.hostname.toLowerCase();
+  // The sign-up page moved from /free-masterclass/ to /freemasterclass/ (11 Dec 2026): old links keep working.
+  if (/^\/free-masterclass(\/|\/index\.html)?$/.test(url.pathname)) {
+    return Response.redirect('https://rentalinsiders.site/freemasterclass/' + url.search, 301);
+  }
   if (env.MOVE_DOMAIN === '1' && (host === '6figurehost.com' || host === 'www.6figurehost.com' || host === 'www.rentalinsiders.site') && !url.pathname.startsWith('/api/')) {
     return Response.redirect('https://rentalinsiders.site' + url.pathname + url.search, 301);
   }
