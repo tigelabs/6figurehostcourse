@@ -29,7 +29,7 @@ export async function createKV(env) {
 async function mysqlKV(env) {
   const mysql = await import('mysql2/promise');
   const pool = mysql.createPool({
-    host: env.DB_HOST || '127.0.0.1', port: Number(env.DB_PORT || 3306),
+    host: !env.DB_HOST || env.DB_HOST === 'localhost' ? '127.0.0.1' : env.DB_HOST, port: Number(env.DB_PORT || 3306),
     user: env.DB_USER, password: env.DB_PASSWORD, database: env.DB_NAME,
     connectionLimit: 5, charset: 'utf8mb4',
   });
