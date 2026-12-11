@@ -34,7 +34,8 @@
 <li><a href="/contact/" aria-current="page">Contact</a></li>
 </ul>
 <script>document.addEventListener('click',function(e){var d=document.querySelector('.nav .dd details');if(d&&d.open&&!d.contains(e.target))d.open=false});document.addEventListener('keydown',function(e){var d=document.querySelector('.nav .dd details');if(e.key==='Escape'&&d&&d.open){d.open=false;d.querySelector('summary').focus()}});</script>
-<a class="login" href="/hostcourse/login">Access your course</a>
+<div class="nav-cur" data-o="cur" role="radiogroup" aria-label="Currency"><button type="button" data-cur="eur" role="radio" aria-checked="false">€ EUR</button><button type="button" data-cur="usd" role="radio" aria-checked="false">$ USD</button></div>
+<a class="login" href="/hostcourse/login">Access <span class="lg-x">your course</span></a>
 </div>
 </nav>
 <main class="ct">

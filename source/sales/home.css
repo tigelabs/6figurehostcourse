@@ -490,3 +490,18 @@
 .fm-btn{background:var(--terra,#a05f50)}
 .fm-btn:hover{filter:brightness(1.07)}
 .fm-btn:focus-visible{outline:2px solid #383330;outline-offset:2px}
+/* Top menu bar in dark brown, with the EUR / USD switch (11 Dec 2026) */
+.nav{background:#211814;border-bottom-color:#211814}
+.nav .logo .dp,.nav ul a,.nav .dd summary{color:#fff}
+.nav .logo .sc{color:#d9967f}
+.nav ul a:hover,.nav ul a[aria-current],.nav .dd summary:hover{border-bottom-color:#d9967f}
+.nav .dd-menu a{color:var(--ink)}
+.nav .login{color:#fff;border-color:#fff}
+.nav .login:hover{background:#fff;color:#211814}
+.nav-cur{display:inline-flex;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:2px;margin-left:auto;flex:none}
+.nav-cur button{all:unset;cursor:pointer;font:700 13px/1 var(--body);color:#fff;padding:7px 11px;border-radius:999px;white-space:nowrap}
+.nav-cur button[aria-checked="true"]{background:#fff;color:#211814}
+.nav-cur button:focus-visible{outline:2px solid #d9967f;outline-offset:2px}
+.nav .in>ul{margin-right:0}
+@media (max-width:900px){.nav-cur button{padding:6px 8px;font-size:12px}}
+@media (max-width:600px){.nav{padding:0 12px}.nav .in{gap:10px}.nav .logo .sc{font-size:20px}.nav .logo .dp{font-size:18px}.nav .login{font-size:13px;padding:6px 12px}.nav .lg-x{display:none}.nav-cur button{padding:5px 7px;font-size:11px}}
