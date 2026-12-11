@@ -641,20 +641,20 @@ def free_masterclass_page():
 <div class="fm-img"><img src="/assets/sales/mc-signup.webp" width="1344" height="1386" alt="A sunny poolside bench with cushions under a straw roof at one of our villas in Bali"></div>
 <div class="fm-side">
 <div class="fm-box">
-<h1 class="fm-h">Free masterclass</h1>
-<p class="fm-sub">How we went from struggling to pay rent to building our Airbnb business and how you can do it too</p>
-<p class="fm-txt">Even if you don’t own property, have no real estate license or don't know where to start 💸🏡</p>
+<h1 class="fm-h">Join the masterclass</h1>
+<p class="fm-sub">Join the waitlist. We’re relaunching our free masterclass soon, and you’ll be the first to get it.</p>
+<p class="fm-txt">How we went from struggling to pay rent to building our Airbnb business, even without owning property 💸🏡</p>
 <form class="fm-form" id="fm-form" novalidate>
 <label class="fm-l"><span class="fm-sr">Email address</span><input name="email" type="email" autocomplete="email" placeholder="Email address" required maxlength="200"></label>
 <label class="fm-l"><span class="fm-sr">First name</span><input name="first" autocomplete="given-name" placeholder="First name" required maxlength="80"></label>
 <label class="fm-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-<button class="fm-btn" type="submit">Unlock free access</button>
+<button class="fm-btn" type="submit">Join the waitlist</button>
 <p class="fm-status" role="status" aria-live="polite"></p>
 </form>
 <div class="fm-done" id="fm-done" hidden>
 <p class="fm-sub fm-in">You’re in</p>
-<p class="fm-txt fm-chk">Check your inbox.</p>
-<p class="fm-small">We just sent you the link to the masterclass. Can’t find it? Check your spam folder. Still not there? Send us an email at <a href="mailto:contact@rentalinsiders.site">contact@rentalinsiders.site</a>.</p>
+<p class="fm-txt fm-chk">You’re on the waitlist.</p>
+<p class="fm-small">We just sent you a confirmation email. Add <a href="mailto:contact@rentalinsiders.site">contact@rentalinsiders.site</a> to your safe contacts so the launch email doesn’t end up in spam. Can’t find it? Check your spam or promotions folder.</p>
 </div>
 </div>
 </div>
@@ -672,7 +672,7 @@ fetch('/api/masterclass',{method:'POST',headers:{'Content-Type':'application/jso
 if(!(x.ok&&x.j.ok))back((x.j&&x.j.error)||'Something went wrong. Please try again.');
 }).catch(function(){back('Something went wrong. Check your connection and try again.')})});})();
 </script>'''
-    return page('freemasterclass/', 'Free masterclass · Rental Insiders', 'Free masterclass: how to launch a profitable Airbnb business and earn your first $10k profit, even if you don’t own property.', body, foot=False)
+    return page('freemasterclass/', 'Join the masterclass waitlist · Rental Insiders', 'Join the waitlist for our free masterclass: how we built our Airbnb business without owning property. We’re relaunching it soon.', body, foot=False)
 
 
 if __name__ == '__main__':

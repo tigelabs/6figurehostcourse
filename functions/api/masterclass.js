@@ -27,8 +27,24 @@ export async function onRequestPost({ request, env }) {
     await env.CODES.put(mk, String(m + 1), { expirationTtl: 86400 });
   } catch {}
 
-  const list = Number(env.MC_LIST_ID || 2);
   const H = { 'api-key': env.BREVO_API_KEY, 'Content-Type': 'application/json', accept: 'application/json' };
+
+  // WAITLIST MODE (since 11 Dec 2026): the masterclass is being relaunched. Sign-ups go on the Brevo list
+  // "Masterclass waitlist" and get a confirmation email (template 87). No access link, no personal code,
+  // and the access automation (list 2) is not started. To open the masterclass again, set MC_MODE=open.
+  if (env.MC_MODE !== 'open') {
+    const wl = await waitlistList(env, H);
+    if (!wl) return json({ error: 'That didn’t work. Please try again in a minute.' }, 502);
+    const r = await fetch('https://api.brevo.com/v3/contacts', { method: 'POST', headers: H, body: JSON.stringify({ email, attributes: { FIRSTNAME: first }, listIds: [wl], updateEnabled: true }) }).catch(() => new Response('', { status: 599 }));
+    if (!r.ok && r.status !== 204) return json({ error: 'That didn’t work. Please try again in a minute.' }, 502);
+    await fetch('https://api.brevo.com/v3/smtp/email', {
+      method: 'POST', headers: H,
+      body: JSON.stringify({ templateId: Number(env.WAITLIST_TEMPLATE_ID || 87), to: [{ email, name: first }], params: { FIRSTNAME: first } }),
+    }).catch(() => {});
+    return json({ ok: true, waitlist: true });
+  }
+
+  const list = Number(env.MC_LIST_ID || 2);
   // Someone already on the list (for example moved over from Flodesk) is taken off first,
   // so being added again starts the emails.
   await fetch(`https://api.brevo.com/v3/contacts/lists/${list}/contacts/remove`, { method: 'POST', headers: H, body: JSON.stringify({ emails: [email] }) }).catch(() => {});
@@ -55,4 +71,23 @@ export async function onRequestPost({ request, env }) {
     body: JSON.stringify({ templateId: tpl, to: [{ email, name: first }], params: { MC_CODE: code, MC_LINK: link, FIRSTNAME: first } }),
   }).catch(() => {});
   return json({ ok: true, ...(env.MC_TEST === '1' ? { code } : {}) });
+}
+
+// The Brevo list "Masterclass waitlist": WAITLIST_LIST_ID if set, otherwise found or created once and remembered in KV.
+async function waitlistList(env, H) {
+  if (env.WAITLIST_LIST_ID) return Number(env.WAITLIST_LIST_ID);
+  const known = await env.CODES.get('cfg:waitlist_list').catch(() => null);
+  if (known) return Number(known);
+  let id = 0;
+  try {
+    const j = await fetch('https://api.brevo.com/v3/contacts/lists?limit=50', { headers: H }).then(r => r.json());
+    const hit = (j.lists || []).find(l => l.name === 'Masterclass waitlist');
+    if (hit) id = hit.id;
+    else {
+      const c = await fetch('https://api.brevo.com/v3/contacts/lists', { method: 'POST', headers: H, body: JSON.stringify({ name: 'Masterclass waitlist', folderId: 1 }) }).then(r => r.json());
+      id = c.id || 0;
+    }
+  } catch {}
+  if (id) await env.CODES.put('cfg:waitlist_list', String(id)).catch(() => {});
+  return id;
 }
