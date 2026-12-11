@@ -798,6 +798,9 @@ html.mc-closed body>*:not(#mc-closed){display:none!important}
 .mcv2-play:hover .mcv2-btn{transform:translate(-50%,-50%) scale(1.07)}
 .mcv2-play:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
 .mcv2-cap{position:absolute;left:0;right:0;bottom:22px;z-index:1;text-align:center;font-family:var(--display);text-transform:uppercase;font-size:clamp(20px,2.4vw,32px);letter-spacing:.01em;color:#fff}
+/* 2026-12-11: the thumbnail has its own title and play button, so the overlay button, caption and shade are hidden */
+.mcv2-play.own::after,.mcv2-play.own .mcv2-btn,.mcv2-play.own .mcv2-cap{display:none}
+.mcv2-frame:has(.mcv2-play.own){background:#e3e0db}
 .mcv2-note{margin-top:14px;max-width:760px;background:rgba(253,250,243,.08);border:1px solid rgba(253,250,243,.18);border-radius:14px;padding:14px 18px}
 .mcv2-note p{margin:0;font-size:14.5px;line-height:1.55;text-align:center}
 .mcv2-note b{color:#fff}
@@ -823,7 +826,7 @@ html.mc-closed body>*:not(#mc-closed){display:none!important}
 <p class="mcv2-k">Free masterclass</p>
 <h1 class="mcv2-t"><span>How we went from struggling to pay rent</span> <span>to building our Airbnb business</span> <span>and how you can do it too</span></h1>
 <div class="mcv2-bonus" id="mcv2-bonus" hidden><p><b>Bonus: 24 extra hours.</b> Your access had ended, so we opened the masterclass for you one more time. It closes in</p><div class="mcv2-bcd cd" id="mcv2-bcd" aria-live="off"></div></div>
-<div class="mcv2-frame" id="mcv2-frame"><button type="button" class="mcv2-play" id="mcv2-play" aria-label="Play the free masterclass video"><img src="/assets/sales/mc-thumb.webp" width="1280" height="720" alt="Daniel and Farah smiling at sunset in Bali"><span class="mcv2-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="mcv2-cap">Watch the free masterclass</span></button></div>
+<div class="mcv2-frame" id="mcv2-frame"><button type="button" class="mcv2-play own" id="mcv2-play" aria-label="Play the free masterclass video"><img src="/assets/sales/mc-thumb-2.webp" width="1600" height="900" alt="Free masterclass: how we built a 6-figure rental business without buying a single property. Daniel and Farah in front of a mirror."><span class="mcv2-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="mcv2-cap">Watch the free masterclass</span></button></div>
 <script>(function(){
 /* Masterclass access is checked on the server (/api/mc, src/mc.js): the video id only comes from there while the masterclass is open. */
 var b=document.getElementById('mcv2-play'),fr=document.getElementById('mcv2-frame');if(!b||!fr)return;
