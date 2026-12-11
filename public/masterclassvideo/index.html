@@ -804,6 +804,23 @@ html.mc-closed body>*:not(#mc-closed){display:none!important}
 .mcv2-note{margin-top:14px;max-width:760px;background:rgba(253,250,243,.08);border:1px solid rgba(253,250,243,.18);border-radius:14px;padding:14px 18px}
 .mcv2-note p{margin:0;font-size:14.5px;line-height:1.55;text-align:center}
 .mcv2-note b{color:#fff}
+
+/* 2026-12-11: masterclass block on dark beige (was near-black), and a terracotta masterclass-discount band under it */
+.mcv2{background:var(--taupe);color:var(--ink)}
+.mcv2 .mcv2-k,.mcv2 .mcv2-t{color:var(--ink)}
+.mcv2-note{background:rgba(56,51,48,.06);border-color:rgba(56,51,48,.22)}
+.mcv2-note b,.mcv2-bonus b{color:var(--ink)}
+.mcv2-frame{box-shadow:0 30px 60px -30px rgba(56,51,48,.55)}
+.mcband{background:var(--terra);color:#fff;padding:16px 24px}
+.mcband .in{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 28px;text-align:center}
+.mcband p{margin:0;font-size:17px;line-height:1.4}
+.mcband b{color:#fff}
+.mcband .cd-u{background:rgba(56,51,48,.28);color:#fff}
+.mcband .cd-u i{color:#f3e4de}
+.mcband a{color:var(--cream);background:var(--ink);font-weight:700;font-size:15px;text-decoration:none;padding:12px 26px;border-radius:999px;min-height:48px;display:inline-flex;align-items:center;white-space:nowrap}
+.mcband a:hover{filter:brightness(1.15)}
+.mcband a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (max-width:700px){.mcband p{font-size:15px}}
 </style>
 </head>
 <body>
@@ -852,6 +869,13 @@ fetch('/api/mc?open=1'+(q?'&c='+q[1]:''),{credentials:'same-origin',cache:'no-st
 <div class="ctawrap mcv2-cta"><a class="cta" data-a-href="co" target="_blank"><span><span data-h="ctaTxt"></span></span></a></div>
 </div>
 </section>
+<span data-if="isMc" style="display:contents"><div class="mcband" aria-label="Masterclass discount">
+<div class="in">
+<p><b>Masterclass discount:</b> the course for <span data-h="p197"></span> instead of <span data-h="p297"></span>. Ends in</p>
+<span data-if="showCd" style="display:contents"><span class="cd sm"><span data-for="cd" data-as="u" style="display:contents"><template><span class="cd-u"><b>{{u.v}}</b><i>{{u.l}}</i></span></template></span></span></span>
+<a data-a-href="co" target="_blank">Get the masterclass price</a>
+</div>
+</div></span>
 <section class="pg mc-closed" id="mc-closed" hidden aria-labelledby="mc-closed-t">
 <div class="mc-closed-in">
 <a class="mc-closed-logo" href="/" aria-label="Rental Insiders home"><span class="sc">Rental</span><span class="dp">Insiders</span></a>
