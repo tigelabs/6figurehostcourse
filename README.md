@@ -12,7 +12,18 @@ The course site, protected by personal access codes.
 
 Every push to the `main` branch updates the live site automatically.
 
-## One-time setup in Cloudflare
+## Hosting (since 11 Dec 2026): Hostinger
+
+The site runs on Hostinger as a Node.js app (`server/index.mjs`), not on Cloudflare any more.
+- `server/index.mjs` serves `public/` and runs the files in `functions/` unchanged, the way Cloudflare Pages did.
+- `server/kv.mjs` keeps what used to be in Cloudflare KV (codes, emails, progress, team login) in MySQL, table `kv`.
+- Public settings (prices, URLs) are in `server/defaults.json`. Private keys are environment variables in hPanel:
+  `STRIPE_SECRET_KEY`, `BREVO_API_KEY` and the `DB_*` database settings. The session and admin keys are made once by the server and stored in MySQL (table `config`).
+- Every push to `main` builds and restarts the app on Hostinger. DNS for rentalinsiders.site and 6figurehost.com is at Hostinger; 6figurehost.com is a parked domain that redirects to rentalinsiders.site.
+
+The Cloudflare notes below are kept for history.
+
+## One-time setup in Cloudflare (old)
 
 1. **Workers & Pages > KV > Create namespace**, name it `course-codes`.
 2. **Workers & Pages > Create > Pages > Connect to Git**, pick this repository.
