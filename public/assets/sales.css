@@ -823,3 +823,5 @@ s{text-decoration-color:#D9773A;text-decoration-thickness:2px}
    effective so iOS doesn't zoom in when someone taps them. */
 .fm-box{zoom:.9}
 @media (max-width:700px){.fm-form input{font-size:17.8px}}
+/* Waitlist note under the sign-up button */
+.fm-form .fm-soon{margin:-6px 0 0;font:14px/1.4 Arial,Helvetica,sans-serif;color:#6b6560;text-align:center}
