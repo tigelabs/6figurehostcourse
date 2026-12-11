@@ -165,6 +165,8 @@ button.bar i::before{content:"";width:7px;height:7px;border-right:2px solid var(
 .cpbig{font:inherit;font-weight:700;font-size:17px;min-height:56px;border:0;border-radius:999px;background:var(--ink);color:var(--cream);cursor:pointer}
 .cpbig.done{background:var(--terra)}
 .rules h2{font-family:var(--body);font-weight:700;text-transform:none;font-size:24px;line-height:1.25;letter-spacing:0;text-wrap:balance}
+.rules .src{font-size:13px;color:var(--muted);margin:-8px 0 0}
+.rules .how{font-size:14px;color:var(--muted);text-wrap:balance}
 .in::placeholder{font-size:15px;color:#8a837d}
 .top .logo{gap:16px}.top .logo .sc{font-size:62px}
 @media (prefers-reduced-motion:reduce){.btn,.toast{transition:none}}
@@ -183,9 +185,10 @@ button.bar i::before{content:"";width:7px;height:7px;border-right:2px solid var(
 </nav>
 
 <section class="rules" aria-labelledby="rules-h">
-<h2 id="rules-h">Free tool: check the rules in your favorite destination</h2>
-<p>A tool from lesson 2 of our course. Type your destination and the prompt fills in for you.</p>
-<input id="city" class="in" type="text" aria-label="Your favorite destination (city and country)" placeholder="Your favorite city, e.g. Antwerp, Belgium" autocomplete="off">
+<h2 id="rules-h">Check the rules in your favorite destination</h2>
+<p class="src">(a tool from lesson 2 of our course)</p>
+<p class="how">Type your destination, copy the prompt, then paste it into your favorite AI tool like ChatGPT or Claude.</p>
+<input id="city" class="in" type="text" aria-label="Your favorite destination (city and country)" placeholder="Fill in your favorite destination" autocomplete="off">
 <div class="pbox" id="box">
 <div class="txt" id="txt" tabindex="0">Can you help me find the current rules for renting out a property in <mark id="cityShown">[City, Country]</mark>? I want to understand the rules for short-term rentals (under 1 month), mid-term rentals (1 to 6 months) and long-term rentals, and for subletting a property I rent (rental arbitrage).
 
@@ -209,10 +212,9 @@ At the end, add a short summary I can copy into my notes, in this format:
 - Minimum stay: ...
 - Taxes: ...
 - Other important rules: ...</div>
-<button type="button" class="more" id="tg" aria-expanded="false" aria-controls="txt">Show full prompt</button>
+<button type="button" class="more" id="tg" aria-expanded="false" aria-controls="txt">Show more</button>
 </div>
 <button type="button" class="cpbig" id="cp">Copy the prompt</button>
-<p class="tip">Fill in your destination, then copy and paste the prompt into your favorite AI tool, like ChatGPT or Claude.</p>
 <p class="note">AI can make mistakes. Always confirm the answer on the official government sites it links to.</p>
 </section>
 
@@ -230,7 +232,7 @@ At the end, add a short summary I can copy into my notes, in this format:
   function prompt(){return PRE+((city.value||'').trim()||'[City, Country]')+POST;}
   function upd(){shown.textContent=(city.value||'').trim()||'[City, Country]';}
   function say(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},1800);}
-  function set(o){box.classList.toggle('open',o);tg.setAttribute('aria-expanded',o?'true':'false');tg.textContent=o?'Show less':'Show full prompt';}
+  function set(o){box.classList.toggle('open',o);tg.setAttribute('aria-expanded',o?'true':'false');tg.textContent=o?'Show less':'Show more';}
   city.addEventListener('input',upd);
   tg.addEventListener('click',function(){set(!box.classList.contains('open'));});
   
