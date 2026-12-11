@@ -10,6 +10,7 @@ import path from 'node:path';
 import { Readable } from 'node:stream';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createKV, ensureGeneratedKeys } from './kv.mjs';
+import { recordsPull } from './records-import.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 function read(f) { try { return fs.readFileSync(f, 'utf8'); } catch { return ''; } }
@@ -150,6 +151,7 @@ async function fileResponse(file, request, urlPath, status) {
 // ---------- request handling ----------
 async function handle(request) {
   const url = new URL(request.url);
+  if (url.pathname === '/__records/pull') return recordsPull(request, env);
   const run = async () => {
     for (const r of routes) {
       const m = url.pathname.match(r.re);
