@@ -41,6 +41,14 @@ FOOT = '''<footer class="foot">
 </footer>'''
 
 
+import hashlib
+def _cssv():
+    h = hashlib.sha1()
+    for n in ('base.css', 'extra.css', 'home.css'):
+        h.update(open(os.path.join(HERE, n), 'rb').read())
+    return h.hexdigest()[:10]
+CSSV = _cssv()
+
 def page(path, title, desc, body, active='', foot=True):
     nav = NAV.format(c=' aria-current="page"' if active == 'course' else '', b=' aria-current="page"' if active == 'barcelona' else '',
                      i=' aria-current="page"' if active == 'bali' else '', k=' aria-current="page"' if active == 'calculator' else '', t=' aria-current="page"' if active == 'contact' else '', s=' aria-current="page"' if active == 'story' else '')
@@ -61,7 +69,7 @@ def page(path, title, desc, body, active='', foot=True):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://rentalinsiders.site/assets/share.jpg">
 %s
-<link rel="stylesheet" href="/assets/sales.css?v=20261211a">
+<link rel="stylesheet" href="/assets/sales.css?v=__CSSV__">
 <script src="/assets/offer.js?v=13" defer></script>
 </head>
 <body>
@@ -73,6 +81,7 @@ def page(path, title, desc, body, active='', foot=True):
 </body>
 </html>
 ''' % (html.escape(title), html.escape(desc), html.escape(title), html.escape(desc), FONTS, nav, body, FOOT if foot else '')
+    doc = doc.replace('__CSSV__', CSSV)
     d = os.path.join(OUT, path.strip('/'))
     os.makedirs(d, exist_ok=True)
     open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(doc)
