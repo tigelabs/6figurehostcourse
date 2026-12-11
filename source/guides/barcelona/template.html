@@ -958,7 +958,7 @@ var REV_PENDING=false;
 function celClose(){$('#cel').classList.remove('on');cancelAnimationFrame(celRaf);if(REV_PENDING){REV_PENDING=false;setTimeout(function(){if(window.openReview)openReview('review');},350);}}
 $('#cel-stay').addEventListener('click',celClose);
 /* review & feedback pop-up */
-var GFORM='https://docs.google.com/forms/d/e/1FAIpQLSesGrj7ToNwrrF-n9bJCeSARUFjRf1j1jqAdBSSYwOHPdAwLw/formResponse',GF={type:'entry.655571201',stars:'entry.2069282934',message:'entry.209221931',name:'entry.87142551',email:'entry.1342605819',share:'entry.1817191068',page:'entry.785239918'},REVIEW_ENDPOINT=GFORM,FEEDBACK_ENDPOINT=GFORM,REVIEW_EMAIL='contact@6figurehost.com',REVIEW_AT=['ch6','ch9','ch13'];
+var GFORM='https://docs.google.com/forms/d/e/1FAIpQLSesGrj7ToNwrrF-n9bJCeSARUFjRf1j1jqAdBSSYwOHPdAwLw/formResponse',GF={type:'entry.655571201',stars:'entry.2069282934',message:'entry.209221931',name:'entry.87142551',email:'entry.1342605819',share:'entry.1817191068',page:'entry.785239918'},REVIEW_ENDPOINT=GFORM,FEEDBACK_ENDPOINT=GFORM,REVIEW_EMAIL='contact@rentalinsiders.site',REVIEW_AT=['ch6','ch9','ch13'];
 (function(){
   var box=$('#rev'),stars=$('#rev-stars'),val=0,mode='review';if(!box)return;
   $('#ig-rev').addEventListener('click',function(){S.fields.review_done='1';save();setTimeout(function(){box.classList.remove('on');},300);});

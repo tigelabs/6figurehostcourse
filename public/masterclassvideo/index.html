@@ -329,7 +329,7 @@ s{text-decoration-color:#D9773A;text-decoration-thickness:2px}
 /* ---- Black Friday offer ---- */
 .obar{padding:12px 24px}
 .obar .in{justify-content:center}
-.obar a{color:var(--cream);border-radius:14px !important}
+.obar a{color:var(--cream)}
 .cd{display:flex;gap:10px;justify-content:center}
 .cd[hidden]{display:none}
 .cd-u{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:74px;padding:10px 8px 8px;border-radius:14px;background:#4a4440;color:var(--cream)}
@@ -785,7 +785,6 @@ html.mc-closed body>*:not(#mc-closed){display:none!important}
 .mc-closed .mcv2-k{font-family:var(--script);font-size:30px;margin:0;color:#fff}
 .mcv2-cd{margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:10px}
 .mcv2-cd p{margin:0;font-weight:700;font-size:15px}
-.mcv2-cd{margin-top:26px}.mcv2-cd p{font-size:17px}.mcv2-cd .cd-u{min-width:84px}
 @media (max-width:700px){.mcv2-t{font-size:5.4vw}.mcv2-btn{width:60px;height:60px}.mcv2-btn svg{width:26px;height:26px}.mcv2-cap{bottom:12px;font-size:18px}}
 .mcv2-sub{margin:0 0 14px;font-family:var(--body);font-style:normal;font-weight:400;font-size:clamp(16px,1.5vw,19px);opacity:.92}
 .mcv2-frame{width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 30px 60px -26px rgba(0,0,0,.7)}
@@ -799,33 +798,9 @@ html.mc-closed body>*:not(#mc-closed){display:none!important}
 .mcv2-play:hover .mcv2-btn{transform:translate(-50%,-50%) scale(1.07)}
 .mcv2-play:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
 .mcv2-cap{position:absolute;left:0;right:0;bottom:22px;z-index:1;text-align:center;font-family:var(--display);text-transform:uppercase;font-size:clamp(20px,2.4vw,32px);letter-spacing:.01em;color:#fff}
-/* 2026-12-11: the thumbnail has its own title and play button, so the overlay button, caption and shade are hidden */
-.mcv2-play.own::after,.mcv2-play.own .mcv2-btn,.mcv2-play.own .mcv2-cap{display:none}
-.mcv2-frame:has(.mcv2-play.own){background:#e3e0db}
 .mcv2-note{margin-top:14px;max-width:760px;background:rgba(253,250,243,.08);border:1px solid rgba(253,250,243,.18);border-radius:14px;padding:14px 18px}
 .mcv2-note p{margin:0;font-size:14.5px;line-height:1.55;text-align:center}
 .mcv2-note b{color:#fff}
-
-/* 2026-12-11: masterclass block on dark beige (was near-black), and a terracotta masterclass-discount band under it */
-.mcv2{background:var(--taupe);color:var(--ink)}
-.mcv2 .mcv2-k,.mcv2 .mcv2-t{color:var(--ink)}
-h1.mcv2-k{font-weight:400;font-size:clamp(40px,4.4vw,60px);margin:0 0 20px}
-.mcv2-note{background:rgba(56,51,48,.06);border-color:rgba(56,51,48,.22)}
-.mcv2-note b,.mcv2-bonus b{color:var(--ink)}
-.mcv2-frame{box-shadow:0 30px 60px -30px rgba(56,51,48,.55)}
-.mcband{background:var(--terra);color:#fff;padding:16px 24px}
-.mcband .in{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 28px;text-align:center}
-.mcband p{margin:0;font-size:17px;line-height:1.4}
-.mcband b{color:#fff}
-.mcband .cd-u{background:rgba(56,51,48,.28);color:#fff}
-.mcband .cd-u i{color:#f3e4de}
-.mcband a{color:var(--cream);background:var(--ink);font-weight:700;font-size:15px;text-decoration:none;padding:12px 26px;border-radius:999px;min-height:48px;display:inline-flex;align-items:center;white-space:nowrap}
-.mcband a:hover{filter:brightness(1.15)}
-.mcband a:focus-visible{outline:3px solid #fff;outline-offset:3px}
-@media (max-width:700px){.mcband p{font-size:15px}}
-.pg{overflow-x:clip}
-.mcband{position:sticky;top:0;z-index:30;box-shadow:0 8px 20px -14px rgba(56,51,48,.6)}
-.mcband a,.mcv2-cta .cta{border-radius:14px}
 </style>
 </head>
 <body>
@@ -845,9 +820,10 @@ h1.mcv2-k{font-weight:400;font-size:clamp(40px,4.4vw,60px);margin:0 0 20px}
 
 <section class="mcv2" aria-label="Free masterclass video">
 <div class="mcv2-in">
-<h1 class="mcv2-k">Free masterclass</h1>
+<p class="mcv2-k">Free masterclass</p>
+<h1 class="mcv2-t"><span>How we went from struggling to pay rent</span> <span>to building our Airbnb business</span> <span>and how you can do it too</span></h1>
 <div class="mcv2-bonus" id="mcv2-bonus" hidden><p><b>Bonus: 24 extra hours.</b> Your access had ended, so we opened the masterclass for you one more time. It closes in</p><div class="mcv2-bcd cd" id="mcv2-bcd" aria-live="off"></div></div>
-<div class="mcv2-frame" id="mcv2-frame"><button type="button" class="mcv2-play own" id="mcv2-play" aria-label="Play the free masterclass video"><img src="/assets/sales/mc-thumb-2.webp" width="1600" height="900" alt="Free masterclass: how we built a 6-figure rental business without buying a single property. Daniel and Farah in front of a mirror."><span class="mcv2-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="mcv2-cap">Watch the free masterclass</span></button></div>
+<div class="mcv2-frame" id="mcv2-frame"><button type="button" class="mcv2-play" id="mcv2-play" aria-label="Play the free masterclass video"><img src="/assets/sales/mc-thumb.webp" width="1280" height="720" alt="Daniel and Farah smiling at sunset in Bali"><span class="mcv2-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="mcv2-cap">Watch the free masterclass</span></button></div>
 <script>(function(){
 /* Masterclass access is checked on the server (/api/mc, src/mc.js): the video id only comes from there while the masterclass is open. */
 var b=document.getElementById('mcv2-play'),fr=document.getElementById('mcv2-frame');if(!b||!fr)return;
@@ -867,8 +843,8 @@ fetch('/api/mc?open=1'+(q?'&c='+q[1]:''),{credentials:'same-origin',cache:'no-st
   if(want!==null)go(want);
 }).catch(function(){ready=true;emit({state:'error'});});
 })();</script>
-<span data-if="showCd" style="display:contents"><div class="mcv2-cd"><p data-h="cdLabel"></p><div class="cd"><span data-for="cd" data-as="u" style="display:contents"><template><span class="cd-u"><b>{{u.v}}</b><i>{{u.l}}</i></span></template></span></div></div></span>
 <span data-if="isDisc" style="display:contents"><div class="mcv2-note"><p>*In the video we still mention our old guide and its price. We have now upgraded it to the full Rental Insiders Course, which has much more value. It is normally sold for <s><span data-h="p297"></span></s>, but with the masterclass discount it is <b><span data-h="p197"></span></b>. We will update this masterclass soon.</p></div></span><span data-if="mcGone" style="display:contents"><div class="mcv2-note"><p>*In the video we still mention our old guide and its price. We have now upgraded it to the full Rental Insiders Course. Your masterclass discount has ended. The course is now <b><span data-h="p297"></span></b>.</p></div></span>
+<span data-if="showCd" style="display:contents"><div class="mcv2-cd"><p data-h="cdLabel"></p><div class="cd"><span data-for="cd" data-as="u" style="display:contents"><template><span class="cd-u"><b>{{u.v}}</b><i>{{u.l}}</i></span></template></span></div></div></span>
 <div class="ctawrap mcv2-cta"><a class="cta" data-a-href="co" target="_blank"><span><span data-h="ctaTxt"></span></span></a></div>
 </div>
 </section>
@@ -909,13 +885,6 @@ fetch('/api/mc?open=1'+(q?'&c='+q[1]:''),{credentials:'same-origin',cache:'no-st
 </div>
 </div>
 </header>
-<span data-if="isMc" style="display:contents"><div class="mcband" aria-label="Masterclass discount">
-<div class="in">
-<p><b>Masterclass discount:</b> the course for <span data-h="p197"></span> instead of <span data-h="p297"></span>. Ends in</p>
-<span data-if="showCd" style="display:contents"><span class="cd sm"><span data-for="cd" data-as="u" style="display:contents"><template><span class="cd-u"><b>{{u.v}}</b><i>{{u.l}}</i></span></template></span></span></span>
-<a data-a-href="co" target="_blank">Get the masterclass price</a>
-</div>
-</div></span>
 
 <section class="sec sand">
 <div class="in two">
@@ -1296,7 +1265,7 @@ At the end, add a short summary I can copy into my notes, in this format:
 </div>
 </div>
 <p class="pr-note">Secure payment by Stripe. Digital product, no refunds after purchase.</p>
-<p class="pr-old"><b>Bought our guide before?</b> You get the new course for free. We promised unlimited updates for life, and we meant it. <a href="https://rentalinsiders.site/hostcourse/login" target="_blank">Log in with the access code you received by email</a>, or email us at <a href="mailto:contact@6figurehost.com">contact@6figurehost.com</a> if you can't find it.</p>
+<p class="pr-old"><b>Bought our guide before?</b> You get the new course for free. We promised unlimited updates for life, and we meant it. <a href="https://rentalinsiders.site/hostcourse/login" target="_blank">Log in with the access code you received by email</a>, or email us at <a href="mailto:contact@rentalinsiders.site">contact@rentalinsiders.site</a> if you can't find it.</p>
 </div>
 </div>
 </section>
@@ -1305,14 +1274,14 @@ At the end, add a short summary I can copy into my notes, in this format:
 <div class="in">
 <div class="head"><h2 class="lock"><span class="sc">Questions</span><span class="dp">Before you buy</span></h2></div>
 <div class="faq cols">
-<details><summary>I bought your guide before. Do I have to pay again?</summary><p>No. Everyone who bought our guide gets the new course for free. Log in with the access code you already have, or write to <a href="mailto:contact@6figurehost.com">contact@6figurehost.com</a> and we’ll send it to you.</p></details>
+<details><summary>I bought your guide before. Do I have to pay again?</summary><p>No. Everyone who bought our guide gets the new course for free. Log in with the access code you already have, or write to <a href="mailto:contact@rentalinsiders.site">contact@rentalinsiders.site</a> and we’ll send it to you.</p></details>
 <details open><summary>When do I get access?</summary><p>Right after checkout. You see your personal access code on the screen, you are logged in, and we email you the code too. You can start the first lesson the same minute, on up to 5 devices.</p></details>
 <details><summary>Does it include video lessons?</summary><p>No. There are no video lessons, but the course is very interactive and easy to follow.</p></details>
 <details><summary>How long do I have access?</summary><p>For life. You pay once.</p></details>
 <details><summary>Does this work outside Barcelona and Bali?</summary><p>Yes. The method is the same everywhere; the local rules change. Lesson 2 teaches you how to check them, and lesson 4 shows you how to test demand in any city.</p></details>
 <details><summary>Can I get personal guidance?</summary><p>At the moment we are not offering 1:1 calls, but they could become available in the future.</p></details>
 <details><summary>In which languages is it available?</summary><p>At the moment only in English. Other languages are coming soon.</p></details>
-<details><summary>Do you offer refunds?</summary><p>As this is a digital product, no refunds can be given after purchase. By making a purchase you accept this.</p><p>An exception can be made when you accidentally purchase it twice with the same email address. Write to <a href="mailto:contact@6figurehost.com">contact@6figurehost.com</a> and tell us which email you used.</p></details>
+<details><summary>Do you offer refunds?</summary><p>As this is a digital product, no refunds can be given after purchase. By making a purchase you accept this.</p><p>An exception can be made when you accidentally purchase it twice with the same email address. Write to <a href="mailto:contact@rentalinsiders.site">contact@rentalinsiders.site</a> and tell us which email you used.</p></details>
 </div>
 </div>
 </section>
@@ -1353,7 +1322,7 @@ var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInters
 <footer class="foot">
 <div class="in">
 <span>© 2026 Daniel &amp; Farah · Passion to profit LLC. All rights reserved.</span>
-<span class="flinks"><a href="/course/">Course</a><a href="/barcelona/">Barcelona guide</a><a href="/bali/">Bali guide</a><a href="/calculator/">Profit Calculator</a><a href="/our-story/">Our story</a><a href="/contact/">Contact</a><a href="/privacy">Privacy policy</a><a href="mailto:contact@6figurehost.com">contact@6figurehost.com</a><a href="https://www.instagram.com/rentalinsiders/" target="_blank" rel="noopener">Instagram @rentalinsiders</a></span>
+<span class="flinks"><a href="/course/">Course</a><a href="/barcelona/">Barcelona guide</a><a href="/bali/">Bali guide</a><a href="/calculator/">Profit Calculator</a><a href="/our-story/">Our story</a><a href="/contact/">Contact</a><a href="/privacy">Privacy policy</a><a href="mailto:contact@rentalinsiders.site">contact@rentalinsiders.site</a><a href="https://www.instagram.com/rentalinsiders/" target="_blank" rel="noopener">Instagram @rentalinsiders</a></span>
 </div>
 </footer>
 </div>

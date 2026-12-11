@@ -150,7 +150,7 @@ s.was{color:var(--orange);font-weight:700;margin-right:8px;text-decoration-thick
     <details><summary>Is this a one-time payment?</summary><p>Yes. You pay once and keep lifetime access, including future updates.</p></details>
     <details><summary>Does it work in my country?</summary><p>The course is built to work anywhere. Lesson 2 shows you how to check the local rules where you want to host. The city guides go deep on Barcelona and Bali.</p></details>
   </div>
-  <div class="ask"><b>Have questions?</b>We’re here to help. Email us at <a href="mailto:contact@6figurehost.com">contact@6figurehost.com</a></div>
+  <div class="ask"><b>Have questions?</b>We’re here to help. Email us at <a href="mailto:contact@rentalinsiders.site">contact@rentalinsiders.site</a></div>
 </div>
 
 <script>
@@ -195,7 +195,7 @@ s.was{color:var(--orange);font-weight:700;margin-right:8px;text-decoration-thick
     fetch('/api/checkout/session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({item:main,extras:plan==='split'?[]:extras,plan:plan,currency:OF.cur||'usd',offer:OF.mcOffer?'mc':''})})
     .then(function(r){return r.json()}).then(function(d){
       if(my!==seq)return;
-      if(!d.clientSecret||!d.publishableKey){$('checkout').classList.remove('loading');return fail(d.error||'Checkout is not available right now. Please write to contact@6figurehost.com.')}
+      if(!d.clientSecret||!d.publishableKey){$('checkout').classList.remove('loading');return fail(d.error||'Checkout is not available right now. Please write to contact@rentalinsiders.site.')}
       if(!stripe)stripe=Stripe(d.publishableKey);
       var old=current;current=null;if(old){try{old.destroy()}catch(e){}}
       return stripe.initEmbeddedCheckout({fetchClientSecret:function(){return Promise.resolve(d.clientSecret)}}).then(function(c){if(my!==seq){c.destroy();return}current=c;$('checkout').innerHTML='';c.mount('#checkout');$('checkout').classList.remove('loading');});

@@ -13,12 +13,12 @@ export async function onRequestPost({ request, env }) {
   const rec = await getCode(env, code);
   if (!rec) await countFail(env, request, 'login', 900);
   if (!rec) return json({ error: 'We couldn’t find this code. Please check it against your welcome email.' }, 401);
-  if (!rec.active) return json({ error: 'This code is no longer active. If you think this is a mistake, email us at contact@6figurehost.com.' }, 403);
+  if (!rec.active) return json({ error: 'This code is no longer active. If you think this is a mistake, email us at contact@rentalinsiders.site.' }, 403);
 
   const max = Number(env.MAX_DEVICES || MAX_DEVICES_DEFAULT);
   if (!rec.devices.includes(device)) {
     if (rec.devices.length >= max) {
-      return json({ error: `This code is already in use on ${max} devices. Email us at contact@6figurehost.com and we’ll reset it for you.` }, 403);
+      return json({ error: `This code is already in use on ${max} devices. Email us at contact@rentalinsiders.site and we’ll reset it for you.` }, 403);
     }
     rec.devices.push(device);
   }

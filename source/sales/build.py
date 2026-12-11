@@ -35,7 +35,7 @@ NAV = '''<nav class="nav" aria-label="Main">
 FOOT = '''<footer class="foot">
 <div class="in">
 <span>© 2026 Daniel &amp; Farah · Passion to profit LLC. All rights reserved.</span>
-<span class="flinks"><a href="/course/">Course</a><a href="/barcelona/">Barcelona guide</a><a href="/bali/">Bali guide</a><a href="/calculator/">Profit Calculator</a><a href="/our-story/">Our story</a><a href="/contact/">Contact</a><a href="/privacy">Privacy policy</a><a href="mailto:contact@6figurehost.com">contact@6figurehost.com</a><a href="https://www.instagram.com/rentalinsiders/" target="_blank" rel="noopener">Instagram @rentalinsiders</a></span>
+<span class="flinks"><a href="/course/">Course</a><a href="/barcelona/">Barcelona guide</a><a href="/bali/">Bali guide</a><a href="/calculator/">Profit Calculator</a><a href="/our-story/">Our story</a><a href="/contact/">Contact</a><a href="/privacy">Privacy policy</a><a href="mailto:contact@rentalinsiders.site">contact@rentalinsiders.site</a><a href="https://www.instagram.com/rentalinsiders/" target="_blank" rel="noopener">Instagram @rentalinsiders</a></span>
 </div>
 </footer>'''
 
@@ -129,9 +129,9 @@ PRICING = """<div class="pricing" id="pricing">
 </div>
 </div>
 <p class="pr-note">Secure payment by Stripe. Digital product, no refunds after purchase.</p>
-<p class="pr-old"><b>Bought our guide before?</b> You get the new course for free. <a href="/hostcourse/login">Log in with your access code</a>, or write to <a href="mailto:contact@6figurehost.com">contact@6figurehost.com</a> if you can’t find it.</p>
+<p class="pr-old"><b>Bought our guide before?</b> You get the new course for free. <a href="/hostcourse/login">Log in with your access code</a>, or write to <a href="mailto:contact@rentalinsiders.site">contact@rentalinsiders.site</a> if you can’t find it.</p>
 </div>"""
-OLD_BUYERS_FAQ = '<details><summary>I bought your guide before. Do I have to pay again?</summary><p>No. Everyone who bought our guide gets the new course for free. Log in with the access code you already have, or write to <a href="mailto:contact@6figurehost.com">contact@6figurehost.com</a> and we’ll send it to you.</p></details>\n'
+OLD_BUYERS_FAQ = '<details><summary>I bought your guide before. Do I have to pay again?</summary><p>No. Everyone who bought our guide gets the new course for free. Log in with the access code you already have, or write to <a href="mailto:contact@rentalinsiders.site">contact@rentalinsiders.site</a> and we’ll send it to you.</p></details>\n'
 def course_base():
     s = BASE
     s = re.sub(r'<div class="bar">.*?</div>\n</div>\n', lambda m: OFFERBAR_HTML, s, count=1, flags=re.S)
@@ -155,7 +155,7 @@ def course_base():
     s = sub(s, '<li><span>Profit and ROI calculators for arbitrage, ownership and leasehold</span></li>\n</ul></div>',
             '<li><span>Profit and ROI calculators for arbitrage, ownership and leasehold</span></li>\n</ul></div>\n<div><h3 class="dp3">Coming soon</h3>\n<ul class="ticks">\n<li><span>Barcelona and Bali Host Guides, to add to your course</span></li>\n</ul></div>')
     s = re.sub(r'<details><summary>Can I get an invoice\?</summary>.*?</details>\n', '', s, count=1, flags=re.S)
-    s = re.sub(r'<details><summary>Do you offer refunds\?</summary>.*?</details>', '<details><summary>Do you offer refunds?</summary><p>As this is a digital product, no refunds can be given after purchase. By making a purchase you accept this.</p><p>An exception can be made when you accidentally purchase it twice with the same email address. Write to <a href="mailto:contact@6figurehost.com">contact@6figurehost.com</a> and tell us which email you used.</p></details>', s, count=1, flags=re.S)
+    s = re.sub(r'<details><summary>Do you offer refunds\?</summary>.*?</details>', '<details><summary>Do you offer refunds?</summary><p>As this is a digital product, no refunds can be given after purchase. By making a purchase you accept this.</p><p>An exception can be made when you accidentally purchase it twice with the same email address. Write to <a href="mailto:contact@rentalinsiders.site">contact@rentalinsiders.site</a> and tell us which email you used.</p></details>', s, count=1, flags=re.S)
     s = sub(s, '<details open><summary>When do I get access?</summary><p>Right after checkout. You can start the first lesson the same minute.</p></details>',
             '<details open><summary>When do I get access?</summary><p>Right after checkout. You see your personal access code on the screen, you are logged in, and we email you the code too. You can start the first lesson the same minute, on up to 5 devices.</p></details>')
     s = re.sub(r'<footer class="foot">.*?</footer>\n?', '', s, count=1, flags=re.S)
@@ -338,7 +338,7 @@ GUIDES = {
              ('Is this legal advice?', 'No. The guide shares our experience and public information as of October 2026. Catalan and Spanish rules change fast, so always confirm your case with a lawyer and a tax advisor.'),
              ('Do I need the course too?', 'No, the guide works on its own. If you are new to hosting, the Rental Insiders Course covers how to launch, run and scale the business itself.'),
              ('Does it only work in Barcelona?', 'The rules are specific to Barcelona and Catalonia, but lesson 11 shows you how to take the mid-term model to other European cities.'),
-             ('Do you offer refunds?', 'As this is a digital product, no refunds can be given after purchase. If you bought it twice by accident, write to <a href="mailto:contact@6figurehost.com">contact@6figurehost.com</a>.')]),
+             ('Do you offer refunds?', 'As this is a digital product, no refunds can be given after purchase. If you bought it twice by accident, write to <a href="mailto:contact@rentalinsiders.site">contact@rentalinsiders.site</a>.')]),
     'bali': dict(
         title='Bali Host Guide · Invest in a villa rental in Bali, legally', active='bali',
         desc='How to legally invest, build and run a profitable villa rental in Bali, even as a foreigner.',
@@ -366,7 +366,7 @@ GUIDES = {
              ('Is this legal advice?', 'No. The guide shares our experience and public information as of October 2026. Indonesian rules change often and differ per regency, so always confirm your case with a licensed notary, lawyer or consultant.'),
              ('Do I need the course too?', 'No, the guide works on its own. If you are new to hosting, the Rental Insiders Course covers how to launch, run and scale the business itself.'),
              ('Can a foreigner really do this?', 'Yes, through leasehold or a company, never through a nominee. The guide explains each legal route.'),
-             ('Do you offer refunds?', 'As this is a digital product, no refunds can be given after purchase. If you bought it twice by accident, write to <a href="mailto:contact@6figurehost.com">contact@6figurehost.com</a>.')]),
+             ('Do you offer refunds?', 'As this is a digital product, no refunds can be given after purchase. If you bought it twice by accident, write to <a href="mailto:contact@rentalinsiders.site">contact@rentalinsiders.site</a>.')]),
 }
 
 
@@ -592,7 +592,7 @@ def contact_page():
 <button class="cta" type="submit">Send message</button>
 <p class="ct-status" role="status" aria-live="polite"></p>
 </form>
-<p class="ct-alt">Prefer email? Write to <a href="mailto:contact@6figurehost.com">contact@6figurehost.com</a>. You can also find us on <a href="https://www.instagram.com/rentalinsiders/" target="_blank" rel="noopener">Instagram @rentalinsiders</a>.</p>
+<p class="ct-alt">Prefer email? Write to <a href="mailto:contact@rentalinsiders.site">contact@rentalinsiders.site</a>. You can also find us on <a href="https://www.instagram.com/rentalinsiders/" target="_blank" rel="noopener">Instagram @rentalinsiders</a>.</p>
 </div>
 </div>
 </main>
@@ -654,7 +654,7 @@ def free_masterclass_page():
 <div class="fm-done" id="fm-done" hidden>
 <p class="fm-sub fm-in">You’re in</p>
 <p class="fm-txt fm-chk">Check your inbox.</p>
-<p class="fm-small">We just sent you the link to the masterclass. Can’t find it? Check your spam folder. Still not there? Send us an email at <a href="mailto:6figurehost@gmail.com">6figurehost@gmail.com</a>.</p>
+<p class="fm-small">We just sent you the link to the masterclass. Can’t find it? Check your spam folder. Still not there? Send us an email at <a href="mailto:contact@rentalinsiders.site">contact@rentalinsiders.site</a>.</p>
 </div>
 </div>
 </div>
