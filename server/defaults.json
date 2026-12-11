@@ -1,0 +1,16 @@
+{
+  "BREVO_LIST_ID": "9",
+  "BREVO_TEMPLATE_ID": "6",
+  "COURSE_URL": "https://rentalinsiders.site/hostcourse/",
+  "MAX_DEVICES": "5",
+  "MOVE_DOMAIN": "1",
+  "PRICE_BALI": "price_1UeQLhEuGEmbLNAROLwQDd9g",
+  "PRICE_BARCELONA": "price_1UeWFSEuGEmbLNARwgFvwIHr",
+  "PRICE_CALCULATOR": "price_1UeWNPEuGEmbLNARVsRtMDK2",
+  "PRICE_COURSE": "price_1UeZY6EuGEmbLNARq3bB9YYT",
+  "PRICE_COURSE_BF": "price_1UeZY4EuGEmbLNARw7VxoVJM",
+  "PRICE_COURSE_SPLIT": "price_1UeajTEuGEmbLNARYHIYZ2fh",
+  "PRICE_COURSE_SPLIT_BF": "price_1UeajSEuGEmbLNARl9Cius47",
+  "STRIPE_ACCOUNT": "acct_1UhRYrACrTalsXJT",
+  "STRIPE_PUBLISHABLE_KEY": "pk_live_51UhRYrACrTalsXJTcPahybb06ARkaNbKnjAHw53NkGVyqgEBhnblYI87Cg9ySgdmbECzT9P86QZgoePpPUmDs5bM00DSV8Ylv0"
+}

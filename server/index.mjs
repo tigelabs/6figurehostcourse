@@ -12,11 +12,15 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createKV } from './kv.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+function read(f) { try { return fs.readFileSync(f, 'utf8'); } catch { return ''; } }
 const PUBLIC = path.join(ROOT, 'public');
 const FUNCS = path.join(ROOT, 'functions');
 loadDotEnv(path.join(ROOT, '.env'));
 
-const env = { ...process.env };
+// Public settings (prices, URLs) live in defaults.json; Hostinger's environment variables override them.
+// Private keys (Stripe, Brevo, session, admin) are only set in Hostinger's environment variables.
+const defaults = JSON.parse(read(path.join(ROOT, 'server/defaults.json')) || '{}');
+const env = { ...defaults, ...process.env };
 env.CODES = await createKV(env);
 
 // ---------- Pages Functions routing ----------
@@ -62,7 +66,6 @@ const MIME = {
 const redirects = parseRedirects(read(path.join(PUBLIC, '_redirects')));
 const headerRules = parseHeaders(read(path.join(PUBLIC, '_headers')));
 
-function read(f) { try { return fs.readFileSync(f, 'utf8'); } catch { return ''; } }
 function isFile(f) { try { return fs.statSync(f).isFile(); } catch { return false; } }
 function safeJoin(p) {
   const f = path.join(PUBLIC, p);
