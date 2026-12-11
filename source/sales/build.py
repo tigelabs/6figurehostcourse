@@ -18,12 +18,12 @@ NAV = '''<nav class="nav" aria-label="Main">
 <ul>
 <li><a href="/freemasterclass/">Free Masterclass</a></li>
 <li><a href="/our-story/"{s}>Our story</a></li>
-<li><a href="/course/"{c}>Online course</a></li>
+<li><a href="/course/"{c}>Course</a></li>
 <li class="dd"><details><summary>Add-ons</summary>
 <ul class="dd-menu">
+<li><a href="/calculator/"{k}>Profit Calculator</a></li>
 <li><a href="/barcelona/"{b}>Barcelona guide</a></li>
 <li><a href="/bali/"{i}>Bali guide</a></li>
-<li><a href="/calculator/"{k}>Profit Calculator</a></li>
 </ul></details></li>
 <li><a href="/contact/"{t}>Contact</a></li>
 </ul>
@@ -70,7 +70,7 @@ def page(path, title, desc, body, active='', foot=True):
 <meta name="twitter:image" content="https://rentalinsiders.site/assets/share.jpg">
 %s
 <link rel="stylesheet" href="/assets/sales.css?v=__CSSV__">
-<script src="/assets/offer.js?v=13" defer></script>
+<script src="/assets/offer.js?v=14" defer></script>
 </head>
 <body>
 <div class="pg">
@@ -292,15 +292,15 @@ def offer(name, items, was, now, href, note):
 <div class="offer">
 <div class="list"><div><h3 class="dp3">%s</h3><ul class="ticks">%s</ul></div></div>
 <div class="buy">
-<p class="was">Normally <s>$%d</s></p>
-<p class="price">$%d</p>
+<p class="was">Total value <s><span data-o="m" data-amt="%d">$%d</span></s></p>
+<p class="price"><span data-o="m" data-amt="%d">$%d</span></p>
 <small>One payment, lifetime access. No subscription.</small>
 <a class="cta" href="%s">Get instant access</a>
 <small>%s</small>
 </div>
 </div>
 </div>
-</section>''' % (name, ''.join('<li><span>%s</span></li>' % i for i in items), was, now, href, note)
+</section>''' % (name, ''.join('<li><span>%s</span></li>' % i for i in items), was, was, now, now, href, note)
 
 
 def faq(items):
@@ -384,7 +384,8 @@ GUIDES = {
 def guide_page(key):
     g = GUIDES[key]
     href = '/checkout?item=%s' % key
-    hero = '''<div class="bar"><div class="in"><p><b>Launch offer.</b> The new interactive %s guide is live. Get it for $%d instead of $79.</p><a href="%s">Start today</a></div></div>
+    hero = '''<div class="bar obar"><div class="in"><p class="bar-val"><b>Launch offer.</b> The interactive %s guide: total value <s><span data-o="m" data-amt="79">$79</span></s> <b class="bar-now"><span data-o="m" data-amt="%d">$%d</span></b></p><a href="%s">Start today</a>
+<div class="bar-cur" data-o="cur" role="radiogroup" aria-label="Currency"><button type="button" data-cur="eur" role="radio" aria-checked="false">€ EUR</button><button type="button" data-cur="usd" role="radio" aria-checked="false">$ USD</button></div></div></div>
 <header class="hero">
 <div class="in">
 <div class="txt">
@@ -392,11 +393,11 @@ def guide_page(key):
 <h1><span class="sc">%s</span><span class="dp">Host Guide</span></h1>
 <p class="lead">%s</p>
 <ul class="ticks">%s</ul>
-<div class="ctawrap"><a class="cta" href="%s">Get instant access for $%d</a><small>Secure checkout. Lifetime access. Works on phone and laptop.</small></div>
+<div class="ctawrap"><a class="cta" href="%s">Get instant access for&nbsp;<span data-o="m" data-amt="%d">$%d</span></a><small>Secure checkout. Lifetime access. Works on phone and laptop.</small></div>
 </div>
 <div class="stage"><img class="photo" src="%s" width="%d" height="%d" alt="%s"></div>
 </div>
-</header>''' % (g['script'], g['price'], href, g['pill'], g['script'], g['lead'], ''.join('<li><span>%s</span></li>' % t for t in g['ticks']), href, g['price'], g['img'], g['imgw'], g['imgh'], g['imgalt'])
+</header>''' % (g['script'], g['price'], g['price'], href, g['pill'], g['script'], g['lead'], ''.join('<li><span>%s</span></li>' % t for t in g['ticks']), href, g['price'], g['price'], g['img'], g['imgw'], g['imgh'], g['imgalt'])
     truth = '''<section class="sec sand"><div class="in two">
 <div><div class="head"><h2 class="lock"><span class="sc b">%s</span><span class="dp">%s</span></h2></div><div class="copy">%s</div><p class="lead" style="margin-top:24px">%s</p></div>
 <img src="%s" alt="%s" style="width:100%%;aspect-ratio:4/5;object-fit:cover" loading="lazy">
@@ -404,10 +405,10 @@ def guide_page(key):
     parts = '''<section class="sec night"><div class="in">
 <div class="head"><h2 class="lock"><span class="sc">The guide</span><span class="dp">Three parts, %d lessons</span></h2><p class="lead narrow">Read it in order: first you understand the rules, then you set up the legal model, then you run and scale it. Every lesson ends with a task.</p></div>
 <div>%s</div>
-<div class="ctawrap" style="margin-top:48px"><a class="cta" href="%s">Get instant access for $%d</a><small>Secure checkout. Lifetime access.</small></div>
+<div class="ctawrap" style="margin-top:48px"><a class="cta" href="%s">Get instant access for&nbsp;<span data-o="m" data-amt="%d">$%d</span></a><small>Secure checkout. Lifetime access.</small></div>
 </div></section>''' % (sum(len(p[3]) for p in g['parts']), ''.join(
         '<div class="part"><div><div class="sc">%s</div><h3 class="dp3">%s</h3></div><div><p>%s</p><ul class="chs">%s</ul></div></div>' % (a, b, c, ''.join('<li><span class="n">%02d</span><span>%s</span></li>' % (n, t) for n, t in d))
-        for a, b, c, d in [(p[0], p[1], p[2], list(zip(range(1 + sum(len(q[3]) for q in g['parts'][:i]), 100), p[3]))) for i, p in enumerate(g['parts'])]), href, g['price'])
+        for a, b, c, d in [(p[0], p[1], p[2], list(zip(range(1 + sum(len(q[3]) for q in g['parts'][:i]), 100), p[3]))) for i, p in enumerate(g['parts'])]), href, g['price'], g['price'])
     feats = '''<section class="sec"><div class="in">
 <div class="head"><h2 class="lock"><span class="sc b">Not a PDF</span><span class="dp">A guide you work inside</span></h2><p class="lead narrow">It opens in your browser, remembers where you stopped and does the maths for you. The PDF is included too.</p></div>
 <ul class="feat">%s</ul>
@@ -419,19 +420,20 @@ def guide_page(key):
 # ---------------------------------------------------------------- calculator page
 def calculator_page():
     href = '/checkout?item=calculator'
-    body = '''<div class="bar"><div class="in"><p><b>Launch offer.</b> Get the Profit &amp; ROI Calculator for $37 instead of $97.</p><a href="%(h)s">Get it now</a></div></div>
+    body = '''<div class="bar obar"><div class="in"><p class="bar-val"><b>Launch offer.</b> The Profit &amp; ROI Calculator: total value <s><span data-o="m" data-amt="97">$97</span></s> <b class="bar-now"><span data-o="m" data-amt="37">$37</span></b></p><a href="%(h)s">Get it now</a>
+<div class="bar-cur" data-o="cur" role="radiogroup" aria-label="Currency"><button type="button" data-cur="eur" role="radio" aria-checked="false">€ EUR</button><button type="button" data-cur="usd" role="radio" aria-checked="false">$ USD</button></div></div></div>
 <header class="hero calc">
 <div class="in">
 <div class="txt">
 <span class="pill">Interactive calculator · works in your browser</span>
-<h1><span class="sc">Profit &amp; ROI</span><span class="dp">Calculator</span></h1>
+<h1><span class="sc">Profit &amp;</span><span class="dp">ROI Calculator</span></h1>
 <p class="lead">See in seconds if a property is <b>profitable before you rent or buy it.</b> No maths, no formulas, no guessing.</p>
 <ul class="ticks">
 <li><span><b>Profit, ROI and break-even</b> calculated for you, at three occupancy rates.</span></li>
 <li><span><b>Works for rental arbitrage, leasehold and ownership</b>, so the numbers match your model.</span></li>
 <li><span><b>Test prices, rooms and costs</b> and see right away what changes.</span></li>
 </ul>
-<div class="ctawrap"><a class="cta" href="%(h)s">Get instant access for $37</a><small>Secure checkout. Lifetime access. Already included in the course.</small></div>
+<div class="ctawrap"><a class="cta" href="%(h)s">Get instant access for&nbsp;<span data-o="m" data-amt="37">$37</span></a><small>Secure checkout. Lifetime access. Already included in the course.</small></div>
 </div>
 <figure class="tab"><div class="ipad"><video autoplay muted loop playsinline preload="metadata" poster="/assets/sales/calculator-demo.webp" src="/assets/sales/calculator-demo.mp4" aria-label="A walk through the Profit Calculator: entering rent and rooms, then the profit table, the 5-year view and the break-even chart" style="display:block;width:100%%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:#fff"></video></div><figcaption>The calculator in action.</figcaption></figure>
 </div>

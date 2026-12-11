@@ -525,3 +525,12 @@
 .nav .logo .sc{font-size:42px;line-height:.8}
 @media (max-width:600px){.nav .logo .sc{font-size:30px}.nav-cur button{padding:6px 9px;font-size:12px}}
 @media (max-width:400px){.nav .in{gap:8px}.nav .logo .sc{font-size:26px}.nav .logo .dp{font-size:16px}.nav-cur{padding:3px}.nav-cur button{padding:5px 7px;font-size:11px}.nav .login{padding:6px 10px;font-size:12px}}
+/* 11 Dec 2026: menu bar in the brand brown (same as the "Host smarter" text), not near-black */
+.nav{background:var(--ink);border-bottom-color:var(--ink)}
+.nav-cur{background:rgba(255,255,255,.14)}
+/* Buttons in the top bars: white text */
+.bar a,.obar a{color:#fff}
+/* Calculator page: tablet a bit smaller */
+.hero.calc .tab{max-width:440px;margin-left:auto;margin-right:auto;width:100%}
+.nav ul a,.nav .dd summary{font-weight:700}
+.nav .dd-menu a{font-weight:600}

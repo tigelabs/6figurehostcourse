@@ -44,6 +44,8 @@
     set('now2', n + ' × ' + m(P.split));
     set('tot2', m(P.split * n) + ' total, paid monthly');
     set('split-note', 'Start today, pay in ' + n + ' months');
+    // Add-on prices (calculator, guides): the same amount in both currencies, as on the checkout.
+    $$('[data-o="m"]').forEach(function (el) { el.textContent = m(Number(el.getAttribute('data-amt'))); });
     $$('[data-o="vs"]').forEach(function (el) { var v = Number(el.getAttribute('data-v')); el.textContent = m(O.cur === 'usd' ? Math.round(v * RATE) : v); });
     // Total value of everything inside: course + Profit Calculator (97) + starter kit (150) + scripts (50), set in EUR.
     var val = O.reg + [97, 150, 50].reduce(function (t, v) { return t + (O.cur === 'eur' ? v : Math.round(v * RATE)); }, 0);
