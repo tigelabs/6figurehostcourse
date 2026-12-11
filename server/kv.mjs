@@ -70,6 +70,20 @@ async function mysqlKV(env) {
   };
 }
 
+// Keys that only this server needs (session signing, admin tools) are made once and kept in MySQL,
+// so nobody has to type them anywhere. A value set in Hostinger's environment variables wins.
+export async function ensureGeneratedKeys(env, names) {
+  const pool = env.CODES.pool; if (!pool) return;
+  await pool.query('CREATE TABLE IF NOT EXISTS config (name VARCHAR(64) NOT NULL PRIMARY KEY, value TEXT NOT NULL) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4');
+  const { randomBytes } = await import('node:crypto');
+  for (const name of names) {
+    if (env[name]) continue;
+    await pool.query('INSERT IGNORE INTO config (name, value) VALUES (?, ?)', [name, randomBytes(36).toString('base64url')]);
+    const [rows] = await pool.query('SELECT value FROM config WHERE name = ?', [name]);
+    if (rows.length) env[name] = rows[0].value;
+  }
+}
+
 function fileKV(file) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   let data = {};

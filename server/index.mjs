@@ -9,7 +9,7 @@ import fsp from 'node:fs/promises';
 import path from 'node:path';
 import { Readable } from 'node:stream';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { createKV } from './kv.mjs';
+import { createKV, ensureGeneratedKeys } from './kv.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 function read(f) { try { return fs.readFileSync(f, 'utf8'); } catch { return ''; } }
@@ -22,6 +22,7 @@ loadDotEnv(path.join(ROOT, '.env'));
 const defaults = JSON.parse(read(path.join(ROOT, 'server/defaults.json')) || '{}');
 const env = { ...defaults, ...process.env };
 env.CODES = await createKV(env);
+await ensureGeneratedKeys(env, ['SESSION_SECRET', 'ADMIN_KEY']);
 
 // ---------- Pages Functions routing ----------
 const routes = [];   // { re, keys, mod, depth }
