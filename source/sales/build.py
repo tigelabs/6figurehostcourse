@@ -656,7 +656,7 @@ def free_masterclass_page():
 <div class="fm-done" id="fm-done" hidden>
 <p class="fm-sub fm-in">You’re in</p>
 <p class="fm-txt fm-chk">You’re on the waitlist.</p>
-<p class="fm-small">We just sent you a confirmation email. Add <a href="mailto:contact@rentalinsiders.site">contact@rentalinsiders.site</a> to your safe contacts so the launch email doesn’t end up in spam. Can’t find it? Check your spam or promotions folder.</p>
+<p class="fm-small">Check your (spam) email inbox for the confirmation, and add us to your safe contacts so you don’t miss out!</p>
 </div>
 </div>
 </div>
