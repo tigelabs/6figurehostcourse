@@ -819,3 +819,7 @@ s{text-decoration-color:#D9773A;text-decoration-thickness:2px}
 .fm-small{font-size:13px;line-height:1.55;color:var(--muted);margin:0}
 .fm-small a{color:var(--ink);font-weight:700}
 .fm-form[hidden],.fm-done[hidden]{display:none}
+/* Sign-up page (/freemasterclass/): content 10% smaller (11 Dec 2026). On phones the inputs stay at 16px
+   effective so iOS doesn't zoom in when someone taps them. */
+.fm-box{zoom:.9}
+@media (max-width:700px){.fm-form input{font-size:17.8px}}
