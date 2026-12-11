@@ -785,6 +785,7 @@ html.mc-closed body>*:not(#mc-closed){display:none!important}
 .mc-closed .mcv2-k{font-family:var(--script);font-size:30px;margin:0;color:#fff}
 .mcv2-cd{margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:10px}
 .mcv2-cd p{margin:0;font-weight:700;font-size:15px}
+.mcv2-cd{margin-top:26px}.mcv2-cd p{font-size:17px}.mcv2-cd .cd-u{min-width:84px}
 @media (max-width:700px){.mcv2-t{font-size:5.4vw}.mcv2-btn{width:60px;height:60px}.mcv2-btn svg{width:26px;height:26px}.mcv2-cap{bottom:12px;font-size:18px}}
 .mcv2-sub{margin:0 0 14px;font-family:var(--body);font-style:normal;font-weight:400;font-size:clamp(16px,1.5vw,19px);opacity:.92}
 .mcv2-frame{width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 30px 60px -26px rgba(0,0,0,.7)}
@@ -808,6 +809,7 @@ html.mc-closed body>*:not(#mc-closed){display:none!important}
 /* 2026-12-11: masterclass block on dark beige (was near-black), and a terracotta masterclass-discount band under it */
 .mcv2{background:var(--taupe);color:var(--ink)}
 .mcv2 .mcv2-k,.mcv2 .mcv2-t{color:var(--ink)}
+h1.mcv2-k{font-weight:400;font-size:clamp(40px,4.4vw,60px);margin:0 0 20px}
 .mcv2-note{background:rgba(56,51,48,.06);border-color:rgba(56,51,48,.22)}
 .mcv2-note b,.mcv2-bonus b{color:var(--ink)}
 .mcv2-frame{box-shadow:0 30px 60px -30px rgba(56,51,48,.55)}
@@ -831,20 +833,18 @@ html.mc-closed body>*:not(#mc-closed){display:none!important}
 
 
 
-<span data-if="isAfter" style="display:contents"><div class="bar obar">
+<div class="bar obar">
 <div class="in">
 <span data-if="isAfter" style="display:contents"><p>The interactive Rental Insiders Course: one payment of <span data-h="p297"></span>, or 3 × <span data-h="p79"></span>.</p></span>
 <span data-if="isMc" style="display:contents"><p><b>Masterclass price:</b> the course for <span data-h="p197"></span> instead of <span data-h="p297"></span>. Ends in</p></span>
 <span data-if="showCd" style="display:contents"><span class="cd sm"><span data-for="cd" data-as="u" style="display:contents"><template><span class="cd-u"><b>{{u.v}}</b><i>{{u.l}}</i></span></template></span></span></span>
 <a data-a-href="co"><span data-h="barBtn"></span></a>
 </div>
-</div></span>
+</div>
 
 <section class="mcv2" aria-label="Free masterclass video">
 <div class="mcv2-in">
-<p class="mcv2-k">Free masterclass</p>
-<h1 class="mcv2-t"><span>How we built a 6-figure rental business</span> <span>without buying a single property</span></h1>
-<p class="mcv2-sub">And the exact roadmap to build yours, even if the rules are strict</p>
+<h1 class="mcv2-k">Free masterclass</h1>
 <div class="mcv2-bonus" id="mcv2-bonus" hidden><p><b>Bonus: 24 extra hours.</b> Your access had ended, so we opened the masterclass for you one more time. It closes in</p><div class="mcv2-bcd cd" id="mcv2-bcd" aria-live="off"></div></div>
 <div class="mcv2-frame" id="mcv2-frame"><button type="button" class="mcv2-play own" id="mcv2-play" aria-label="Play the free masterclass video"><img src="/assets/sales/mc-thumb-2.webp" width="1600" height="900" alt="Free masterclass: how we built a 6-figure rental business without buying a single property. Daniel and Farah in front of a mirror."><span class="mcv2-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="mcv2-cap">Watch the free masterclass</span></button></div>
 <script>(function(){
@@ -866,17 +866,11 @@ fetch('/api/mc?open=1'+(q?'&c='+q[1]:''),{credentials:'same-origin',cache:'no-st
   if(want!==null)go(want);
 }).catch(function(){ready=true;emit({state:'error'});});
 })();</script>
+<span data-if="showCd" style="display:contents"><div class="mcv2-cd"><p data-h="cdLabel"></p><div class="cd"><span data-for="cd" data-as="u" style="display:contents"><template><span class="cd-u"><b>{{u.v}}</b><i>{{u.l}}</i></span></template></span></div></div></span>
 <span data-if="isDisc" style="display:contents"><div class="mcv2-note"><p>*In the video we still mention our old guide and its price. We have now upgraded it to the full Rental Insiders Course, which has much more value. It is normally sold for <s><span data-h="p297"></span></s>, but with the masterclass discount it is <b><span data-h="p197"></span></b>. We will update this masterclass soon.</p></div></span><span data-if="mcGone" style="display:contents"><div class="mcv2-note"><p>*In the video we still mention our old guide and its price. We have now upgraded it to the full Rental Insiders Course. Your masterclass discount has ended. The course is now <b><span data-h="p297"></span></b>.</p></div></span>
 <div class="ctawrap mcv2-cta"><a class="cta" data-a-href="co" target="_blank"><span><span data-h="ctaTxt"></span></span></a></div>
 </div>
 </section>
-<span data-if="isMc" style="display:contents"><div class="mcband" aria-label="Masterclass discount">
-<div class="in">
-<p><b>Masterclass discount:</b> the course for <span data-h="p197"></span> instead of <span data-h="p297"></span>. Ends in</p>
-<span data-if="showCd" style="display:contents"><span class="cd sm"><span data-for="cd" data-as="u" style="display:contents"><template><span class="cd-u"><b>{{u.v}}</b><i>{{u.l}}</i></span></template></span></span></span>
-<a data-a-href="co" target="_blank">Get the masterclass price</a>
-</div>
-</div></span>
 <section class="pg mc-closed" id="mc-closed" hidden aria-labelledby="mc-closed-t">
 <div class="mc-closed-in">
 <a class="mc-closed-logo" href="/" aria-label="Rental Insiders home"><span class="sc">Rental</span><span class="dp">Insiders</span></a>
@@ -914,6 +908,13 @@ fetch('/api/mc?open=1'+(q?'&c='+q[1]:''),{credentials:'same-origin',cache:'no-st
 </div>
 </div>
 </header>
+<span data-if="isMc" style="display:contents"><div class="mcband" aria-label="Masterclass discount">
+<div class="in">
+<p><b>Masterclass discount:</b> the course for <span data-h="p197"></span> instead of <span data-h="p297"></span>. Ends in</p>
+<span data-if="showCd" style="display:contents"><span class="cd sm"><span data-for="cd" data-as="u" style="display:contents"><template><span class="cd-u"><b>{{u.v}}</b><i>{{u.l}}</i></span></template></span></span></span>
+<a data-a-href="co" target="_blank">Get the masterclass price</a>
+</div>
+</div></span>
 
 <section class="sec sand">
 <div class="in two">
