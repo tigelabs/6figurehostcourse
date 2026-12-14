@@ -12,3 +12,7 @@
 - Settings: public ones are in `server/defaults.json`. Private keys are Hostinger environment variables.
   When you add a new setting the code reads from `env`, add it to `server/defaults.json` (if public)
   or ask the owner to add it in hPanel (if private).
+
+## Making an access code by hand
+
+Add it to `server/seed-codes.json` (format HOST-XXXX-XXXX, letters from 23456789ABCDEFGHJKMNPQRSTUVWXYZ) and push. The server creates it on start if it doesn't exist. Writing to the old Cloudflare KV does nothing.

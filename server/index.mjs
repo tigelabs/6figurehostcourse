@@ -24,6 +24,17 @@ const env = { ...defaults, ...process.env };
 env.CODES = await createKV(env);
 await ensureGeneratedKeys(env, ['SESSION_SECRET', 'ADMIN_KEY']);
 
+// Access codes made by hand (server/seed-codes.json): created on start if they don't exist yet.
+// Existing codes are never changed, so a code's devices and progress stay as they are.
+try {
+  const seeds = JSON.parse(read(path.join(ROOT, 'server/seed-codes.json')) || '[]');
+  for (const s of seeds) {
+    if (!s || !s.code || (await env.CODES.get('code:' + s.code))) continue;
+    await env.CODES.put('code:' + s.code, JSON.stringify({ code: s.code, email: s.email || '', name: s.name || '', orderId: '', active: true, devices: [], createdAt: new Date().toISOString(), source: 'seed', products: s.products || ['course'] }));
+    if (s.email) await env.CODES.put('email:' + s.email.toLowerCase(), s.code);
+  }
+} catch (e) { console.error('seed codes:', e.message); }
+
 // ---------- Pages Functions routing ----------
 const routes = [];   // { re, keys, mod, depth }
 let middleware = null;
