@@ -12,7 +12,7 @@ export async function onRequestPost({ request, env }) {
   if (await tooMany(env, request, 'login', 20, 900)) return json({ error: 'Too many attempts. Please wait 15 minutes and try again.' }, 429);
   const rec = await getCode(env, code);
   if (!rec) await countFail(env, request, 'login', 900);
-  if (!rec) return json({ error: 'We couldn’t find this code. Please check it against your welcome email.' }, 401);
+  if (!rec) return json({ error: 'We couldn’t find this code. Please check that you typed it exactly as it appears in your welcome email.' }, 401);
   if (!rec.active) return json({ error: 'This code is no longer active. If you think this is a mistake, email us at contact@rentalinsiders.site.' }, 403);
 
   const max = Number(env.MAX_DEVICES || MAX_DEVICES_DEFAULT);
