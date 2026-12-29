@@ -20,3 +20,14 @@
 ## Making an access code by hand
 
 Add it to `server/seed-codes.json` (format HOST-XXXX-XXXX, letters from 23456789ABCDEFGHJKMNPQRSTUVWXYZ) and push. The server creates it on start if it doesn't exist. Writing to the old Cloudflare KV does nothing.
+
+## Masterclass page is edited by hand
+
+`public/masterclassvideo/index.html` holds the owner's approved design and is edited directly. `source/sales/build.py`
+no longer writes it (it used to rebuild it from `course_designed.html` and undo that design). Changes meant for all
+sales pages must be made in the sources and in this file.
+
+## Media
+
+Pictures, videos and fonts are cached for a week (`server/index.mjs`). When you replace a file under the same name,
+add or bump `?v=` where it is used. Keep demo videos small: H.264, CRF 28, faststart (they were 7 MB before).
