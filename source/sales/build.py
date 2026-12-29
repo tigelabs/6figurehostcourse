@@ -176,12 +176,16 @@ def course_base():
 HOME_NOTES_SRC = open(os.path.join(HERE, 'home_body.html'), encoding='utf-8').read()
 
 
-STORY_MOSAIC = '<div class="pics mosaic">\n<figure class="m-couch"><img src="/assets/canvas/448c86283a913d760f37c98877c4eaa2.jpg" width="1080" height="1440" alt="The couch Farah slept on, hidden behind a beach blanket" loading="lazy"></figure>\n<div class="m-col"><p class="m-note"><span>Where it started</span>From sleeping on the couch behind a beach blanket and subletting my own bedroom…</p><figure class="m-farah"><img src="/assets/sales/story-farah.webp" width="384" height="684" alt="Farah leaning on the terrace of our rooftop apartment in Barcelona at sunset" loading="lazy"></figure></div>\n<figure class="m-roof"><img src="/assets/sales/story-rooftop.webp" width="672" height="600" alt="Two deck chairs and a barbecue on our rooftop terrace in Barcelona, under string lights" loading="lazy"></figure>\n<figure class="m-bali"><img src="/assets/sales/story-bali.webp" width="1080" height="628" alt="The courtyard of our villa in Bali: a thatched awning, a built-in bench with cushions and a plunge pool" loading="lazy"><figcaption>…to today: multiple properties around the world.</figcaption></figure>\n</div>'
+STORY_MOSAIC = '<div class="pics mosaic">\n<figure class="m-couch"><img src="/assets/canvas/448c86283a913d760f37c98877c4eaa2.webp" width="1080" height="1440" alt="The couch Farah slept on, hidden behind a beach blanket" loading="lazy"></figure>\n<div class="m-col"><p class="m-note"><span>Where it started</span>From sleeping on the couch behind a beach blanket and subletting my own bedroom…</p><figure class="m-farah"><img src="/assets/sales/story-farah.webp" width="384" height="684" alt="Farah leaning on the terrace of our rooftop apartment in Barcelona at sunset" loading="lazy"></figure></div>\n<figure class="m-roof"><img src="/assets/sales/story-rooftop.webp" width="672" height="600" alt="Two deck chairs and a barbecue on our rooftop terrace in Barcelona, under string lights" loading="lazy"></figure>\n<figure class="m-bali"><img src="/assets/sales/story-bali.webp" width="1080" height="628" alt="The courtyard of our villa in Bali: a thatched awning, a built-in bench with cushions and a plunge pool" loading="lazy"><figcaption>…to today: multiple properties around the world.</figcaption></figure>\n</div>'
 
 SCRUB_JS = """<script>
-// Demo videos: play only while the pointer is over them; scrolling over them moves the video forward or back.
+// Demo videos: on a computer they play while the pointer is over them; scrolling over them moves the video forward or back.
 [].forEach.call(document.querySelectorAll('[data-scrubzone]'),function(z){var v=z.querySelector('video[data-scrub]');if(!v)return;var over=false,idle=null;
 function play(){var p=v.play();if(p&&p.catch)p.catch(function(){})}
+// Start buffering a little before the video comes into view, so it is ready on hover.
+if('IntersectionObserver' in window){new IntersectionObserver(function(es,o){if(es[0].isIntersecting){v.preload='auto';o.disconnect()}},{rootMargin:'400px 0px'}).observe(z);
+// Phones and tablets have no hover: play while at least half the video is on screen.
+if(matchMedia('(hover: none)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches)new IntersectionObserver(function(es){es[0].intersectionRatio>=.5?play():v.pause()},{threshold:[0,.5]}).observe(z)}
 z.addEventListener('mouseenter',function(){over=true;play()});z.addEventListener('mouseleave',function(){over=false;clearTimeout(idle);v.pause()});
 z.addEventListener('click',function(){v.paused?play():v.pause()});
 z.addEventListener('wheel',function(e){if(!v.duration)return;var d=e.deltaY*(e.deltaMode===1?16:1),t=v.currentTime+d*0.02;
@@ -198,11 +202,11 @@ def vtab(src, poster, label):
 def demo_videos(s):
     """Course variants: same iPad demo videos as the designed course page (2026-11-24)."""
     s = re.sub(r'<figure class="shot"><img src="/assets/sales/32cd20fd9b83435046416700bcd794db.webp"[^>]*></figure>',
-               lambda m: vtab('/assets/sales/launch-roadmap.mp4', '/assets/sales/launch-roadmap.webp', 'The launch roadmap inside the course: your hosting plan, the questions that adapt it to your situation, and the weekly tasks'), s, count=1)
+               lambda m: vtab('/assets/sales/launch-roadmap.mp4?v=2', '/assets/sales/launch-roadmap.webp', 'The launch roadmap inside the course: your hosting plan, the questions that adapt it to your situation, and the weekly tasks'), s, count=1)
     s = re.sub(r'<figure class="shot"><img src="/assets/sales/269a1d817ac08fda791d377cf99c7bc6.webp"[^>]*></figure>',
-               lambda m: vtab('/assets/sales/setup-checklist.mp4', '/assets/sales/setup-checklist.webp', 'The full setup checklist inside the course: filters for must-have, recommended and nice to have, the estimated budget, and each room with items, quantities and prices'), s, count=1)
+               lambda m: vtab('/assets/sales/setup-checklist.mp4?v=2', '/assets/sales/setup-checklist.webp', 'The full setup checklist inside the course: filters for must-have, recommended and nice to have, the estimated budget, and each room with items, quantities and prices'), s, count=1)
     s = re.sub(r'<figure class="tab"><div class="ipad"><img src="/assets/sales/91704d75617ebd52941e0ad615df6340.webp"[^>]*></div>.*?</figure>',
-               lambda m: vtab('/assets/sales/calculator-demo-v2.mp4', '/assets/sales/calculator-demo-v2.webp', 'A walk through the profit and ROI calculator: business expenses, the rental arbitrage numbers, the occupancy table, the 5-year profit and the break-even chart'), s, count=1, flags=re.S)
+               lambda m: vtab('/assets/sales/calculator-demo-v2.mp4?v=2', '/assets/sales/calculator-demo-v2.webp', 'A walk through the profit and ROI calculator: business expenses, the rental arbitrage numbers, the occupancy table, the 5-year profit and the break-even chart'), s, count=1, flags=re.S)
     s = re.sub(r'<img src="/assets/sales/eead1ca9095a1ffcb644315184a39f62.webp"[^>]*>', lambda m: STORY_MOSAIC, s, count=1)
     s = s.replace('<div class="curt">', '<div class="prmock"><img src="/assets/course-mockup-wide.webp?v=1" width="1540" height="1050" alt="The Rental Insiders Course on a laptop, tablet and phone" loading="lazy"></div>\n' + '<div class="curt">', 1)
     s = s.replace('<span class="sc b">Before you sign</span><span class="dp">Run the numbers on a place</span>', '<span class="sc b">Our favorite tool</span><span class="dp">Run the numbers on a place</span>', 1)
@@ -585,10 +589,9 @@ def masterclass_page():
     s = s.replace('</head>', MC_CSS + '</head>', 1)
     assert '<header class="hero">' in s
     s = s.replace('<header class="hero">', MC_SECTION + '\n<header class="hero">', 1)
-    out = os.path.join(OUT, 'masterclassvideo')
-    os.makedirs(out, exist_ok=True)
-    open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(s)
-    return 'masterclassvideo/index.html'
+    # Since 11 Dec 2026 public/masterclassvideo/index.html is edited by hand (the owner's approved design
+    # lives only there). Rebuilding it from here would undo that design, so this page is not written.
+    return 'masterclassvideo/index.html (kept, edited by hand)'
 
 
 def contact_page():

@@ -136,7 +136,11 @@ async function fileResponse(file, request, urlPath, status) {
   const headers = new Headers({ 'Content-Type': MIME[ext] || 'application/octet-stream', 'Accept-Ranges': 'bytes' });
   const etag = `"${st.size.toString(16)}-${Math.floor(st.mtimeMs).toString(16)}"`;
   headers.set('ETag', etag);
-  if (!headers.has('Cache-Control')) headers.set('Cache-Control', ext === 'html' ? 'public, max-age=0, must-revalidate' : 'public, max-age=14400, must-revalidate');
+  // Pictures, videos and fonts rarely change (a changed file gets a new name or ?v=): keep them a week in the
+  // browser and Hostinger's CDN, so visitors don't wait for the server. HTML is always checked; CSS/JS for 4 hours.
+  const MEDIA = /^(jpe?g|png|webp|avif|gif|svg|ico|mp4|webm|mov|woff2?|ttf|otf)$/;
+  if (!headers.has('Cache-Control')) headers.set('Cache-Control', ext === 'html' ? 'public, max-age=0, must-revalidate'
+    : MEDIA.test(ext) ? 'public, max-age=604800, stale-while-revalidate=2592000' : 'public, max-age=14400, must-revalidate');
   for (const r of headerRules) if (r.re.test(urlPath)) for (const [k, v] of r.headers) headers.set(k, v);
   if (request && status === 200) {
     if (request.headers.get('if-none-match') === etag) return new Response(null, { status: 304, headers });

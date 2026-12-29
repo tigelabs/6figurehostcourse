@@ -112,7 +112,7 @@
 <p class="h-small">Included in the course, or get it on its own.</p>
 </div>
 <figure class="h-ipad" data-hoverplay>
-<div class="h-ipadf"><img src="/assets/sales/calculator-demo-v2.webp" width="1024" height="768" alt="The Profit Calculator: fields for rent, deposit, rooms and nightly price, with the results for profit, ROI and break-even"><video muted loop playsinline preload="metadata" poster="/assets/sales/calculator-demo-v2.webp" src="/assets/sales/calculator-demo-v2.mp4" aria-hidden="true"></video></div>
+<div class="h-ipadf"><img src="/assets/sales/calculator-demo-v2.webp" width="1024" height="768" alt="The Profit Calculator: fields for rent, deposit, rooms and nightly price, with the results for profit, ROI and break-even"><video muted loop playsinline preload="metadata" poster="/assets/sales/calculator-demo-v2.webp" src="/assets/sales/calculator-demo-v2.mp4?v=2" aria-hidden="true"></video></div>
 <figcaption>Hover to see it in action, scroll to move through it.</figcaption>
 </figure>
 </article>
@@ -157,12 +157,12 @@
 </div>
 <figure class="h-gf"><img src="/assets/sales/guest-fav-497.webp" width="1204" height="200" alt="Guest favourite: one of the most loved homes on Airbnb, according to guests. Rated 4.97 from 65 reviews." loading="lazy"></figure>
 <div class="h-revs">
-<figure><img src="/assets/sales/rev-iveta-home.webp" alt="Review from Iveta, five stars: Absolutely amazing! You can see that the hosts put their heart in it. Absolutely recommend!" loading="lazy"></figure>
-<figure><img src="/assets/sales/51e240d73e85ddeb700a8ec514ce6421.webp" alt="Review from Ben, five stars: I cannot write enough good things about this apartment, from the lovely hosts to the lovely cleaner." loading="lazy"></figure>
-<figure><img src="/assets/sales/451ad0179653b80384620e5a59ad57c8.webp" alt="Review from Anna, five stars: The place was very clean and has a good location. Check-in worked great. Would book this place again." loading="lazy"></figure>
-<figure><img src="/assets/sales/3fad5988829e2b035dff8711282fb1d1.webp" alt="Review from Amélie, five stars: The room was super clean and welcoming, the apartment super well organised and quiet." loading="lazy"></figure>
-<figure><img src="/assets/sales/1c0a1cbe0455225752b8a962053a99b9.webp" alt="Review from Danil, five stars: We really liked staying at this villa. Clean, stylish and cozy." loading="lazy"></figure>
-<figure><img src="/assets/sales/8c775cf247e0a04875efd93c22add61f.webp" alt="Review from Fanny, five stars: We had a lovely stay. The bed was so comfy." loading="lazy"></figure>
+<figure><img width="1206" height="657" src="/assets/sales/rev-iveta-home.webp" alt="Review from Iveta, five stars: Absolutely amazing! You can see that the hosts put their heart in it. Absolutely recommend!" loading="lazy"></figure>
+<figure><img width="1384" height="566" src="/assets/sales/51e240d73e85ddeb700a8ec514ce6421.webp" alt="Review from Ben, five stars: I cannot write enough good things about this apartment, from the lovely hosts to the lovely cleaner." loading="lazy"></figure>
+<figure><img width="870" height="368" src="/assets/sales/451ad0179653b80384620e5a59ad57c8.webp" alt="Review from Anna, five stars: The place was very clean and has a good location. Check-in worked great. Would book this place again." loading="lazy"></figure>
+<figure><img width="1414" height="478" src="/assets/sales/3fad5988829e2b035dff8711282fb1d1.webp" alt="Review from Amélie, five stars: The room was super clean and welcoming, the apartment super well organised and quiet." loading="lazy"></figure>
+<figure><img width="904" height="428" src="/assets/sales/1c0a1cbe0455225752b8a962053a99b9.webp" alt="Review from Danil, five stars: We really liked staying at this villa. Clean, stylish and cozy." loading="lazy"></figure>
+<figure><img width="862" height="280" src="/assets/sales/8c775cf247e0a04875efd93c22add61f.webp" alt="Review from Fanny, five stars: We had a lovely stay. The bed was so comfy." loading="lazy"></figure>
 </div>
 <h3 class="h-h3">Messages from our students</h3>
 <div class="h-dms">
@@ -207,12 +207,15 @@ var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInters
 var tabs=[].slice.call(document.querySelectorAll('.h-pick [role=tab]'));
 function sel(t,focus){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});if(focus)t.focus();}
 tabs.forEach(function(t,i){t.addEventListener('click',function(){sel(t)});t.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'||e.key==='ArrowDown'?1:e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:0;if(d){e.preventDefault();sel(tabs[(i+d+tabs.length)%tabs.length],true)}})});
-// Calculator demo: still image until hover (or tap), then the video plays inside the iPad.
+// Calculator demo: still image until hover (on phones: while on screen), then the video plays inside the iPad.
 // While the pointer is over it, scrolling moves the video forward or back, like scrolling the calculator itself.
 [].forEach.call(document.querySelectorAll('[data-hoverplay]'),function(fig){var v=fig.querySelector('video');if(!v)return;var ok=true,idle=null,over=false;
 v.addEventListener('error',function(){ok=false;fig.classList.remove('playing')},true);
 function play(){if(!ok)return;var p=v.play();if(p&&p.then)p.then(function(){fig.classList.add('playing')}).catch(function(){})}
 function stop(){clearTimeout(idle);v.pause();fig.classList.remove('playing')}
+if('IntersectionObserver' in window){new IntersectionObserver(function(es,o){if(es[0].isIntersecting){v.preload='auto';o.disconnect()}},{rootMargin:'400px 0px'}).observe(fig);
+// Phones and tablets have no hover: play while at least half of it is on screen.
+if(matchMedia('(hover: none)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches)new IntersectionObserver(function(es){es[0].intersectionRatio>=.5?play():stop()},{threshold:[0,.5]}).observe(fig)}
 fig.addEventListener('mouseenter',function(){over=true;play()});fig.addEventListener('mouseleave',function(){over=false;stop()});
 fig.addEventListener('click',function(){v.paused?play():stop()});
 fig.addEventListener('wheel',function(e){if(!ok||!v.duration)return;var d=e.deltaY*(e.deltaMode===1?16:1),t=v.currentTime+d*0.02;

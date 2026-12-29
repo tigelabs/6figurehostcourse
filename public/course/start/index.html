@@ -82,7 +82,7 @@
 </div>
 <div class="two flip">
 <div class="pics mosaic">
-<figure class="m-couch"><img src="/assets/canvas/448c86283a913d760f37c98877c4eaa2.jpg" width="1080" height="1440" alt="The couch Farah slept on, hidden behind a beach blanket" loading="lazy"></figure>
+<figure class="m-couch"><img src="/assets/canvas/448c86283a913d760f37c98877c4eaa2.webp" width="1080" height="1440" alt="The couch Farah slept on, hidden behind a beach blanket" loading="lazy"></figure>
 <div class="m-col"><p class="m-note"><span>Where it started</span>From sleeping on the couch behind a beach blanket and subletting my own bedroom…</p><figure class="m-farah"><img src="/assets/sales/story-farah.webp" width="384" height="684" alt="Farah leaning on the terrace of our rooftop apartment in Barcelona at sunset" loading="lazy"></figure></div>
 <figure class="m-roof"><img src="/assets/sales/story-rooftop.webp" width="672" height="600" alt="Two deck chairs and a barbecue on our rooftop terrace in Barcelona, under string lights" loading="lazy"></figure>
 <figure class="m-bali"><img src="/assets/sales/story-bali.webp" width="1080" height="628" alt="The courtyard of our villa in Bali: a thatched awning, a built-in bench with cushions and a plunge pool" loading="lazy"><figcaption>…to today: multiple properties around the world.</figcaption></figure>
@@ -163,7 +163,7 @@
 </div>
 <div class="stack">
 <div class="two flip">
-<figure class="tab vtab" data-scrubzone><div class="ipad"><video src="/assets/sales/launch-roadmap.mp4" poster="/assets/sales/launch-roadmap.webp" muted loop playsinline preload="metadata" data-scrub aria-label="The launch roadmap inside the course: your hosting plan, the questions that adapt it to your situation, and the weekly tasks"></video></div><figcaption>Hover to see it in action, scroll to move through it.</figcaption></figure>
+<figure class="tab vtab" data-scrubzone><div class="ipad"><video src="/assets/sales/launch-roadmap.mp4?v=2" poster="/assets/sales/launch-roadmap.webp" muted loop playsinline preload="metadata" data-scrub aria-label="The launch roadmap inside the course: your hosting plan, the questions that adapt it to your situation, and the weekly tasks"></video></div><figcaption>Hover to see it in action, scroll to move through it.</figcaption></figure>
 <div class="copy">
 <h3 class="dp2">The launch roadmap</h3>
 <p class="lead">One plan, built around your case.</p>
@@ -178,7 +178,7 @@
 <p>Every item, room by room, sorted into <b>must-have, recommended and nice to have</b>, each with a rough price. You see your estimated budget before you buy a single thing.</p>
 <p>Tick what you already own and the amount still to spend goes down.</p>
 </div>
-<figure class="tab vtab" data-scrubzone><div class="ipad"><video src="/assets/sales/setup-checklist.mp4" poster="/assets/sales/setup-checklist.webp" muted loop playsinline preload="metadata" data-scrub aria-label="The full setup checklist inside the course: filters for must-have, recommended and nice to have, the estimated budget, and each room with items, quantities and prices"></video></div><figcaption>Hover to see it in action, scroll to move through it.</figcaption></figure>
+<figure class="tab vtab" data-scrubzone><div class="ipad"><video src="/assets/sales/setup-checklist.mp4?v=2" poster="/assets/sales/setup-checklist.webp" muted loop playsinline preload="metadata" data-scrub aria-label="The full setup checklist inside the course: filters for must-have, recommended and nice to have, the estimated budget, and each room with items, quantities and prices"></video></div><figcaption>Hover to see it in action, scroll to move through it.</figcaption></figure>
 </div>
 <div class="block">
 <h3 class="dp2">And everything else inside</h3>
@@ -209,7 +209,7 @@
 <p>There are three versions, for rental arbitrage, ownership and leasehold, so the numbers match the model you choose.</p>
 </div>
 </div>
-<figure class="tab vtab" data-scrubzone><div class="ipad"><video src="/assets/sales/calculator-demo-v2.mp4" poster="/assets/sales/calculator-demo-v2.webp" muted loop playsinline preload="metadata" data-scrub aria-label="A walk through the profit and ROI calculator: business expenses, the rental arbitrage numbers, the occupancy table, the 5-year profit and the break-even chart"></video></div><figcaption>Hover to see it in action, scroll to move through it.</figcaption></figure>
+<figure class="tab vtab" data-scrubzone><div class="ipad"><video src="/assets/sales/calculator-demo-v2.mp4?v=2" poster="/assets/sales/calculator-demo-v2.webp" muted loop playsinline preload="metadata" data-scrub aria-label="A walk through the profit and ROI calculator: business expenses, the rental arbitrage numbers, the occupancy table, the 5-year profit and the break-even chart"></video></div><figcaption>Hover to see it in action, scroll to move through it.</figcaption></figure>
 </div>
 </section>
 
@@ -452,9 +452,13 @@
 
 
 <script>
-// Demo videos: play only while the pointer is over them; scrolling over them moves the video forward or back.
+// Demo videos: on a computer they play while the pointer is over them; scrolling over them moves the video forward or back.
 [].forEach.call(document.querySelectorAll('[data-scrubzone]'),function(z){var v=z.querySelector('video[data-scrub]');if(!v)return;var over=false,idle=null;
 function play(){var p=v.play();if(p&&p.catch)p.catch(function(){})}
+// Start buffering a little before the video comes into view, so it is ready on hover.
+if('IntersectionObserver' in window){new IntersectionObserver(function(es,o){if(es[0].isIntersecting){v.preload='auto';o.disconnect()}},{rootMargin:'400px 0px'}).observe(z);
+// Phones and tablets have no hover: play while at least half the video is on screen.
+if(matchMedia('(hover: none)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches)new IntersectionObserver(function(es){es[0].intersectionRatio>=.5?play():v.pause()},{threshold:[0,.5]}).observe(z)}
 z.addEventListener('mouseenter',function(){over=true;play()});z.addEventListener('mouseleave',function(){over=false;clearTimeout(idle);v.pause()});
 z.addEventListener('click',function(){v.paused?play():v.pause()});
 z.addEventListener('wheel',function(e){if(!v.duration)return;var d=e.deltaY*(e.deltaMode===1?16:1),t=v.currentTime+d*0.02;
